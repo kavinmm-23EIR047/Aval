@@ -60,7 +60,8 @@ export function Testimonials() {
   return (
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-4">
-        <h2 className="t-h2 text-green">What she says</h2>
+        <p className="font-script text-[2rem] leading-none text-berry">In her words</p>
+        <h2 className="t-h2 mt-1 text-green">What she says</h2>
         <div className="mt-8 flex items-center gap-3">
           <button onClick={() => setI((i - 1 + QUOTES.length) % QUOTES.length)} aria-label="Previous review" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:border-ink hover:bg-ink hover:text-ivory">←</button>
           <button onClick={() => setI((i + 1) % QUOTES.length)} aria-label="Next review" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:border-ink hover:bg-ink hover:text-ivory">→</button>

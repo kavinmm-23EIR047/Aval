@@ -3,7 +3,7 @@ import { getUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { fmtDate, inr } from '@/lib/format';
 import { AuthForms, LogoutButton } from '@/components/store/AuthForms';
-import { Figure } from '@/components/illustrations/Figures';
+import { WelcomePortrait } from '@/components/store/WelcomePortrait';
 
 
 export const metadata = { title: 'My account' };
@@ -14,10 +14,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   if (!user) {
     return (
-      <div className="container-x grid max-w-5xl items-center gap-10 py-14 md:grid-cols-2">
-        <div className="relative hidden px-6 pt-6 md:block">
-          <div className="arch aspect-[10/13] overflow-hidden"><Figure look="kurta" className="h-full w-full" /></div>
-        </div>
+      <div className="container-x grid max-w-5xl items-center gap-8 py-10 md:grid-cols-2 md:gap-10 md:py-14">
+        <WelcomePortrait />
         <AuthForms next={next && next.startsWith('/') && !next.startsWith('//') ? next : '/account'} />
       </div>
     );

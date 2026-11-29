@@ -48,11 +48,17 @@ export function Periwinkle({
 }
 
 /** Leafy periwinkle plant: the stem draws itself, leaves pop, flowers bloom, then the whole plant sways. */
-export function BotanicalSprig({ className = '', flip = false, petal = '#E58FB8', delay = 0 }: { className?: string; flip?: boolean; petal?: string; delay?: number }) {
-  const leaf = (d: string, vein: string, k: number, fill = '#4F7A4A') => (
+export function BotanicalSprig({
+  className = '', flip = false, petal = '#E58FB8', delay = 0, darkBg = false,
+}: { className?: string; flip?: boolean; petal?: string; delay?: number; darkBg?: boolean }) {
+  const leafA = darkBg ? '#5C915B' : '#4F7A4A';
+  const leafB = darkBg ? '#78AB71' : '#628F55';
+  const stem = darkBg ? '#568B55' : '#3F6B40';
+  const stroke = darkBg ? '#1D3324' : INK;
+  const leaf = (d: string, vein: string, k: number, fill = leafA) => (
     <motion.g key={k} initial={{ scale: 0, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ delay: delay + 0.6 + k * 0.12, type: 'spring' }}>
-      <path d={d} fill={fill} stroke={INK} strokeOpacity=".6" strokeWidth="1.3" />
-      <path d={vein} fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="1" />
+      <path d={d} fill={fill} stroke={stroke} strokeOpacity=".55" strokeWidth="1.3" />
+      <path d={vein} fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1" />
     </motion.g>
   );
   return (
@@ -60,15 +66,15 @@ export function BotanicalSprig({ className = '', flip = false, petal = '#E58FB8'
       <g className="animate-sway" style={{ transformBox: 'view-box', transformOrigin: '130px 360px' }}>
         <motion.path
           d="M130 360 C 128 290 150 240 140 180 C 132 130 160 90 190 58 M140 232 C 110 210 82 198 62 148 M142 182 C 170 162 200 164 220 132 M134 300 C 160 290 196 280 214 244"
-          fill="none" stroke="#3F6B40" strokeWidth="3.5" strokeLinecap="round"
+          fill="none" stroke={stem} strokeWidth="3.5" strokeLinecap="round"
           initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay, duration: 1.8, ease: 'easeInOut' }} />
         {leaf('M138 292 C 100 288 76 264 74 236 C 104 238 130 256 138 292Z', 'M134 286 Q 104 260 80 242', 0)}
-        {leaf('M134 262 C 170 258 196 232 200 208 C 172 212 146 230 134 262Z', 'M138 256 Q 168 232 194 214', 1, '#628F55')}
-        {leaf('M100 196 C 72 202 48 188 38 164 C 66 158 92 170 100 196Z', 'M96 192 Q 70 178 46 168', 2, '#628F55')}
+        {leaf('M134 262 C 170 258 196 232 200 208 C 172 212 146 230 134 262Z', 'M138 256 Q 168 232 194 214', 1, leafB)}
+        {leaf('M100 196 C 72 202 48 188 38 164 C 66 158 92 170 100 196Z', 'M96 192 Q 70 178 46 168', 2, leafB)}
         {leaf('M180 152 C 196 122 226 112 250 116 C 238 142 210 156 180 152Z', 'M186 148 Q 214 128 242 120', 3)}
         {leaf('M150 122 C 126 106 122 80 128 60 C 150 72 160 96 150 122Z', 'M148 116 Q 138 92 132 68', 4)}
         {leaf('M190 286 C 214 296 238 288 250 272 C 228 262 204 266 190 286Z', 'M196 284 Q 220 280 244 274', 5)}
-        <motion.path d="M62 150 C 50 136 54 118 66 108 C 76 122 74 140 62 150Z" fill={petal} stroke={INK} strokeOpacity=".5" strokeWidth="1.2"
+        <motion.path d="M62 150 C 50 136 54 118 66 108 C 76 122 74 140 62 150Z" fill={petal} stroke={stroke} strokeOpacity=".45" strokeWidth="1.2"
           initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: delay + 1.4 }} />
         <g transform="translate(145 12)"><Periwinkle size={94} petal={petal} delay={delay + 1.2} /></g>
         <g transform="translate(192 100)"><Periwinkle size={62} petal={petal} delay={delay + 1.6} /></g>
@@ -195,6 +201,37 @@ export function Thoranam({ className = '' }: { className?: string }) {
           </g>
         );
       })}
+    </svg>
+  );
+}
+
+/** Four-point gold sparkle star echoing the brand lookbook poster. */
+export function SparkleStar({ size = 18, color = '#C4933F', className = '' }: { size?: number; color?: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} className={className} aria-hidden>
+      <path d="M12 1 C12.7 8.4 15.6 11.3 23 12 C15.6 12.7 12.7 15.6 12 23 C11.3 15.6 8.4 12.7 1 12 C8.4 11.3 11.3 8.4 12 1 Z" fill={color} />
+    </svg>
+  );
+}
+
+/** Three playful burst ticks placed at the shoulder of script display words. */
+export function BurstTicks({ color = '#9E194D', className = '' }: { color?: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" width="24" height="24" className={className} aria-hidden>
+      <path d="M6 16 L9 5 M13 19 L22 10 M16 25 L28 22" stroke={color} strokeWidth="2.8" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}
+
+/** Hand-drawn antique gold ribbon bow flanked by sweeping hairline arcs. */
+export function BowFlourish({ color = '#B98A3A', className = '' }: { color?: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 360 44" className={className} fill="none" aria-hidden>
+      <path d="M12 34 C64 16 118 14 158 18" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M348 34 C296 16 242 14 202 18" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M180 18 C170 4 156 8 159 17 C161 23 173 21 180 18 Z" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M180 18 C190 4 204 8 201 17 C199 23 187 21 180 18 Z" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M179 19 C174 28 168 35 162 40 M181 19 C186 28 192 35 198 40" stroke={color} strokeWidth="1.7" strokeLinecap="round" />
     </svg>
   );
 }

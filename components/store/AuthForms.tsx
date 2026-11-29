@@ -2,6 +2,8 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatedSmiley } from './WelcomePortrait';
+import { SparkleStar } from '../illustrations/Botanicals';
 
 export function AuthForms({ next = '/account' }: { next?: string }) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -33,7 +35,25 @@ export function AuthForms({ next = '/account' }: { next?: string }) {
       </div>
       <AnimatePresence mode="wait">
         <motion.form key={mode} onSubmit={submit} initial={{ opacity: 0, x: mode === 'login' ? -20 : 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="space-y-4">
-          <h1 className="font-display text-4xl text-leaf">{mode === 'login' ? 'Welcome back' : 'Join Aval'}</h1>
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-ivory px-3 py-1">
+              <AnimatedSmiley size={22} />
+              <motion.span
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="font-script text-[1.45rem] leading-none text-berry"
+              >
+                {mode === 'login' ? 'Hello again!' : 'Hi & welcome!'}
+              </motion.span>
+              <SparkleStar size={11} />
+            </div>
+            <h1 className="font-display text-4xl text-leaf">{mode === 'login' ? 'Welcome back' : 'Join Aval'}</h1>
+            <p className="text-sm text-muted">
+              {mode === 'login'
+                ? 'So happy to see you — sign in to check your bag, saved styles & orders.'
+                : 'Create your Aval space for faster checkout and handpicked updates.'}
+            </p>
+          </div>
           {mode === 'register' && (
             <>
               <label className="block"><span className="label">Name</span><input className="input" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" /></label>

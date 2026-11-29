@@ -8,7 +8,7 @@ import { CopyCode, ProductTabs, Testimonials } from '@/components/store/HomeSect
 import { Parallax, Reveal } from '@/components/store/Reveal';
 import { LineIcon } from '@/components/illustrations/Icons';
 import { GardenScene } from '@/components/illustrations/Scenes';
-import { BotanicalSprig, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
+import { BotanicalSprig, BowFlourish, KolamDivider, Periwinkle, SparkleStar } from '@/components/illustrations/Botanicals';
 
 export default async function Home() {
   const s = await getSettings();
@@ -56,7 +56,15 @@ export default async function Home() {
       {/* collections */}
       <section className="container-x py-20 md:py-28">
         <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-7"><h2 className="t-h2 text-green">Shop by collection</h2><KolamDivider className="mt-3 h-7" /></Reveal>
+          <Reveal className="lg:col-span-7">
+            <p className="mb-1 flex items-baseline gap-2">
+              <span className="font-script text-[2rem] leading-none text-berry md:text-[2.4rem]">New</span>
+              <span className="font-display text-lg font-medium text-berry md:text-xl">Collections</span>
+              <SparkleStar size={12} className="self-center opacity-80" />
+            </p>
+            <h2 className="t-h2 text-green">Shop by collection</h2>
+            <KolamDivider className="mt-3 h-7" />
+          </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5"><p className="t-lead">From everyday cotton kurtas to bridal lehengas. Pick the silhouette that feels like her.</p></Reveal>
         </div>
         <CategoryRail categories={cats.map((c) => ({ name: c.name, slug: c.slug, image: c.image, description: c.description, count: c._count.products }))} />
@@ -65,7 +73,10 @@ export default async function Home() {
       {/* products */}
       <section className="container-x pb-20 md:pb-28">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <Reveal><h2 className="t-h2 text-green">The edit</h2></Reveal>
+          <Reveal>
+            <p className="font-script text-[1.95rem] leading-none text-berry md:text-[2.25rem]">Curated</p>
+            <h2 className="t-h2 text-green">The edit</h2>
+          </Reveal>
           <Reveal><Link href="/shop" className="link-line text-[15px]">View all products</Link></Reveal>
         </div>
         <ProductTabs tabs={[
@@ -82,8 +93,13 @@ export default async function Home() {
             <GardenScene />
           </Parallax>
           <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal><p className="font-tamil text-2xl text-gold">அவள்</p></Reveal>
-            <Reveal delay={0.08}><h2 className="t-h2 mt-4">Named after her, in Tamil</h2></Reveal>
+            <Reveal>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <p className="font-tamil text-2xl text-gold">அவள்</p>
+                <span className="font-script text-[1.85rem] leading-none text-gold/90">the essence of her</span>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}><h2 className="t-h2 mt-3">Named after her, in Tamil</h2></Reveal>
             <Reveal delay={0.16}><p className="mt-7 max-w-[60ch] font-display text-[1.3rem] leading-[1.65] text-ivory/85">{s.story}</p></Reveal>
             <Reveal delay={0.24}>
               <div className="mt-10 flex flex-wrap gap-4">
@@ -116,10 +132,15 @@ export default async function Home() {
           <Reveal>
             <div className="relative grid items-center gap-8 overflow-hidden border border-line bg-sandal/60 p-8 md:p-14 lg:grid-cols-12">
               <BotanicalSprig className="pointer-events-none absolute -bottom-6 -right-4 hidden w-36 opacity-80 md:block" />
+              <SparkleStar size={14} className="pointer-events-none absolute left-6 top-6 opacity-75" />
               <div className="relative lg:col-span-7">
-                <p className="t-kicker">Welcome offer</p>
-                <h2 className="t-h2 mt-3 text-green">{coupon.type === 'percent' ? `${coupon.value}% off` : `${inr(coupon.value)} off`} your first Aval piece</h2>
-                <p className="t-lead mt-4 max-w-lg">{coupon.description}{coupon.minOrder ? ` on orders above ${inr(coupon.minOrder)}` : ''}. Apply the code at checkout.</p>
+                <p className="flex items-baseline gap-2">
+                  <span className="font-script text-[2rem] leading-none text-berry">Welcome</span>
+                  <span className="t-kicker">offer</span>
+                </p>
+                <h2 className="t-h2 mt-2 text-green">{coupon.type === 'percent' ? `${coupon.value}% off` : `${inr(coupon.value)} off`} your first Aval piece</h2>
+                <BowFlourish className="mt-3 h-5 w-44 opacity-80" />
+                <p className="t-lead mt-3 max-w-lg">{coupon.description}{coupon.minOrder ? ` on orders above ${inr(coupon.minOrder)}` : ''}. Apply the code at checkout.</p>
               </div>
               <div className="relative flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-center">
                 <CopyCode code={coupon.code} />

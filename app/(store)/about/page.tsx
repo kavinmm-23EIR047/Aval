@@ -19,8 +19,11 @@ export default async function About() {
       <section className="border-b border-line">
         <div className="container-x grid items-center gap-12 py-14 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="font-tamil text-xl text-gold-deep">அவள் <span className="font-sans text-sm text-muted">means “her” in Tamil</span></p>
-            <h1 className="t-hero mt-5 text-green">A boutique named after her</h1>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <p className="font-tamil text-xl text-gold-deep">அவள் <span className="font-sans text-sm text-muted">means “her” in Tamil</span></p>
+              <span className="font-script text-[1.75rem] leading-none text-berry">the essence of her</span>
+            </div>
+            <h1 className="t-hero mt-4 text-green">A boutique named after her</h1>
             <Reveal delay={0.1}><p className="mt-8 max-w-[60ch] font-display text-[1.3rem] leading-[1.65] text-ink/85">{s.story}</p></Reveal>
           </div>
           <div className="relative mx-auto w-[86%] max-w-md pt-6 lg:col-span-5 lg:col-start-8 lg:w-full">
