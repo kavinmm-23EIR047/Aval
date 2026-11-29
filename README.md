@@ -24,6 +24,10 @@ Default login: `admin@aval.in` / `admin123`. **Change it right away** in *Admin 
 
 ## Deploy on Vercel
 
+**Quick demo (no setup):** deploy with no `DATABASE_URL` and the build runs in *demo mode* with a built-in sample catalogue. Everything works for showing the design, but orders and admin changes are temporary and reset when Vercel restarts the server. Admin login is `ADMIN_EMAIL` / `ADMIN_PASSWORD` if you set them, otherwise `admin@aval.in` / `admin123`.
+
+**Real shop:**
+
 Vercel can't keep a SQLite file or uploaded photos, so it uses a hosted PostgreSQL database and Blob storage. Local development stays on SQLite.
 
 1. **Database:** Vercel project → *Storage* → *Create Database* → **Neon** → connect it to the project. This adds `DATABASE_URL`.

@@ -2,6 +2,7 @@ import 'server-only';
 import crypto from 'crypto';
 import { cookies } from 'next/headers';
 import { prisma } from './prisma';
+import mode from './deploy-mode.json';
 
 export const SESSION_COOKIE = 'aval_session';
 
@@ -19,7 +20,7 @@ export function verifyPassword(pw: string, stored: string) {
 }
 
 function secret() {
-  const s = process.env.SESSION_SECRET;
+  const s = process.env.SESSION_SECRET || mode.sessionSecret;
   if (s) return s;
   // never sign real sessions with a key that is visible in the source code
   if (process.env.NODE_ENV === 'production') throw new Error('SESSION_SECRET is not set');

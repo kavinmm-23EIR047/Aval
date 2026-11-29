@@ -54,8 +54,8 @@ export default async function Home() {
       </section>
 
       {/* collections */}
-      <section className="container-x py-20 md:py-28">
-        <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+      <section className="container-x py-14 md:py-20">
+        <div className="mb-7 grid gap-5 lg:mb-9 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <p className="mb-1 flex items-baseline gap-2">
               <span className="font-script text-[2rem] leading-none text-berry md:text-[2.4rem]">New</span>
