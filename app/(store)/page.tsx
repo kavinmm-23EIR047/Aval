@@ -113,14 +113,20 @@ export default async function Home() {
       </section>
 
       {/* promises */}
-      <section className="border-b border-line">
-        <div className="container-x grid sm:grid-cols-2 lg:grid-cols-4">
+      <section className="border-b border-line bg-paper/45">
+        <div className="container-x grid grid-cols-2 lg:grid-cols-4">
           {promises.map((p, i) => (
-            <Reveal key={p.t} delay={i * 0.06} y={12}
-              className={`py-10 sm:px-6 ${i > 0 ? 'border-t border-line sm:border-t-0' : ''} ${i % 2 === 1 ? 'sm:border-l' : ''} ${i >= 2 ? 'sm:border-t lg:border-t-0' : ''} ${i > 0 ? 'lg:border-l' : ''} border-line first:sm:pl-0`}>
-              <div className="text-gold-deep"><LineIcon kind={p.k} /></div>
-              <p className="mt-4 font-display text-xl">{p.t}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.d}</p>
+            <Reveal
+              key={p.t}
+              delay={i * 0.05}
+              y={10}
+              className={`p-4 sm:p-6 lg:px-6 lg:py-8 ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} border-line first:lg:pl-0 last:lg:pr-0`}
+            >
+              <div className="inline-grid h-8 w-8 place-items-center rounded-full bg-sandal/80 text-gold-deep">
+                <LineIcon kind={p.k} className="h-[18px] w-[18px]" />
+              </div>
+              <p className="mt-2.5 font-display text-[1.05rem] leading-snug text-green sm:text-xl">{p.t}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">{p.d}</p>
             </Reveal>
           ))}
         </div>
@@ -128,7 +134,7 @@ export default async function Home() {
 
       {/* offer */}
       {coupon && (
-        <section className="container-x py-20 md:py-28">
+        <section className="container-x py-14 md:py-20">
           <Reveal>
             <div className="relative grid items-center gap-8 overflow-hidden border border-line bg-sandal/60 p-8 md:p-14 lg:grid-cols-12">
               <BotanicalSprig className="pointer-events-none absolute -bottom-6 -right-4 hidden w-36 opacity-80 md:block" />
