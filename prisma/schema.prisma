@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  phone        String   @default("")
+  passwordHash String
+  role         String   @default("customer") // customer | admin
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String
+  slug        String    @unique
+  description String    @default("")
+  image       String    @default("")
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  products    Product[]
+}
+
+model Product {
+  id           Int       @id @default(autoincrement())
+  name         String
+  slug         String    @unique
+  description  String    @default("")
+  details      String    @default("")
+  categoryId   Int?
+  category     Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  price        Int
+  comparePrice Int       @default(0)
+  stock        Int       @default(0)
+  sizes        String    @default("[]") // JSON string[]
+  colors       String    @default("[]") // JSON {name,hex}[]
+  images       String    @default("[]") // JSON string[]
+  tags         String    @default("")
+  featured     Boolean   @default(false)
+  isNew        Boolean   @default(false)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+}
+
+model Coupon {
+  id          Int       @id @default(autoincrement())
+  code        String    @unique
+  description String    @default("")
+  type        String    @default("percent") // percent | fixed
+  value       Int
+  minOrder    Int       @default(0)
+  maxDiscount Int       @default(0) // 0 = no cap
+  usageLimit  Int       @default(0) // 0 = unlimited
+  usedCount   Int       @default(0)
+  expiresAt   DateTime?
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model Order {
+  id            Int      @id @default(autoincrement())
+  orderNo       String   @unique
+  userId        Int?
+  user          User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name          String
+  email         String
+  phone         String
+  address       String
+  city          String
+  state         String
+  pincode       String
+  items         String // JSON snapshot
+  subtotal      Int
+  discount      Int      @default(0)
+  couponCode    String   @default("")
+  shipping      Int      @default(0)
+  total         Int
+  paymentMethod String   @default("cod")
+  paymentStatus String   @default("pending")
+  status        String   @default("placed") // placed | confirmed | packed | shipped | delivered | cancelled
+  notes         String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
