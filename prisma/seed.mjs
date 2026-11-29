@@ -45,8 +45,15 @@ async function main() {
   }
 
   if (!(await prisma.user.count({ where: { role: 'admin' } }))) {
-    await prisma.user.create({ data: { name: 'Aval Admin', email: 'admin@aval.in', passwordHash: hash('admin123'), role: 'admin' } });
-    console.log('Admin created → admin@aval.in / admin123 (change it in Admin → Settings)');
+    // a public deployment must not get the demo password
+    const password = process.env.ADMIN_PASSWORD || (process.env.VERCEL ? '' : 'admin123');
+    const email = (process.env.ADMIN_EMAIL || 'admin@aval.in').toLowerCase();
+    if (password.length < 8) {
+      console.warn('NO ADMIN CREATED: set ADMIN_PASSWORD (8+ characters) in the environment and redeploy.');
+    } else {
+      await prisma.user.create({ data: { name: 'Aval Admin', email, passwordHash: hash(password), role: 'admin' } });
+      console.log(`Admin created → ${email}${process.env.ADMIN_PASSWORD ? '' : ' / admin123 (change it in Admin → Settings)'}`);
+    }
   }
 
   if (await prisma.category.count()) { console.log('Catalogue already seeded — skipping.'); return; }

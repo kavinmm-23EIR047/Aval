@@ -72,13 +72,20 @@ export function ImageUploader({ value, onChange, multiple = true }: { value: str
   async function upload(files: FileList | null) {
     if (!files?.length) return;
     setErr(''); setBusy(true);
-    const fd = new FormData();
-    Array.from(files).forEach((f) => fd.append('files', f));
-    const r = await fetch('/api/admin/upload', { method: 'POST', body: fd });
-    const d = await r.json();
+    const added: string[] = [];
+    for (const file of Array.from(files)) {
+      const fd = new FormData();
+      fd.append('files', file);
+      const r = await fetch('/api/admin/upload', { method: 'POST', body: fd }).catch(() => null);
+      const d = await r?.json().catch(() => null);
+      if (!r?.ok || !d?.urls) {
+        setErr(d?.error || `${file.name} could not be uploaded. Images must be under 4 MB.`);
+        break;
+      }
+      added.push(...d.urls);
+    }
     setBusy(false);
-    if (!r.ok) return setErr(d.error);
-    onChange(multiple ? [...value, ...d.urls] : [d.urls[0]]);
+    if (added.length) onChange(multiple ? [...value, ...added] : [added[0]]);
   }
   const move = (i: number, dir: -1 | 1) => {
     const next = [...value];

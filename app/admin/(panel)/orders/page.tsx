@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
+import { like } from '@/lib/search';
 import { fmtDate, inr, ORDER_STATUSES } from '@/lib/format';
 import { StatusBadge } from '@/components/admin/ui';
 
@@ -8,7 +9,7 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const where: Prisma.OrderWhereInput = {};
   if (sp.status) where.status = sp.status;
-  if (sp.q) where.OR = [{ orderNo: { contains: sp.q.toUpperCase() } }, { name: { contains: sp.q } }, { email: { contains: sp.q.toLowerCase() } }, { phone: { contains: sp.q } }];
+  if (sp.q) where.OR = [{ orderNo: { contains: sp.q.toUpperCase() } }, { name: like(sp.q) }, { email: { contains: sp.q.toLowerCase() } }, { phone: { contains: sp.q } }];
   const [orders, groups] = await Promise.all([
     prisma.order.findMany({ where, orderBy: { createdAt: 'desc' }, take: 200 }),
     prisma.order.groupBy({ by: ['status'], _count: true }),

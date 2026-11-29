@@ -6,15 +6,94 @@ import type { Look } from './Figures';
 
 const ORDER: Look[] = ['saree', 'kurta', 'lehenga', 'anarkali'];
 
-/* Horizontal head positions (%) matching the four seated women in hero-team-scene.jpg */
-const SPEAKERS: { look: Look; label: string; x: number; hitLeft: string; hitWidth: string }[] = [
-  { look: 'saree', label: 'Sarees', x: 17.5, hitLeft: '4%', hitWidth: '24%' },
-  { look: 'kurta', label: 'Kurtas', x: 40.5, hitLeft: '28%', hitWidth: '22%' },
-  { look: 'lehenga', label: 'Lehengas', x: 61.5, hitLeft: '50%', hitWidth: '22%' },
-  { look: 'anarkali', label: 'Anarkalis', x: 83, hitLeft: '72%', hitWidth: '24%' },
+type SpeakerSpec = {
+  look: Look;
+  label: string;
+  x: number;
+  hitLeft: string;
+  hitWidth: string;
+  handSrc: string;
+  handPivot: string;
+  gestureAngles: number[];
+  eyes: { cx: number; cy: number; rx: number; ry: number; lidColor: string; lashY: number }[];
+  mouth: { cx: number; cy: number; rx: number; ry: number };
+  cheekGlow: { cx: number; cy: number };
+  blinkDelay: number;
+};
+
+/* Precision coordinates mapped to the 1376 × 768 hero-team-base.jpg scene — preserves 100% of the design */
+const SPEAKERS: SpeakerSpec[] = [
+  {
+    look: 'saree',
+    label: 'Sarees',
+    x: 17.5,
+    hitLeft: '4%',
+    hitWidth: '24%',
+    handSrc: '/assets/illustrations/hero-hand-0.png',
+    handPivot: '20.3% 73.4%',
+    gestureAngles: [0, -2.6, -0.5, -2.2, 0],
+    eyes: [
+      { cx: 289, cy: 263.5, rx: 13, ry: 5.5, lidColor: '#CA8A5A', lashY: 267 },
+      { cx: 316, cy: 263, rx: 4, ry: 5, lidColor: '#CA8A5A', lashY: 266 },
+    ],
+    mouth: { cx: 300.5, cy: 303, rx: 9.5, ry: 3 },
+    cheekGlow: { cx: 274, cy: 282 },
+    blinkDelay: 0.4,
+  },
+  {
+    look: 'kurta',
+    label: 'Kurtas',
+    x: 40.5,
+    hitLeft: '28%',
+    hitWidth: '22%',
+    handSrc: '/assets/illustrations/hero-hand-1.png',
+    handPivot: '34.0% 70.6%',
+    gestureAngles: [0, -2.5, -0.4, -2.0, 0],
+    eyes: [
+      { cx: 576, cy: 264, rx: 12, ry: 6, lidColor: '#C98A57', lashY: 268 },
+      { cx: 605.5, cy: 263.5, rx: 5.5, ry: 5.5, lidColor: '#C98A57', lashY: 267 },
+    ],
+    mouth: { cx: 592, cy: 304, rx: 11, ry: 3 },
+    cheekGlow: { cx: 562, cy: 283 },
+    blinkDelay: 1.9,
+  },
+  {
+    look: 'lehenga',
+    label: 'Lehengas',
+    x: 61.5,
+    hitLeft: '50%',
+    hitWidth: '22%',
+    handSrc: '/assets/illustrations/hero-hand-2.png',
+    handPivot: '58.3% 71.9%',
+    gestureAngles: [0, -2.6, -0.5, -2.2, 0],
+    eyes: [
+      { cx: 815, cy: 264, rx: 12, ry: 6, lidColor: '#BD8457', lashY: 268 },
+      { cx: 855.5, cy: 264.5, rx: 13.5, ry: 6.5, lidColor: '#B98052', lashY: 269 },
+    ],
+    mouth: { cx: 838, cy: 300.5, rx: 12, ry: 3.4 },
+    cheekGlow: { cx: 862, cy: 281 },
+    blinkDelay: 3.1,
+  },
+  {
+    look: 'anarkali',
+    label: 'Anarkalis',
+    x: 83,
+    hitLeft: '72%',
+    hitWidth: '24%',
+    handSrc: '/assets/illustrations/hero-hand-3.png',
+    handPivot: '82.4% 73.6%',
+    gestureAngles: [0, 3.0, 0.6, 2.5, 0],
+    eyes: [
+      { cx: 1093, cy: 263, rx: 4.5, ry: 5, lidColor: '#B87849', lashY: 266 },
+      { cx: 1126.5, cy: 264.5, rx: 12.5, ry: 6.5, lidColor: '#CE8753', lashY: 269 },
+    ],
+    mouth: { cx: 1114, cy: 302.5, rx: 8.5, ry: 3 },
+    cheekGlow: { cx: 1138, cy: 282 },
+    blinkDelay: 4.2,
+  },
 ];
 
-/** Four friends seated together in one boutique lounge having a warm group conversation. */
+/** Four friends seated together in one boutique lounge with natural eye blinks, talking smiles, and hand gestures. */
 export function ChatScene({ lines }: { lines: string[] }) {
   const [speaker, setSpeaker] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -26,6 +105,7 @@ export function ChatScene({ lines }: { lines: string[] }) {
   }, [speaker, paused]);
 
   const active = SPEAKERS[speaker];
+  const smiler = (speaker + 2) % SPEAKERS.length;
 
   return (
     <div
@@ -63,21 +143,104 @@ export function ChatScene({ lines }: { lines: string[] }) {
         />
       </div>
 
-      {/* Unified boutique seated team illustration + layered live speech bubbles */}
+      {/* Unified boutique seated team illustration + animated hand sprites, blinking eyes & talking lips */}
       <div className="relative mx-auto w-full max-w-[1160px] pt-6 sm:pt-8 md:pt-14">
         <div className="relative overflow-hidden rounded-t-[2rem] border border-line/80 bg-[#FAF4E6] shadow-[0_18px_50px_-28px_rgba(36,56,43,0.22)] md:rounded-t-[3.5rem]">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
-            className="relative aspect-[16/9] w-full"
+            className="relative aspect-[1376/768] w-full"
           >
+            {/* Base seated illustration with patched hand resting zones */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/illustrations/hero-team-scene.jpg"
+              src="/assets/illustrations/hero-team-base.jpg"
               alt="Four South Indian women in a saree, kurta, lehenga and anarkali seated together on a boutique sofa chatting happily"
               className="h-full w-full object-cover object-center select-none"
             />
+
+            {/* Individual painted hand gesture layers — active speaker gently gestures with her hand */}
+            {SPEAKERS.map((sp, i) => {
+              const talking = speaker === i;
+              return (
+                <motion.img
+                  key={sp.look}
+                  src={sp.handSrc}
+                  alt=""
+                  aria-hidden
+                  style={{ transformOrigin: sp.handPivot }}
+                  animate={{ rotate: talking ? sp.gestureAngles : 0 }}
+                  transition={
+                    talking
+                      ? { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+                      : { duration: 0.45, ease: 'easeOut' }
+                  }
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
+                />
+              );
+            })}
+
+            {/* Precision SVG facial animation overlay: staggered blinking eyes + talking smile articulation */}
+            <svg viewBox="0 0 1376 768" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+              {SPEAKERS.map((sp, i) => {
+                const talking = speaker === i;
+                const smilingWarmly = smiler === i;
+                return (
+                  <g key={sp.look}>
+                    {/* Staggered natural eye blinking */}
+                    <motion.g
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: [0, 0, 1, 1, 0, 0] }}
+                      transition={{
+                        duration: 4.6,
+                        delay: sp.blinkDelay,
+                        times: [0, 0.91, 0.935, 0.965, 0.99, 1],
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                      }}
+                    >
+                      {sp.eyes.map((e, k) => (
+                        <g key={k}>
+                          <ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} fill={e.lidColor} />
+                          <path
+                            d={`M${e.cx - e.rx + 1} ${e.lashY - 2} Q${e.cx} ${e.lashY + 3} ${e.cx + e.rx - 1} ${e.lashY - 2}`}
+                            fill="none"
+                            stroke="#221312"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                        </g>
+                      ))}
+                    </motion.g>
+
+                    {/* Talking smile articulation inside existing lip bounds */}
+                    {talking && (
+                      <motion.ellipse
+                        cx={sp.mouth.cx}
+                        cy={sp.mouth.cy}
+                        rx={sp.mouth.rx}
+                        ry={sp.mouth.ry}
+                        fill="#5E161B"
+                        style={{ transformOrigin: `${sp.mouth.cx}px ${sp.mouth.cy}px` }}
+                        animate={{ scaleY: [0.15, 0.95, 0.3, 1.05, 0.25, 0.85, 0.15] }}
+                        transition={{ duration: 1.35, repeat: Infinity, ease: 'easeInOut' }}
+                      />
+                    )}
+
+                    {/* Warm rosy smile glow on attentive listening friend */}
+                    <motion.circle
+                      cx={sp.cheekGlow.cx}
+                      cy={sp.cheekGlow.cy}
+                      r="14"
+                      fill="#E56858"
+                      animate={{ opacity: smilingWarmly || talking ? [0.04, 0.14, 0.04] : 0 }}
+                      transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
 
             {/* Soft warm spotlight aura highlighting whoever is currently speaking */}
             <motion.div

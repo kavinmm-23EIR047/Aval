@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { toView } from '@/lib/store';
+import { like } from '@/lib/search';
 import { ProductCard } from '@/components/store/ProductCard';
 import { ShopFilters } from '@/components/store/ShopFilters';
 import { EmptyMark } from '@/components/illustrations/Icons';
@@ -21,7 +22,7 @@ export default async function Shop({ searchParams }: { searchParams: SP }) {
 
   const where: Prisma.ProductWhereInput = { active: true };
   if (current) where.categoryId = current.id;
-  if (sp.q) where.OR = [{ name: { contains: sp.q } }, { tags: { contains: sp.q } }, { description: { contains: sp.q } }];
+  if (sp.q) where.OR = [{ name: like(sp.q) }, { tags: like(sp.q) }, { description: like(sp.q) }];
   if (sp.size) where.sizes = { contains: `"${sp.size}"` };
   if (sp.min || sp.max) where.price = { ...(sp.min ? { gte: Number(sp.min) } : {}), ...(sp.max ? { lte: Number(sp.max) } : {}) };
   if (sp.sale === '1') where.comparePrice = { gt: 0 };

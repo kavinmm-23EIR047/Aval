@@ -3,7 +3,6 @@ import crypto from 'crypto';
 import { cookies } from 'next/headers';
 import { prisma } from './prisma';
 
-const SECRET = process.env.SESSION_SECRET || 'dev-only-secret-change-me';
 export const SESSION_COOKIE = 'aval_session';
 
 export function hashPassword(pw: string) {
@@ -19,7 +18,15 @@ export function verifyPassword(pw: string, stored: string) {
   return known.length === test.length && crypto.timingSafeEqual(known, test);
 }
 
-const sign = (data: string) => crypto.createHmac('sha256', SECRET).update(data).digest('base64url');
+function secret() {
+  const s = process.env.SESSION_SECRET;
+  if (s) return s;
+  // never sign real sessions with a key that is visible in the source code
+  if (process.env.NODE_ENV === 'production') throw new Error('SESSION_SECRET is not set');
+  return 'local-development-only';
+}
+
+const sign = (data: string) => crypto.createHmac('sha256', secret()).update(data).digest('base64url');
 
 export function createToken(userId: number, days = 14) {
   const payload = `${userId}.${Date.now() + days * 864e5}`;

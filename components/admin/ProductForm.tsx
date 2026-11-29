@@ -55,7 +55,7 @@ export function ProductForm({ initial, categories }: { initial?: ProductInput; c
 
         <section className="card p-6">
           <h2 className="mb-1 text-2xl">Images</h2>
-          <p className="mb-4 text-xs text-muted">The first image is the cover; the second shows on hover. JPG, PNG or WEBP up to 8 MB.</p>
+          <p className="mb-4 text-xs text-muted">The first image is the cover; the second shows on hover. JPG, PNG or WEBP up to 4 MB.</p>
           <ImageUploader value={p.images} onChange={(v) => set('images', v)} />
         </section>
 
