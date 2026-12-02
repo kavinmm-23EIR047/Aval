@@ -11,14 +11,14 @@ export default function WishlistPage() {
   if (!ready) return <div className="min-h-[50vh]" />;
   return (
     <>
-    <PageHeader title="Wishlist" intro="Pieces you’ve saved. They stay here on this device." crumbs={[{ href: '/wishlist', label: 'Wishlist' }]} />
+    <PageHeader title="Wishlist" intro="Saved pieces." crumbs={[{ href: '/wishlist', label: 'Wishlist' }]} />
     <div className="container-x py-12">
       {wishlist.length === 0 ? (
         <div className="flex flex-col items-center py-16 text-center">
           <EmptyMark kind="heart" />
           <p className="mt-6 font-display text-2xl">Nothing saved yet</p>
-          <p className="mt-2 text-muted">Tap the heart on any piece to keep it here.</p>
-          <Link href="/shop" className="btn mt-6">Browse the boutique</Link>
+          <p className="mt-2 text-muted">Save pieces you love as you browse.</p>
+          <Link href="/shop" className="btn mt-6">Explore collection</Link>
         </div>
       ) : (
         <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">

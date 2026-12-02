@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useCart } from './CartProvider';
 import { QtyStepper } from './CartDrawer';
 import { inr } from '@/lib/format';
-import type { ProductView } from '@/lib/store';
+import type { ProductView } from '@/lib/catalog';
 import { LineIcon } from '../illustrations/Icons';
 
 export function ProductDetail({ p, freeShippingMin, whatsapp }: { p: ProductView; freeShippingMin: number; whatsapp?: string }) {
@@ -48,14 +48,14 @@ export function ProductDetail({ p, freeShippingMin, whatsapp }: { p: ProductView
               style={{ transformOrigin: zoom ? `${zoom.x}% ${zoom.y}%` : 'center' }}
               className="absolute inset-0 h-full w-full object-cover" />
           </AnimatePresence>
-          {p.isNew && <span className="badge absolute left-4 top-4 bg-paper text-green">New</span>}
+          {p.isNew && <span className="badge absolute left-4 top-4 border border-line bg-paper text-ink">New</span>}
         </div>
       </div>
 
       {/* info */}
       <div className="md:sticky md:top-28 md:self-start">
         {p.category && <p className="eyebrow">{p.category.name}</p>}
-        <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="t-h2 mt-2 text-green">{p.name}</motion.h1>
+        <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="t-h2 mt-2 text-ink">{p.name}</motion.h1>
         <div className="mt-4 flex items-baseline gap-3">
           <span className="text-2xl font-semibold tabular-nums">{inr(p.price)}</span>
           {off > 0 && <><span className="text-lg text-muted line-through">{inr(p.comparePrice)}</span><span className="badge bg-pink text-white">Save {off}%</span></>}
@@ -88,14 +88,14 @@ export function ProductDetail({ p, freeShippingMin, whatsapp }: { p: ProductView
           <button onClick={addToBag} disabled={soldOut} className="btn flex-1">{soldOut ? 'Sold out' : 'Add to bag'}</button>
           <motion.button whileTap={{ scale: 0.85 }} onClick={() => toggleWish({ productId: p.id, slug: p.slug, name: p.name, image: p.images[0] || '', price: p.price })}
             className="grid h-[3.25rem] w-[3.25rem] place-items-center rounded-xs border border-line transition hover:border-ink" aria-label="Wishlist" aria-pressed={wished}>
-            <svg viewBox="0 0 24 24" className="h-5 w-5"><path d="M12 20s-7-4.4-8.5-9A4.6 4.6 0 0 1 12 6.5 4.6 4.6 0 0 1 20.5 11C19 15.6 12 20 12 20Z" fill={wished ? '#C2569B' : 'none'} stroke={wished ? '#C2569B' : '#2A1F22'} strokeWidth="1.6" /></svg>
+            <svg viewBox="0 0 24 24" className="h-5 w-5"><path d="M12 20s-7-4.4-8.5-9A4.6 4.6 0 0 1 12 6.5 4.6 4.6 0 0 1 20.5 11C19 15.6 12 20 12 20Z" fill={wished ? '#D36CA9' : 'none'} stroke={wished ? '#D36CA9' : '#261C22'} strokeWidth="1.6" /></svg>
           </motion.button>
         </div>
-        {!soldOut && p.stock <= 5 && <p className="mt-3 flex items-center gap-2 text-sm text-pink-deep"><span className="h-2 w-2 animate-pulse rounded-full bg-pink-deep" />Only {p.stock} left — she’s popular!</p>}
+        {!soldOut && p.stock <= 5 && <p className="mt-3 flex items-center gap-2 text-sm text-pink-deep"><span className="h-2 w-2 animate-pulse rounded-full bg-pink-deep" />Only {p.stock} left</p>}
         {whatsapp && (
           <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hi Aval! I'm interested in ${p.name}`)}`} target="_blank" rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm text-leaf underline-offset-4 hover:underline">
-            <LineIcon kind="chat" className="h-5 w-5" /> Ask about fit or colour on WhatsApp
+            className="mt-4 inline-flex items-center gap-2 text-sm text-pink-deep underline-offset-4 hover:underline">
+            <LineIcon kind="chat" className="h-5 w-5" /> Styling help on WhatsApp
           </a>
         )}
 
@@ -116,7 +116,7 @@ export function ProductDetail({ p, freeShippingMin, whatsapp }: { p: ProductView
           <AnimatePresence mode="wait">
             <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="whitespace-pre-line pt-4 text-[15px] leading-relaxed text-muted">
               {tab === 'desc' && p.description}
-              {tab === 'details' && (p.details || 'Details coming soon.')}
+              {tab === 'details' && (p.details || 'Crafted with care.')}
               {tab === 'ship' && `Dispatched within 2–3 working days. Delivery in 4–7 days across India.\nFree shipping on orders above ${inr(freeShippingMin)}. Cash on delivery available.\nEasy 7-day exchange on unworn pieces with tags intact.`}
             </motion.div>
           </AnimatePresence>

@@ -1,38 +1,59 @@
+'use client';
 import Link from 'next/link';
-import { getUser } from '@/lib/auth';
-import { prisma } from '@/lib/prisma';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { fmtDate, inr } from '@/lib/format';
+import { getDemoOrders, getDemoUser, type DemoOrder, type DemoUser } from '@/lib/client-store';
 import { AuthForms, LogoutButton } from '@/components/store/AuthForms';
 import { WelcomePortrait } from '@/components/store/WelcomePortrait';
 
+function AccountContent() {
+  const sp = useSearchParams();
+  const router = useRouter();
+  const [ready, setReady] = useState(false);
+  const [user, setUser] = useState<DemoUser | null>(null);
+  const [orders, setOrders] = useState<DemoOrder[]>([]);
 
-export const metadata = { title: 'My account' };
+  const sync = () => {
+    setUser(getDemoUser());
+    setOrders(getDemoOrders());
+    setReady(true);
+  };
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const user = await getUser();
-  const { next } = await searchParams;
+  useEffect(() => {
+    sync();
+  }, []);
+
+  if (!ready) return <div className="min-h-[60vh]" />;
+
+  const next = sp.get('next');
+  const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '';
 
   if (!user) {
     return (
       <div className="container-x grid max-w-5xl items-center gap-8 py-10 md:grid-cols-2 md:gap-10 md:py-14">
         <WelcomePortrait />
-        <AuthForms next={next && next.startsWith('/') && !next.startsWith('//') ? next : '/account'} />
+        <AuthForms
+          next={safeNext || '/account'}
+          onSuccess={() => {
+            if (safeNext) router.push(safeNext);
+            else sync();
+          }}
+        />
       </div>
     );
   }
 
-  const orders = await prisma.order.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' } });
   return (
     <div className="container-x max-w-4xl py-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="t-kicker">Vanakkam</p>
-          <h1 className="t-h2 mt-2 text-green">Hello, {user.name.split(' ')[0]}</h1>
+          <p className="t-kicker">Account</p>
+          <h1 className="t-h2 mt-2 text-ink">Hello, {user.name.split(' ')[0]}</h1>
           <p className="mt-1 text-sm text-muted">{user.email}</p>
         </div>
         <div className="flex gap-3">
-          {user.role === 'admin' && <Link href="/admin" className="btn btn-gold">Admin panel</Link>}
-          <LogoutButton />
+          <LogoutButton onLogout={sync} />
         </div>
       </div>
 
@@ -44,29 +65,34 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
       ) : (
         <ul className="mt-5 space-y-3">
-          {orders.map((o) => {
-            const items = JSON.parse(o.items) as { image: string }[];
-            return (
-              <li key={o.id}>
-                <Link href={`/order/${o.orderNo}`} className="card flex flex-wrap items-center gap-4 p-4 transition hover:border-pink">
-                  <div className="flex -space-x-4">
-                    {items.slice(0, 3).map((it, i) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={i} src={it.image} alt="" className="h-16 w-13 object-cover ring-2 ring-paper" style={{ width: 52 }} />
-                    ))}
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-medium">{o.orderNo}</p>
-                    <p className="text-xs text-muted">{fmtDate(o.createdAt)} · {items.length} item{items.length > 1 ? 's' : ''}</p>
-                  </div>
-                  <span className="badge bg-sandal capitalize text-ink">{o.status}</span>
-                  <p className="font-display text-xl">{inr(o.total)}</p>
-                </Link>
-              </li>
-            );
-          })}
+          {orders.map((o) => (
+            <li key={o.orderNo}>
+              <Link href={`/order/${o.orderNo}?email=${encodeURIComponent(o.email)}`} className="card flex flex-wrap items-center gap-4 p-4 transition hover:border-pink">
+                <div className="flex -space-x-4">
+                  {o.items.slice(0, 3).map((it, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={i} src={it.image} alt="" className="h-16 w-13 object-cover ring-2 ring-paper" style={{ width: 52 }} />
+                  ))}
+                </div>
+                <div className="flex-1">
+                  <p className="font-medium">{o.orderNo}</p>
+                  <p className="text-xs text-muted">{fmtDate(o.createdAt)} · {o.items.length} item{o.items.length > 1 ? 's' : ''}</p>
+                </div>
+                <span className="badge bg-sandal capitalize text-ink">{o.status}</span>
+                <p className="font-display text-xl">{inr(o.total)}</p>
+              </Link>
+            </li>
+          ))}
         </ul>
       )}
     </div>
+  );
+}
+
+export default function AccountPage() {
+  return (
+    <Suspense fallback={<div className="min-h-[60vh]" />}>
+      <AccountContent />
+    </Suspense>
   );
 }

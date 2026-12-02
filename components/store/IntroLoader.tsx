@@ -6,8 +6,8 @@ import { Wordmark } from '../illustrations/Wordmark';
 const KEY = 'aval_intro_seen';
 
 /**
- * Opening screen, once per visit: the big footer logo on green. Letters rise, the
- * periwinkle blooms above “ள”, the tagline writes in, then the panel lifts away.
+ * Opening screen, once per visit: calm Vanilla (#F9F6ED) canvas with a
+ * Goldenrod (#E6B95C) accent band, avaள wordmark, and Periwinkle bloom.
  */
 export function IntroLoader() {
   const [show, setShow] = useState(true);
@@ -18,7 +18,7 @@ export function IntroLoader() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (seen || reduced) { setShow(false); return; }
     document.documentElement.style.overflow = 'hidden';
-    const t = setTimeout(() => setShow(false), 2600);
+    const t = setTimeout(() => setShow(false), 2200);
     return () => { clearTimeout(t); document.documentElement.style.overflow = ''; };
   }, []);
 
@@ -27,20 +27,20 @@ export function IntroLoader() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div key="intro" className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-green"
-          exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.9, ease: [0.7, 0, 0.2, 1] }}
+        <motion.div key="intro" className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-vanilla"
+          exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.85, ease: [0.7, 0, 0.2, 1] }}
           onClick={() => setShow(false)} aria-label="Loading Aval" role="status">
-          <div className="kolam-dots pointer-events-none absolute inset-0 opacity-25" />
-          <motion.div exit={{ y: -60, opacity: 0 }} transition={{ duration: 0.6 }} className="relative pt-[8vh]">
-            <Wordmark size="min(30vw, 15rem)" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gold md:w-6" aria-hidden />
+          <motion.div exit={{ y: -50, opacity: 0 }} transition={{ duration: 0.5 }} className="relative pt-[4vh]">
+            <Wordmark size="min(26vw, 12rem)" tone="gold" />
           </motion.div>
-          <motion.p className="relative mt-6 font-script text-[clamp(1.8rem,4vw,2.8rem)] text-ivory/90"
+          <motion.p className="relative mt-5 text-xs font-semibold uppercase tracking-[0.26em] text-muted"
             initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }} animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
-            transition={{ delay: 1.1, duration: 1, ease: 'easeInOut' }}>
+            transition={{ delay: 0.75, duration: 0.8, ease: 'easeInOut' }}>
             the essence of her
           </motion.p>
-          <div className="absolute bottom-10 h-px w-40 overflow-hidden bg-ivory/15">
-            <motion.div className="h-full bg-gold" initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 2.4, ease: 'easeInOut' }} />
+          <div className="absolute bottom-10 h-px w-40 overflow-hidden bg-line">
+            <motion.div className="h-full bg-gold" initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 2.0, ease: 'easeInOut' }} />
           </div>
         </motion.div>
       )}

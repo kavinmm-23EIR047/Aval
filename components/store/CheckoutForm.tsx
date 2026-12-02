@@ -5,28 +5,32 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from './CartProvider';
 import { inr } from '@/lib/format';
+import { evaluateCouponClient } from '@/lib/catalog';
+import { getDemoUser, saveDemoOrder } from '@/lib/client-store';
 import { EmptyMark } from '../illustrations/Icons';
 
 const STATES = ['Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
 
-type U = { name: string; email: string; phone: string } | null;
-
-export function CheckoutForm({ user, shippingFee, freeMin, cod, online }: { user: U; shippingFee: number; freeMin: number; cod: boolean; online: boolean }) {
+export function CheckoutForm({ shippingFee, freeMin, cod, online }: { shippingFee: number; freeMin: number; cod: boolean; online: boolean }) {
   const { items, subtotal, clear, ready } = useCart();
   const router = useRouter();
-  const [f, setF] = useState({ name: user?.name || '', email: user?.email || '', phone: user?.phone || '', address: '', city: '', state: 'Tamil Nadu', pincode: '', notes: '' });
+  const [f, setF] = useState({ name: '', email: '', phone: '', address: '', city: '', state: 'Tamil Nadu', pincode: '', notes: '' });
   const [pay, setPay] = useState<'cod' | 'online'>(cod ? 'cod' : 'online');
   const [code, setCode] = useState('');
   const [coupon, setCoupon] = useState<{ code: string; discount: number; description: string } | null>(null);
   const [couponErr, setCouponErr] = useState('');
-  const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // re-validate an applied coupon if the bag changes
+  useEffect(() => {
+    const u = getDemoUser();
+    if (u) setF((prev) => ({ ...prev, name: prev.name || u.name, email: prev.email || u.email, phone: prev.phone || u.phone }));
+  }, []);
+
   useEffect(() => {
     if (!coupon) return;
-    fetch('/api/coupons/validate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: coupon.code, subtotal }) })
-      .then(async (r) => { const d = await r.json(); if (r.ok) setCoupon(d); else { setCoupon(null); setCouponErr(d.error); } });
+    const res = evaluateCouponClient(coupon.code, subtotal);
+    if (res.coupon) setCoupon({ code: res.coupon.code, discount: res.coupon.discount, description: res.coupon.description });
+    else { setCoupon(null); setCouponErr(res.error || ''); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subtotal]);
 
@@ -35,25 +39,43 @@ export function CheckoutForm({ user, shippingFee, freeMin, cod, online }: { user
   const total = subtotal - discount + shipping;
   const up = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
-  async function applyCoupon(e?: React.FormEvent) {
+  function applyCoupon(e?: React.FormEvent) {
     e?.preventDefault();
     setCouponErr('');
-    const r = await fetch('/api/coupons/validate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, subtotal }) });
-    const d = await r.json();
-    if (r.ok) { setCoupon(d); setCode(''); } else setCouponErr(d.error);
+    const res = evaluateCouponClient(code, subtotal);
+    if (res.coupon) {
+      setCoupon({ code: res.coupon.code, discount: res.coupon.discount, description: res.coupon.description });
+      setCode('');
+    } else {
+      setCouponErr(res.error || 'Invalid coupon.');
+    }
   }
 
-  async function placeOrder(e: React.FormEvent) {
+  function placeOrder(e: React.FormEvent) {
     e.preventDefault();
-    setErr(''); setBusy(true);
-    const r = await fetch('/api/orders', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...f, paymentMethod: pay, coupon: coupon?.code, items: items.map((i) => ({ productId: i.productId, size: i.size, qty: i.qty })) }),
+    setBusy(true);
+    const orderNo = `AV${Math.floor(100000 + Math.random() * 899999)}`;
+    saveDemoOrder({
+      orderNo,
+      name: f.name.trim(),
+      email: f.email.trim().toLowerCase(),
+      phone: f.phone.trim(),
+      address: f.address.trim(),
+      city: f.city.trim(),
+      state: f.state,
+      pincode: f.pincode.trim(),
+      items: items.map((i) => ({ name: i.name, slug: i.slug, image: i.image, size: i.size, price: i.price, qty: i.qty })),
+      subtotal,
+      discount,
+      couponCode: coupon?.code || '',
+      shipping,
+      total,
+      paymentMethod: pay,
+      status: 'placed',
+      createdAt: new Date().toISOString(),
     });
-    const d = await r.json();
-    if (!r.ok) { setErr(d.error); setBusy(false); return; }
     clear();
-    router.push(`/order/${d.orderNo}?email=${encodeURIComponent(f.email)}&new=1`);
+    router.push(`/order/${orderNo}?email=${encodeURIComponent(f.email.trim())}&new=1`);
   }
 
   if (!ready) return <div className="min-h-[50vh]" />;
@@ -61,8 +83,8 @@ export function CheckoutForm({ user, shippingFee, freeMin, cod, online }: { user
     return (
       <div className="container-x flex flex-col items-center py-24 text-center">
         <EmptyMark />
-        <h1 className="section-title mt-6">Nothing to check out yet</h1>
-        <Link href="/shop" className="btn mt-8">Explore the boutique</Link>
+        <h1 className="section-title mt-6">Your bag is empty</h1>
+        <Link href="/shop" className="btn mt-8">Explore collection</Link>
       </div>
     );
   }
@@ -70,8 +92,8 @@ export function CheckoutForm({ user, shippingFee, freeMin, cod, online }: { user
   return (
     <div className="container-x py-12">
       <div className="mb-8 border-b border-line pb-8">
-        <h1 className="t-h2 text-green">Checkout</h1>
-        {!user && <p className="mt-3 text-sm text-muted">Have an account? <Link href="/account?next=/checkout" className="text-pink-deep underline underline-offset-4">Sign in</Link> to track orders easily.</p>}
+        <h1 className="t-h2 text-ink">Checkout</h1>
+        <p className="mt-3 text-sm text-muted">Have an account? <Link href="/account?next=/checkout" className="text-pink-deep underline underline-offset-4">Sign in</Link> to track orders.</p>
       </div>
 
       <form onSubmit={placeOrder} className="grid gap-10 lg:grid-cols-[1fr_400px]">
@@ -105,7 +127,7 @@ export function CheckoutForm({ user, shippingFee, freeMin, cod, online }: { user
             <h2 className="mb-5 flex items-center gap-3 text-2xl"><Step n={3} />Payment</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {cod && <PayOption on={pay === 'cod'} onClick={() => setPay('cod')} title="Cash on delivery" sub="Pay when your parcel arrives" />}
-              {online && <PayOption on={pay === 'online'} onClick={() => setPay('online')} title="UPI / Card" sub="We’ll send a secure payment link" />}
+              {online && <PayOption on={pay === 'online'} onClick={() => setPay('online')} title="UPI / Card" sub="Secure payment link" />}
             </div>
           </fieldset>
         </div>
@@ -118,7 +140,7 @@ export function CheckoutForm({ user, shippingFee, freeMin, cod, online }: { user
                 <div className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={i.image} alt="" className="h-16 w-13 rounded-xs object-cover" style={{ width: 52 }} />
-                  <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-ink text-[10px] text-cream">{i.qty}</span>
+                  <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-ink text-[10px] text-vanilla">{i.qty}</span>
                 </div>
                 <div className="flex-1 text-sm"><p className="font-medium leading-tight">{i.name}</p>{i.size && <p className="text-xs text-muted">{i.size}</p>}</div>
                 <p className="text-sm">{inr(i.price * i.qty)}</p>
@@ -144,14 +166,12 @@ export function CheckoutForm({ user, shippingFee, freeMin, cod, online }: { user
 
           <dl className="mt-5 space-y-2 text-sm">
             <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{inr(subtotal)}</dd></div>
-            {discount > 0 && <div className="flex justify-between text-leaf"><dt>Discount</dt><dd>−{inr(discount)}</dd></div>}
+            {discount > 0 && <div className="flex justify-between text-ink"><dt>Discount</dt><dd>−{inr(discount)}</dd></div>}
             <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd>{shipping ? inr(shipping) : 'Free'}</dd></div>
           </dl>
           <div className="mt-4 flex justify-between border-t border-line pt-4 font-display text-3xl"><span>Total</span><motion.span key={total} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>{inr(total)}</motion.span></div>
 
-          {err && <p className="mt-4 rounded-xs bg-blush px-4 py-3 text-sm text-pink-deep" role="alert">{err}</p>}
           <button className="btn mt-6 w-full" disabled={busy}>{busy ? 'Placing your order…' : `Place order · ${inr(total)}`}</button>
-          <p className="mt-3 text-center text-xs text-muted">Your details are used only to deliver this order.</p>
         </aside>
       </form>
     </div>

@@ -15,7 +15,7 @@ const petal: Variants = {
   show: { scale: 1, transition: { type: 'spring', stiffness: 110, damping: 10 } },
 };
 
-/** The five-petal periwinkle from the Aval logo: petals unfold, then it turns gently. */
+/** Five-petal periwinkle emblem above ள from the Aval logo. */
 function LogoFlower() {
   return (
     <motion.svg viewBox="-50 -50 100 100" width="1em" height="1em" className="overflow-visible" variants={flower} aria-hidden>
@@ -25,32 +25,53 @@ function LogoFlower() {
           <g key={a} transform={`rotate(${a})`}>
             <motion.g variants={petal}>
               <circle r="46" fill="none" />
-              <path d="M0 0 C -20 -8 -30 -40 -4 -44 C 20 -47 26 -24 12 -10 C 8 -5 4 -2 0 0Z" fill="#CF6CA8" stroke="#A8508A" strokeWidth="3" strokeLinejoin="round" />
-              <path d="M1 -7 Q 0 -22 -3 -34" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M0 0 C -20 -8 -30 -40 -4 -44 C 20 -47 26 -24 12 -10 C 8 -5 4 -2 0 0Z" fill="#D36CA9" stroke="#A6427E" strokeWidth="2.8" strokeLinejoin="round" />
+              <path d="M1 -7 Q 0 -22 -3 -34" fill="none" stroke="#F9F6ED" strokeOpacity=".45" strokeWidth="1.6" strokeLinecap="round" />
             </motion.g>
           </g>
         ))}
-        <circle r="7" fill="#E3B04B" />
+        <circle r="7" fill="#E6B95C" />
       </motion.g>
     </motion.svg>
   );
 }
 
 /**
- * “ava” + Tamil “ள” with the periwinkle above the last letter.
- * Reveals when scrolled into view. `replay` makes it reveal again every time it comes back.
+ * “ava” + Tamil “ள” with the periwinkle bloom above the last letter.
+ * Reveals when scrolled into view; `replay` re-triggers on re-entry.
  */
-export function Wordmark({ size = 40, replay = false, className = '' }: { size?: number | string; replay?: boolean; className?: string }) {
+export function Wordmark({
+  size = 40,
+  replay = false,
+  tone = 'dark',
+  className = '',
+}: {
+  size?: number | string;
+  replay?: boolean;
+  tone?: 'dark' | 'light' | 'gold';
+  className?: string;
+}) {
+  const color = tone === 'light' ? 'text-vanilla' : tone === 'gold' ? 'text-gold-deep' : 'text-gold';
   return (
     <motion.span
-      className={`relative inline-flex select-none items-baseline leading-none ${className}`} style={{ fontSize: size }}
-      role="img" aria-label="Aval"
-      variants={word} initial="hidden" whileInView="show" viewport={{ once: !replay, amount: 0.5 }}>
+      className={`relative inline-flex select-none items-baseline leading-none ${className}`}
+      style={{ fontSize: size }}
+      role="img"
+      aria-label="Aval"
+      variants={word}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: !replay, amount: 0.5 }}
+    >
       {'ava'.split('').map((ch, i) => (
-        <motion.span key={i} variants={letter} className="inline-block font-logo font-bold tracking-[-0.02em] text-gold" aria-hidden>{ch}</motion.span>
+        <motion.span key={i} variants={letter} className={`inline-block font-logo font-bold tracking-[-0.02em] ${color}`} aria-hidden>
+          {ch}
+        </motion.span>
       ))}
       <span className="relative ml-[0.02em] inline-block" aria-hidden>
-        <motion.span variants={letter} className="inline-block font-tamil text-[0.98em] font-bold text-gold">ள</motion.span>
+        <motion.span variants={letter} className={`inline-block font-tamil text-[0.98em] font-bold ${color}`}>
+          ள
+        </motion.span>
         <span className="absolute right-[-0.12em] top-[-0.36em] block text-[0.54em] leading-none">
           <LogoFlower />
         </span>

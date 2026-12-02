@@ -1,43 +1,49 @@
+'use client';
 import Link from 'next/link';
-import { prisma } from '@/lib/prisma';
-import { getUser } from '@/lib/auth';
+import { Suspense, use, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { fmtDate, inr, ORDER_STATUSES } from '@/lib/format';
+import { getDemoOrders, type DemoOrder } from '@/lib/client-store';
 import { OrderCelebration } from '@/components/store/OrderCelebration';
 import { TrackForm } from '@/components/store/TrackForm';
 
-export const metadata = { title: 'Your order' };
+function OrderContent({ orderNo }: { orderNo: string }) {
+  const sp = useSearchParams();
+  const [ready, setReady] = useState(false);
+  const [order, setOrder] = useState<DemoOrder | null>(null);
 
-type P = { params: Promise<{ orderNo: string }>; searchParams: Promise<{ email?: string; new?: string }> };
-type Item = { name: string; slug: string; image: string; size: string; price: number; qty: number };
+  const emailParam = sp.get('email')?.toLowerCase();
+  const isNew = sp.get('new');
 
-export default async function OrderPage({ params, searchParams }: P) {
-  const { orderNo } = await params;
-  const sp = await searchParams;
-  const [order, user] = await Promise.all([prisma.order.findUnique({ where: { orderNo } }), getUser()]);
+  useEffect(() => {
+    const match = getDemoOrders().find((o) => o.orderNo === orderNo.toUpperCase());
+    setOrder(match || null);
+    setReady(true);
+  }, [orderNo]);
 
-  // Only the buyer (by account or matching email) or an admin may view an order.
-  const allowed = order && ((user && (order.userId === user.id || user.role === 'admin')) || (sp.email && sp.email.toLowerCase() === order.email));
+  if (!ready) return <div className="min-h-[60vh]" />;
+
+  const allowed = order && (!emailParam || emailParam === order.email.toLowerCase());
   if (!order || !allowed) {
     return (
       <div className="container-x max-w-lg py-20 text-center">
         <h1 className="section-title">Find your order</h1>
         <p className="mt-2 text-muted">Enter your order number and the email you used at checkout.</p>
-        <div className="mt-8 text-left"><TrackForm defaultOrderNo={orderNo} error={sp.email ? 'We couldn’t find an order with those details.' : ''} /></div>
+        <div className="mt-8 text-left"><TrackForm defaultOrderNo={orderNo} error={emailParam ? 'We couldn’t find an order with those details.' : ''} /></div>
       </div>
     );
   }
 
-  const items: Item[] = JSON.parse(order.items);
   const steps = ORDER_STATUSES.filter((s) => s !== 'cancelled');
   const reached = steps.indexOf(order.status as (typeof steps)[number]);
 
   return (
     <div className="container-x max-w-4xl py-12">
-      {sp.new && <OrderCelebration name={order.name.split(' ')[0]} />}
+      {isNew && <OrderCelebration name={order.name.split(' ')[0]} />}
       <div className="text-center">
         <p className="eyebrow">Order {order.orderNo}</p>
-        <h1 className="section-title mt-2">{sp.new ? 'Thank you for your order' : 'Order details'}</h1>
-        <p className="mt-2 text-sm text-muted">Placed on {fmtDate(order.createdAt)} · {order.paymentMethod === 'cod' ? 'Cash on delivery' : 'UPI / Card — we’ll send a payment link'}</p>
+        <h1 className="section-title mt-2">{isNew ? 'Thank you for your order' : 'Order details'}</h1>
+        <p className="mt-2 text-sm text-muted">Placed on {fmtDate(order.createdAt)} · {order.paymentMethod === 'cod' ? 'Cash on delivery' : 'UPI / Card'}</p>
       </div>
 
       <div className="card mt-10 p-6 md:p-8">
@@ -47,7 +53,7 @@ export default async function OrderPage({ params, searchParams }: P) {
           <ol className="grid grid-cols-5 gap-2">
             {steps.map((s, i) => (
               <li key={s} className="flex flex-col items-center text-center">
-                <span className={`grid h-9 w-9 place-items-center rounded-full text-sm ${i <= reached ? 'bg-leaf text-cream' : 'bg-cream-2 text-muted'}`}>{i <= reached ? '✓' : i + 1}</span>
+                <span className={`grid h-9 w-9 place-items-center rounded-full text-sm ${i <= reached ? 'bg-gold text-ink' : 'bg-sandal text-muted'}`}>{i <= reached ? '✓' : i + 1}</span>
                 <span className={`mt-2 text-xs capitalize ${i <= reached ? 'text-ink' : 'text-muted'}`}>{s}</span>
               </li>
             ))}
@@ -57,7 +63,7 @@ export default async function OrderPage({ params, searchParams }: P) {
 
       <div className="mt-8 grid gap-8 md:grid-cols-[1fr_300px]">
         <ul className="card divide-y divide-line p-2">
-          {items.map((it, i) => (
+          {order.items.map((it, i) => (
             <li key={i} className="flex items-center gap-4 p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={it.image} alt="" className="h-20 w-16 rounded-xs object-cover" />
@@ -73,7 +79,7 @@ export default async function OrderPage({ params, searchParams }: P) {
           <div className="card p-6 text-sm">
             <dl className="space-y-2">
               <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{inr(order.subtotal)}</dd></div>
-              {order.discount > 0 && <div className="flex justify-between text-leaf"><dt>Discount {order.couponCode && `(${order.couponCode})`}</dt><dd>−{inr(order.discount)}</dd></div>}
+              {order.discount > 0 && <div className="flex justify-between text-ink"><dt>Discount {order.couponCode && `(${order.couponCode})`}</dt><dd>−{inr(order.discount)}</dd></div>}
               <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd>{order.shipping ? inr(order.shipping) : 'Free'}</dd></div>
             </dl>
             <div className="mt-3 flex justify-between border-t border-line pt-3 font-display text-2xl"><span>Total</span><span>{inr(order.total)}</span></div>
@@ -87,5 +93,14 @@ export default async function OrderPage({ params, searchParams }: P) {
       </div>
       <div className="mt-10 text-center"><Link href="/shop" className="btn">Continue shopping</Link></div>
     </div>
+  );
+}
+
+export default function OrderPage({ params }: { params: Promise<{ orderNo: string }> }) {
+  const { orderNo } = use(params);
+  return (
+    <Suspense fallback={<div className="min-h-[60vh]" />}>
+      <OrderContent orderNo={orderNo} />
+    </Suspense>
   );
 }

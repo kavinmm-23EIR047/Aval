@@ -41,9 +41,9 @@ export function ProductCard({ p, index = 0 }: { p: CardProduct; index?: number }
         </Link>
 
         <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
-          {soldOut ? <span className="badge bg-ink text-ivory">Sold out</span> : <>
-            {p.isNew && <span className="badge bg-paper text-green">New</span>}
-            {off > 0 && <span className="badge bg-pink text-white">−{off}%</span>}
+          {soldOut ? <span className="badge bg-ink text-vanilla">Sold out</span> : <>
+            {p.isNew && <span className="badge border border-line bg-paper text-ink">New</span>}
+            {off > 0 && <span className="badge bg-pink text-vanilla">−{off}%</span>}
           </>}
         </div>
 
@@ -52,7 +52,7 @@ export function ProductCard({ p, index = 0 }: { p: CardProduct; index?: number }
           className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-paper/90 backdrop-blur transition hover:bg-paper">
           <motion.svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" animate={wished ? { scale: [1, 1.35, 1] } : { scale: 1 }}>
             <path d="M12 20s-7-4.4-8.5-9A4.6 4.6 0 0 1 12 6.5 4.6 4.6 0 0 1 20.5 11C19 15.6 12 20 12 20Z"
-              fill={wished ? '#C2569B' : 'none'} stroke={wished ? '#C2569B' : '#2A1F22'} strokeWidth="1.4" />
+              fill={wished ? '#D36CA9' : 'none'} stroke={wished ? '#D36CA9' : '#261C22'} strokeWidth="1.4" />
           </motion.svg>
         </motion.button>
 
@@ -61,12 +61,12 @@ export function ProductCard({ p, index = 0 }: { p: CardProduct; index?: number }
             {pick && p.sizes.length > 1 ? (
               <div className="flex flex-wrap justify-center gap-1 bg-paper p-2">
                 {p.sizes.map((s) => (
-                  <button key={s} onClick={() => quickAdd(s)} className="h-9 min-w-10 rounded-xs border border-line px-2 text-xs font-medium transition hover:border-ink hover:bg-ink hover:text-ivory">{s}</button>
+                  <button key={s} onClick={() => quickAdd(s)} className="h-9 min-w-10 rounded-xs border border-line px-2 text-xs font-medium transition hover:border-ink hover:bg-ink hover:text-vanilla">{s}</button>
                 ))}
               </div>
             ) : (
               <button onClick={() => (p.sizes.length > 1 ? setPick(true) : quickAdd(p.sizes[0] || ''))}
-                className="h-12 w-full bg-ink text-sm font-semibold text-ivory transition hover:bg-green">
+                className="h-12 w-full bg-ink text-sm font-semibold text-vanilla transition hover:bg-gold hover:text-ink">
                 {p.sizes.length > 1 ? 'Choose size' : 'Add to bag'}
               </button>
             )}

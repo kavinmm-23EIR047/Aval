@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { PRODUCTS } from '@/lib/catalog';
 import { Wordmark } from '../illustrations/Wordmark';
 import { useCart } from './CartProvider';
 import { inr } from '@/lib/format';
@@ -42,37 +43,35 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
   const closeMega = () => { closeTimer.current = setTimeout(() => setMega(false), 120); };
 
   const nav = [
-    { href: '/shop?sort=new', label: 'New in' },
-    { href: '/shop?category=sarees', label: 'Sarees' },
-    { href: '/about', label: 'Our story' },
+    { href: '/#categories', label: 'Categories' },
+    { href: '/shop', label: 'Products' },
+    { href: '/about', label: 'About us' },
   ];
 
   return (
     <>
       {announcement && (
-        <div className="overflow-hidden bg-green text-[12.5px] text-ivory/90">
-          <div className="flex h-9 w-max animate-marquee items-center gap-20 whitespace-nowrap">
-            {Array.from({ length: 6 }).map((_, i) => <span key={i}>{announcement}</span>)}
-          </div>
+        <div className="border-b border-line bg-vanilla px-4 py-2 text-center text-xs font-medium text-muted">
+          {announcement}
         </div>
       )}
-      <header className={`sticky top-0 z-50 border-b transition-[background,border-color,box-shadow] duration-500 ${scrolled ? 'border-line bg-ivory/90 backdrop-blur-md' : 'border-transparent bg-ivory'}`}
+      <header className={`sticky top-0 z-50 border-b transition-[background,border-color,box-shadow] duration-500 ${scrolled ? 'border-line bg-vanilla/92 backdrop-blur-md' : 'border-transparent bg-vanilla'}`}
         onMouseLeave={closeMega}>
         <div className={`container-x grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-500 ${scrolled ? 'h-16' : 'h-20 xl:h-24'}`}>
           <div className="flex items-center gap-8">
             <button className="-ml-1 p-1 lg:hidden" onClick={() => setMenu(true)} aria-label="Open menu"><Svg d={Icon.menu} /></button>
             <nav className="hidden items-center gap-8 text-[14.5px] font-medium lg:flex">
               <button onMouseEnter={openMega} onFocus={openMega} onClick={() => setMega((m) => !m)} aria-expanded={mega}
-                className="flex items-center gap-1.5 py-2">
+                className="flex items-center gap-1.5 py-2 transition hover:text-pink-deep">
                 Shop
                 <motion.svg animate={{ rotate: mega ? 180 : 0 }} viewBox="0 0 12 12" className="h-2.5 w-2.5"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" /></motion.svg>
               </button>
-              {nav.map((n) => <Link key={n.href} href={n.href} className="link-u py-2">{n.label}</Link>)}
+              {nav.map((n) => <Link key={n.href} href={n.href} className="link-u py-2 transition hover:text-pink-deep">{n.label}</Link>)}
             </nav>
           </div>
 
           <Link href="/" className="pt-1.5" aria-label="Aval home">
-            <Wordmark size={scrolled ? 32 : 40} />
+            <Wordmark size={scrolled ? 32 : 40} tone="gold" />
           </Link>
 
           <div className="flex items-center justify-end gap-1 sm:gap-2">
@@ -87,7 +86,7 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
               <AnimatePresence>
                 {count > 0 && (
                   <motion.span key={count} initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} exit={{ scale: 0 }}
-                    className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-green px-1 text-[10px] font-bold text-ivory">
+                    className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-pink px-1 text-[10px] font-bold text-vanilla">
                     {count}
                   </motion.span>
                 )}
@@ -101,10 +100,10 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
           {mega && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}
               onMouseEnter={openMega} onMouseLeave={closeMega}
-              className="absolute inset-x-0 top-full hidden border-y border-line bg-ivory lg:block">
-              <div className="container-x grid grid-cols-[1fr_1.3fr] gap-12 py-10">
+              className="absolute inset-x-0 top-full hidden border-y border-line bg-vanilla lg:block">
+              <div className="container-x grid grid-cols-[1.2fr_1fr] gap-12 py-10">
                 <ul className="grid grid-cols-2 gap-x-10">
-                  <li className="col-span-2 mb-3"><Link href="/shop" className="t-kicker">Shop everything</Link></li>
+                  <li className="col-span-2 mb-3"><Link href="/shop" className="t-kicker">Shop all</Link></li>
                   {categories.map((c, i) => (
                     <motion.li key={c.slug} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}>
                       <Link href={`/shop?category=${c.slug}`} className="group flex items-center justify-between border-b border-line py-3 font-display text-2xl">
@@ -115,13 +114,19 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
                   ))}
                 </ul>
                 <div className="grid grid-cols-2 gap-5">
-                  {[{ href: '/shop?category=sarees', img: '/uploads/seed/cat-sarees.svg', t: 'The Kanchi silk edit' }, { href: '/shop?category=kurtas', img: '/uploads/seed/cat-kurtas.svg', t: 'Everyday kurtas' }].map((f) => (
-                    <Link key={f.href} href={f.href} className="group block">
-                      <div className="aspect-[4/5] overflow-hidden bg-sandal">
+                  {[
+                    { href: '/shop?category=threefold-grace', img: '/images/catalog/cat-threefold-grace.jpeg', t: 'Threefold Grace' },
+                    { href: '/shop?category=cool-set', img: '/images/catalog/cat-cool-set.jpeg', t: 'Cool Set' },
+                  ].map((f) => (
+                    <Link key={f.href} href={f.href} className="group block border border-line bg-paper p-3 transition hover:border-ink">
+                      <div className="arch aspect-[4/4.5] overflow-hidden bg-sandal">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={f.img} alt="" className="h-full w-full object-cover object-top transition duration-[1.2s] group-hover:scale-105" />
+                        <img src={f.img} alt={f.t} className="h-full w-full object-cover object-top transition duration-[1.1s] group-hover:scale-105" />
                       </div>
-                      <p className="mt-3 font-display text-xl">{f.t}</p>
+                      <div className="mt-3 flex items-center justify-between px-1">
+                        <p className="text-lg font-medium text-ink">{f.t}</p>
+                        <span className="text-sm text-muted transition group-hover:translate-x-1 group-hover:text-pink-deep">→</span>
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -134,13 +139,13 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
       {/* mobile menu */}
       <AnimatePresence>
         {menu && (
-          <motion.div className="fixed inset-0 z-[61] flex flex-col bg-ivory lg:hidden" initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}>
+          <motion.div className="fixed inset-0 z-[61] flex flex-col bg-vanilla lg:hidden" initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}>
             <div className="container-x flex h-20 items-center justify-between border-b border-line">
-              <Wordmark size={32} />
+              <Wordmark size={32} tone="dark" />
               <button onClick={() => setMenu(false)} aria-label="Close menu" className="p-1"><Svg d={Icon.close} /></button>
             </div>
             <nav className="container-x flex-1 overflow-y-auto py-6">
-              {[{ href: '/shop', label: 'Shop all' }, ...categories.map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name })), ...nav.filter((n) => n.label !== 'Sarees')].map((n, i) => (
+              {[{ href: '/shop', label: 'Shop all' }, ...categories.map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name })), ...nav.filter((n) => n.label !== 'Categories' && n.label !== 'Products')].map((n, i) => (
                 <motion.div key={n.href} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.035 }}>
                   <Link href={n.href} className="flex items-center justify-between border-b border-line py-3.5 font-display text-[1.65rem]">{n.label}<span className="text-sm text-muted">↗</span></Link>
                 </motion.div>
@@ -171,12 +176,13 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
 
   useEffect(() => { if (open) setTimeout(() => ref.current?.focus(), 200); else { setQ(''); setResults([]); } }, [open]);
   useEffect(() => {
-    if (q.trim().length < 2) { setResults([]); return; }
-    const t = setTimeout(async () => {
-      const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`).then((r) => r.json()).catch(() => ({ results: [] }));
-      setResults(r.results || []);
-    }, 220);
-    return () => clearTimeout(t);
+    const query = q.trim().toLowerCase();
+    if (query.length < 2) { setResults([]); return; }
+    const hits = PRODUCTS
+      .filter((p) => p.active && (p.name.toLowerCase().includes(query) || p.tags.toLowerCase().includes(query) || p.description.toLowerCase().includes(query)))
+      .slice(0, 6)
+      .map((p) => ({ name: p.name, slug: p.slug, price: p.price, image: p.images[0] || '' }));
+    setResults(hits);
   }, [q]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -188,13 +194,13 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
     <AnimatePresence>
       {open && (
         <>
-          <motion.div className="fixed inset-0 z-[69] bg-ink/30" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-          <motion.div className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-ivory" initial={{ y: '-100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: 0.45, ease: [0.7, 0, 0.2, 1] }}>
+          <div className="fixed inset-0 z-[69] bg-ink/25 backdrop-blur-[1px]" onClick={onClose} />
+          <motion.div className="fixed inset-x-0 top-0 z-[70] border-b border-line bg-vanilla" initial={{ y: '-100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: 0.45, ease: [0.7, 0, 0.2, 1] }}>
             <div className="container-x py-8 md:py-12">
               <form className="flex items-center gap-4 border-b border-ink pb-3"
                 onSubmit={(e) => { e.preventDefault(); if (q.trim()) { router.push(`/shop?q=${encodeURIComponent(q.trim())}`); onClose(); } }}>
                 <Svg d={Icon.search} className="h-6 w-6 shrink-0" />
-                <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search silk sarees, kurtas, dupattas"
+                <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search kurtis, co-ord sets, maxis, anarkalis"
                   aria-label="Search products" className="min-w-0 flex-1 bg-transparent font-display text-2xl outline-none placeholder:text-muted/50 md:text-4xl" />
                 <button type="button" onClick={onClose} aria-label="Close search"><Svg d={Icon.close} className="h-6 w-6" /></button>
               </form>
@@ -204,16 +210,16 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                     <Link href={`/product/${r.slug}`} onClick={onClose} className="group flex items-center gap-4 border-b border-line py-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={r.image} alt="" className="h-16 w-12 object-cover" />
-                      <div className="flex-1"><p className="font-medium group-hover:text-pink">{r.name}</p><p className="text-sm text-muted">{inr(r.price)}</p></div>
+                      <div className="flex-1"><p className="font-medium group-hover:text-pink-deep">{r.name}</p><p className="text-sm text-muted">{inr(r.price)}</p></div>
                     </Link>
                   </motion.div>
                 ))}
               </div>
-              {q.trim().length >= 2 && !results.length && <p className="mt-6 text-muted">No exact matches. Press Enter to search the whole shop.</p>}
+              {q.trim().length >= 2 && !results.length && <p className="mt-6 text-muted">No exact matches. Press Enter to search.</p>}
               {q.trim().length < 2 && (
                 <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
                   <span className="mr-2 text-muted">Popular:</span>
-                  {['Kanchi silk', 'Cotton kurta', 'Lehenga', 'Dupatta'].map((s) => <button key={s} type="button" className="chip" onClick={() => setQ(s)}>{s}</button>)}
+                  {['Royale Set', 'Anarkali', 'Co-ord', 'A-Line'].map((s) => <button key={s} type="button" className="chip" onClick={() => setQ(s)}>{s}</button>)}
                 </div>
               )}
             </div>

@@ -16,9 +16,8 @@ export function CartView({ shippingFee, freeMin }: { shippingFee: number; freeMi
     return (
       <div className="container-x flex flex-col items-center py-24 text-center">
         <EmptyMark />
-        <h1 className="t-h2 mt-7 text-green">Your bag is empty</h1>
-        <p className="mt-3 text-muted">Add a piece and it will show up here.</p>
-        <Link href="/shop" className="btn mt-8">Explore the boutique</Link>
+        <h1 className="t-h2 mt-7 text-ink">Your bag is empty</h1>
+        <Link href="/shop" className="btn mt-8">Explore collection</Link>
       </div>
     );
   }

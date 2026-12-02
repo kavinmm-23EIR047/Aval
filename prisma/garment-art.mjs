@@ -3,7 +3,7 @@
 // admins replace them with real photos from the admin panel.
 
 const W = 600, H = 750;
-const INK = '#3A2B2E';
+const INK = '#261C22';
 
 let uid = 0;
 const id = (p) => `${p}${++uid}`;
@@ -38,16 +38,11 @@ function motifPattern(pid, color, kind) {
   return `<pattern id="${pid}" width="48" height="48" patternUnits="userSpaceOnUse">${b(12, 12)}${b(36, 36)}</pattern>`;
 }
 
-// temple arch (gopuram-inspired) frame + kolam dot grid
+// temple arch frame + minimal hairline dots (no decorative floral illustrations)
 function backdrop(bg) {
-  const dots = [];
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) dots.push(`<circle cx="${470 + c * 18}" cy="${70 + r * 18}" r="2.6" fill="#B98A3A" opacity=".55"/>`);
   return `<rect width="${W}" height="${H}" fill="${bg}"/>
-  <path d="M120 720 L120 300 Q120 150 300 96 Q480 150 480 300 L480 720" fill="#fff" fill-opacity=".45" stroke="#B98A3A" stroke-width="2.5" stroke-dasharray="1 0"/>
-  <path d="M136 720 L136 304 Q136 168 300 114 Q464 168 464 304 L464 720" fill="none" stroke="#B98A3A" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="4 6"/>
-  <path d="M290 92 L300 74 L310 92 Z" fill="#E6B656" stroke="${INK}" stroke-width="1.2"/>
-  ${dots.join('')}
-  <path d="M470 70 q9 -14 18 0 q9 14 18 0 q9 -14 18 0 q9 14 18 0" fill="none" stroke="#B98A3A" stroke-opacity=".5" stroke-width="1.4"/>`;
+  <path d="M120 720 L120 300 Q120 150 300 96 Q480 150 480 300 L480 720" fill="#FDFBF6" fill-opacity=".6" stroke="#E6B95C" stroke-width="2"/>
+  <path d="M136 720 L136 304 Q136 168 300 114 Q464 168 464 304 L464 720" fill="none" stroke="#D36CA9" stroke-opacity=".35" stroke-width="1" stroke-dasharray="4 6"/>`;
 }
 
 const hanger = `<g stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -115,39 +110,36 @@ const shapes = {
   },
 };
 
-export function garmentSVG({ type = 'kurta', base = '#D46BAE', accent = '#E6B656', motif = 'butta', motifColor = '#FFFFFF', bg = '#F6EBDD', alt }) {
+export function garmentSVG({ type = 'kurta', base = '#D36CA9', accent = '#E6B95C', motif = 'butta', motifColor = '#F9F6ED', bg = '#F9F6ED', alt }) {
   const s = shapes[type] || shapes.kurta;
   const pid = id('m'), cid = id('c');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
 <defs>${motifPattern(pid, motifColor, motif)}<clipPath id="${cid}"><path d="${s.body}"/></clipPath></defs>
 ${backdrop(bg)}
-${leaf(70, 700, 1.7, -40)}${leaf(96, 650, 1.1, -70, '#7E9E6E')}${leaf(530, 712, 1.5, 210)}
-${periwinkle(92, 150, 34, { rot: 8 })}${periwinkle(520, 640, 26, { petal: '#E58FB8', rot: 30, opacity: 0.95 })}
-<ellipse cx="300" cy="712" rx="180" ry="12" fill="${INK}" opacity=".08"/>
+<ellipse cx="300" cy="712" rx="180" ry="10" fill="${INK}" opacity=".06"/>
 ${s.hanger ? hanger : ''}
 <path d="${s.body}" fill="${base}"/>
 <g clip-path="url(#${cid})">
-  <rect width="${W}" height="${H}" fill="url(#${pid})" opacity=".38"/>
-  <rect x="300" width="300" height="${H}" fill="${INK}" opacity=".07"/>
-  <path d="${s.folds}" fill="none" stroke="${INK}" stroke-opacity=".22" stroke-width="2.5" stroke-linecap="round"/>
+  <rect width="${W}" height="${H}" fill="url(#${pid})" opacity=".35"/>
+  <rect x="300" width="300" height="${H}" fill="${INK}" opacity=".06"/>
+  <path d="${s.folds}" fill="none" stroke="${INK}" stroke-opacity=".2" stroke-width="2" stroke-linecap="round"/>
 </g>
 ${s.extra(accent, base, alt || base)}
-<path d="${s.body}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="${s.body}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
 </svg>`;
 }
 
-export function swatchSVG({ base = '#D46BAE', accent = '#E6B656', motif = 'butta', motifColor = '#FFFFFF', bg = '#F6EBDD' }) {
+export function swatchSVG({ base = '#D36CA9', accent = '#E6B95C', motif = 'butta', motifColor = '#F9F6ED', bg = '#F9F6ED' }) {
   const pid = id('m'), cid = id('c');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
 <defs>${motifPattern(pid, motifColor, motif)}<clipPath id="${cid}"><circle cx="300" cy="370" r="220"/></clipPath></defs>
 ${backdrop(bg)}
 <g clip-path="url(#${cid})"><rect width="${W}" height="${H}" fill="${base}"/>
-<g transform="translate(300 370) scale(2.2) translate(-300 -370)"><rect width="${W}" height="${H}" fill="url(#${pid})" opacity=".5"/></g>
+<g transform="translate(300 370) scale(2.2) translate(-300 -370)"><rect width="${W}" height="${H}" fill="url(#${pid})" opacity=".45"/></g>
 <rect x="0" y="530" width="${W}" height="70" fill="${accent}"/>
-<rect x="0" y="542" width="${W}" height="4" fill="#fff" opacity=".6"/><rect x="0" y="584" width="${W}" height="4" fill="#fff" opacity=".6"/></g>
-<circle cx="300" cy="370" r="220" fill="none" stroke="${INK}" stroke-width="3.5"/>
-<circle cx="300" cy="370" r="232" fill="none" stroke="#B98A3A" stroke-width="1.5" stroke-dasharray="3 7"/>
-${periwinkle(478, 176, 38)}${leaf(100, 610, 1.5, -20)}
-<text x="300" y="680" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#6E5A3C">fabric detail</text>
+<rect x="0" y="542" width="${W}" height="4" fill="#F9F6ED" opacity=".6"/><rect x="0" y="584" width="${W}" height="4" fill="#F9F6ED" opacity=".6"/></g>
+<circle cx="300" cy="370" r="220" fill="none" stroke="${INK}" stroke-width="3"/>
+<circle cx="300" cy="370" r="232" fill="none" stroke="#E6B95C" stroke-width="1.4" stroke-dasharray="3 7"/>
+<text x="300" y="680" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#6E6268">fabric detail</text>
 </svg>`;
 }

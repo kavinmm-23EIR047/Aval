@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { AnimatePresence, motion, type PanInfo } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { Periwinkle } from '../illustrations/Botanicals';
 
 type Cat = { name: string; slug: string; image: string; description: string; count: number };
 
@@ -24,12 +23,12 @@ function CategoryCard({ c, i }: { c: Cat; i: number }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={c.image}
-            alt=""
+            alt={c.name}
             loading="lazy"
             className="h-full w-full object-cover object-center transition duration-[900ms] ease-out group-hover:scale-105"
           />
         </div>
-        {/* gold arch outline sized cleanly to 4:4.5 */}
+        {/* Goldenrod arch outline sized cleanly to 4:4.5 */}
         <svg
           viewBox="0 0 300 338"
           preserveAspectRatio="none"
@@ -39,7 +38,7 @@ function CategoryCard({ c, i }: { c: Cat; i: number }) {
           <motion.path
             d={archFrame}
             fill="none"
-            stroke="#D9A43A"
+            stroke="#E6B95C"
             strokeWidth="1.4"
             vectorEffect="non-scaling-stroke"
             initial={{ pathLength: 0, opacity: 0 }}
@@ -49,18 +48,16 @@ function CategoryCard({ c, i }: { c: Cat; i: number }) {
           />
         </svg>
         <motion.span
-          className="absolute left-1/2 top-0 -ml-[19px] -mt-6 block"
           aria-hidden
-          variants={{ rest: { scale: 0, rotate: -140 }, hover: { scale: 1, rotate: 0 } }}
-          transition={{ type: 'spring', stiffness: 180, damping: 13 }}
-        >
-          <Periwinkle size={38} still />
-        </motion.span>
+          variants={{ rest: { scale: 0, opacity: 0 }, hover: { scale: 1, opacity: 1 } }}
+          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+          className="absolute left-1/2 top-0 -ml-1.5 -mt-1.5 block h-3 w-3 rotate-45 border border-gold bg-pink"
+        />
       </motion.div>
-      <div className="mt-1.5 flex flex-1 items-center justify-between gap-2 border border-line bg-paper px-3 py-2.5 transition-colors duration-300 group-hover:border-green group-hover:bg-green group-hover:text-ivory">
+      <div className="mt-1.5 flex flex-1 items-center justify-between gap-2 border border-line bg-paper px-3 py-2.5 transition-colors duration-300 group-hover:border-gold group-hover:bg-sandal group-hover:text-ink">
         <div className="min-w-0">
           <p className="truncate font-display text-[1.1rem] leading-tight sm:text-[1.2rem]">{c.name}</p>
-          <p className="text-[11px] text-muted transition-colors group-hover:text-ivory/70">
+          <p className="text-[11px] text-muted transition-colors group-hover:text-vanilla/70">
             {c.count} {c.count === 1 ? 'style' : 'styles'}
           </p>
         </div>
@@ -79,12 +76,19 @@ function ShopAllCard({ total }: { total: number }) {
   return (
     <Link
       href="/shop"
-      className="group flex h-full flex-col items-center justify-center border border-line bg-green p-4 text-center text-ivory transition hover:bg-ink sm:p-5"
+      className="group relative flex h-full flex-col items-center justify-center overflow-hidden border border-gold/70 bg-sandal p-4 text-center text-ink transition hover:bg-gold/35 sm:p-5"
     >
-      <Periwinkle size={58} />
-      <p className="mt-3 font-display text-xl sm:text-2xl">Shop all</p>
-      <p className="mt-1 text-xs text-ivory/70">{total} styles in the boutique</p>
-      <span className="btn btn-gold btn-sm mt-3.5">
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+        className="grid h-14 w-14 place-items-center rounded-full border border-dashed border-gold-deep/60"
+        aria-hidden
+      >
+        <span className="h-2.5 w-2.5 rotate-45 bg-pink" />
+      </motion.div>
+      <p className="mt-4 text-xl font-semibold sm:text-2xl">Shop all</p>
+      <p className="mt-1 text-xs text-muted">{total} styles</p>
+      <span className="btn btn-gold btn-sm mt-4">
         Browse <span className="arrow" aria-hidden>→</span>
       </span>
     </Link>
@@ -123,7 +127,6 @@ export function CategoryRail({ categories }: { categories: Cat[] }) {
     setPage((p) => (p >= totalPages ? 0 : p));
   }, [totalPages]);
 
-  // Auto-slide every 4s on mobile & tablet when not hovered/interacted
   useEffect(() => {
     if (paused || totalPages <= 1) return;
     const t = setTimeout(() => {
@@ -144,13 +147,11 @@ export function CategoryRail({ categories }: { categories: Cat[] }) {
     else if (info.offset.x > 45) go(page - 1);
   };
 
-  // Clamp last page start so tablet/mobile slides always stay full without blank trailing gaps
   const start = Math.min(page * perPage, Math.max(0, items.length - perPage));
   const visible = items.slice(start, start + perPage);
 
   return (
     <>
-      {/* Mobile & Tablet (< lg): compact paginated auto-sliding carousel */}
       <div
         className="pt-3 lg:hidden"
         onMouseEnter={() => setPaused(true)}
@@ -184,7 +185,6 @@ export function CategoryRail({ categories }: { categories: Cat[] }) {
           </AnimatePresence>
         </div>
 
-        {/* Pagination controls + dots */}
         {totalPages > 1 && (
           <div className="mt-5 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -192,7 +192,7 @@ export function CategoryRail({ categories }: { categories: Cat[] }) {
                 type="button"
                 onClick={() => go(page - 1)}
                 aria-label="Previous collections"
-                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-sm transition hover:border-green hover:bg-green hover:text-ivory"
+                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-sm transition hover:border-ink hover:bg-ink hover:text-vanilla"
               >
                 ←
               </button>
@@ -200,7 +200,7 @@ export function CategoryRail({ categories }: { categories: Cat[] }) {
                 type="button"
                 onClick={() => go(page + 1)}
                 aria-label="Next collections"
-                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-sm transition hover:border-green hover:bg-green hover:text-ivory"
+                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-sm transition hover:border-ink hover:bg-ink hover:text-vanilla"
               >
                 →
               </button>
@@ -218,7 +218,7 @@ export function CategoryRail({ categories }: { categories: Cat[] }) {
                     aria-label={`Collection page ${i + 1}`}
                     onClick={() => go(i)}
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      active ? 'w-6 bg-green' : 'w-2 bg-line hover:bg-muted'
+                      active ? 'w-6 bg-gold-deep' : 'w-2 bg-line hover:bg-gold'
                     }`}
                   />
                 );
@@ -232,8 +232,7 @@ export function CategoryRail({ categories }: { categories: Cat[] }) {
         )}
       </div>
 
-      {/* Desktop (lg+): compact 4-column grid */}
-      <div className="mx-auto hidden max-w-[980px] pt-4 lg:grid lg:grid-cols-4 lg:gap-5">
+      <div className="mx-auto hidden max-w-[1160px] pt-4 lg:grid lg:grid-cols-5 lg:gap-4">
         {items.map((it) =>
           it.type === 'cat' ? (
             <CategoryCard key={it.cat.slug} c={it.cat} i={it.index} />

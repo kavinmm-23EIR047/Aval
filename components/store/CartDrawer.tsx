@@ -33,18 +33,18 @@ export function CartDrawer({ freeShippingMin }: { freeShippingMin: number }) {
     <AnimatePresence>
       {drawer && (
         <>
-          <motion.div className="fixed inset-0 z-[60] bg-ink/40 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} />
+          <motion.div className="fixed inset-0 z-[60] bg-ink/30 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} />
           <motion.aside role="dialog" aria-label="Shopping bag"
             className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-md flex-col bg-cream shadow-2xl"
             initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 28, stiffness: 260 }}>
             <div className="flex items-center justify-between border-b border-line px-6 py-5">
-              <h2 className="text-2xl text-green">Your bag</h2>
+              <h2 className="text-2xl font-semibold text-ink">Your bag</h2>
               <button onClick={() => setDrawer(false)} aria-label="Close bag"><Svg d={<path d="M6 6l12 12M18 6 6 18" />} /></button>
             </div>
 
             {items.length > 0 && freeShippingMin > 0 && (
               <div className="px-6 pt-4">
-                <p className="text-sm text-muted">{left > 0 ? <>You’re <b className="text-pink-deep">{inr(left)}</b> away from free shipping</> : <>You have <b className="text-leaf">free shipping</b> on this order</>}</p>
+                <p className="text-sm text-muted">{left > 0 ? <>Add <b className="text-pink-deep">{inr(left)}</b> more for free shipping</> : <>You qualify for <b className="text-ink">free shipping</b></>}</p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
                   <motion.div className="h-full rounded-full bg-gold" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ type: 'spring', damping: 20 }} />
                 </div>
@@ -56,8 +56,7 @@ export function CartDrawer({ freeShippingMin }: { freeShippingMin: number }) {
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <EmptyMark />
                   <p className="mt-5 font-display text-2xl">Your bag is empty</p>
-                  <p className="mt-1 text-sm text-muted">Add a piece and it will show up here.</p>
-                  <Link href="/shop" onClick={() => setDrawer(false)} className="btn mt-6">Start shopping</Link>
+                  <Link href="/shop" onClick={() => setDrawer(false)} className="btn mt-6">Shop collection</Link>
                 </div>
               ) : (
                 <ul className="space-y-4">
@@ -88,7 +87,7 @@ export function CartDrawer({ freeShippingMin }: { freeShippingMin: number }) {
             {items.length > 0 && (
               <div className="border-t border-line bg-paper px-6 py-5">
                 <div className="mb-1 flex justify-between font-display text-2xl"><span>Subtotal</span><span>{inr(subtotal)}</span></div>
-                <p className="mb-4 text-xs text-muted">Coupons & shipping are applied at checkout.</p>
+                <p className="mb-4 text-xs text-muted">Coupons & shipping applied at checkout.</p>
                 <div className="grid grid-cols-2 gap-3">
                   <Link href="/cart" onClick={() => setDrawer(false)} className="btn btn-ghost">View bag</Link>
                   <Link href="/checkout" onClick={() => setDrawer(false)} className="btn">Checkout</Link>

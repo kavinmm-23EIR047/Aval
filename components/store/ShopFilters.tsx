@@ -3,12 +3,12 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Free Size'];
+const SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 const PRICES = [
-  { label: 'Under ₹1,500', min: '', max: '1500' },
-  { label: '₹1,500 – ₹3,000', min: '1500', max: '3000' },
-  { label: '₹3,000 – ₹8,000', min: '3000', max: '8000' },
-  { label: 'Above ₹8,000', min: '8000', max: '' },
+  { label: 'Under ₹1,000', min: '', max: '1000' },
+  { label: '₹1,000 – ₹1,800', min: '1000', max: '1800' },
+  { label: '₹1,800 – ₹2,500', min: '1800', max: '2500' },
+  { label: 'Above ₹2,500', min: '2500', max: '' },
 ];
 
 export function ShopFilters({ categories, total }: { categories: { name: string; slug: string }[]; total: number }) {
