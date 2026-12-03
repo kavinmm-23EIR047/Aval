@@ -37,7 +37,12 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
     return () => window.removeEventListener('scroll', on);
   }, []);
   useEffect(() => { setMenu(false); setSearch(false); setMega(false); }, [pathname]);
-  useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
+  useEffect(() => {
+    document.body.style.overflow = menu ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey); };
+  }, [menu]);
 
   const openMega = () => { clearTimeout(closeTimer.current); setMega(true); };
   const closeMega = () => { closeTimer.current = setTimeout(() => setMega(false), 120); };
@@ -139,23 +144,91 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
       {/* mobile menu */}
       <AnimatePresence>
         {menu && (
-          <motion.div className="fixed inset-0 z-[61] flex flex-col bg-vanilla lg:hidden" initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}>
-            <div className="container-x flex h-20 items-center justify-between border-b border-line">
-              <Wordmark size={32} tone="dark" />
-              <button onClick={() => setMenu(false)} aria-label="Close menu" className="p-1"><Svg d={Icon.close} /></button>
-            </div>
-            <nav className="container-x flex-1 overflow-y-auto py-6">
-              {[{ href: '/shop', label: 'Shop all' }, ...categories.map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name })), ...nav.filter((n) => n.label !== 'Categories' && n.label !== 'Products')].map((n, i) => (
-                <motion.div key={n.href} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.035 }}>
-                  <Link href={n.href} className="flex items-center justify-between border-b border-line py-3.5 font-display text-[1.65rem]">{n.label}<span className="text-sm text-muted">↗</span></Link>
-                </motion.div>
-              ))}
-              <div className="mt-8 grid grid-cols-2 gap-3">
-                <Link href="/account" className="btn btn-ghost">Account</Link>
-                <Link href="/track" className="btn btn-ghost">Track order</Link>
+          <>
+            <motion.div
+              className="fixed inset-0 z-[60] bg-ink/25 backdrop-blur-[2px] lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMenu(false)}
+            />
+            <motion.aside
+              role="dialog"
+              aria-label="Mobile navigation"
+              className="fixed inset-y-0 left-0 z-[61] flex w-[88vw] max-w-[380px] flex-col border-r border-line bg-vanilla shadow-2xl lg:hidden"
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 280 }}
+            >
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
+                <Wordmark size={28} tone="gold" />
+                <button
+                  onClick={() => setMenu(false)}
+                  aria-label="Close menu"
+                  className="grid h-9 w-9 place-items-center rounded-full text-ink transition hover:bg-sandal"
+                >
+                  <Svg d={Icon.close} className="h-5 w-5" />
+                </button>
               </div>
-            </nav>
-          </motion.div>
+
+              <nav className="flex-1 overflow-y-auto px-5 py-5">
+                <ul className="divide-y divide-line border-y border-line">
+                  {[
+                    { href: '/', label: 'Home' },
+                    { href: '/shop', label: 'Shop all' },
+                    { href: '/about', label: 'About us' },
+                    { href: '/wishlist', label: 'Wishlist', count: wishlist.length },
+                  ].map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setMenu(false)}
+                        className="flex items-center justify-between py-3 text-[15px] font-medium text-ink transition hover:text-berry"
+                      >
+                        <span className="flex items-center gap-2">
+                          {item.label}
+                          {item.count ? (
+                            <span className="rounded-full bg-pink/15 px-2 py-0.5 text-[11px] font-semibold text-berry">
+                              {item.count}
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className="text-xs text-muted">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-deep">
+                    Categories
+                  </p>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    {categories.map((c) => (
+                      <Link
+                        key={c.slug}
+                        href={`/shop?category=${c.slug}`}
+                        onClick={() => setMenu(false)}
+                        className="truncate border border-line bg-paper px-3 py-2.5 text-[13px] font-medium text-ink transition hover:border-gold hover:bg-sandal/60"
+                      >
+                        {c.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </nav>
+
+              <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-line bg-paper px-5 py-4">
+                <Link href="/account" onClick={() => setMenu(false)} className="btn btn-sm">
+                  Account
+                </Link>
+                <Link href="/track" onClick={() => setMenu(false)} className="btn btn-ghost btn-sm">
+                  Track order
+                </Link>
+              </div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
 

@@ -6,16 +6,19 @@ import { STORE_SETTINGS } from '@/lib/catalog';
 export function Footer({ s, categories }: { s: typeof STORE_SETTINGS; categories: { name: string; slug: string }[] }) {
   return (
     <footer className="relative overflow-hidden bg-gold text-ink">
-      <div className="container-x pt-20">
-        <div className="grid gap-12 border-b border-ink/15 pb-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="t-h2 max-w-md text-ink">New drops and seasonal edits.</h2>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/80">Early access to new collections.</p>
-            <div className="mt-7 max-w-md"><Newsletter /></div>
+      <div className="container-x pt-12">
+        <div className="grid gap-8 border-b border-ink/15 pb-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Wordmark replay tone="light" size={44} />
+            <h2 className="mt-4 text-xl font-semibold text-ink">New drops and seasonal edits.</h2>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink/80">Early access to new collections.</p>
+            <div className="mt-5 max-w-sm"><Newsletter /></div>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
-            <FooterCol title="Shop">
-              {categories.slice(0, 9).map((c) => <li key={c.slug}><Link className="link-u hover:text-berry" href={`/shop?category=${c.slug}`}>{c.name}</Link></li>)}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:col-start-6">
+            <FooterCol title="Shop" twoCol>
+              {categories.slice(0, 9).map((c) => (
+                <li key={c.slug}><Link className="link-u hover:text-berry" href={`/shop?category=${c.slug}`}>{c.name}</Link></li>
+              ))}
             </FooterCol>
             <FooterCol title="Help">
               <li><Link className="link-u hover:text-berry" href="/track">Track order</Link></li>
@@ -33,11 +36,7 @@ export function Footer({ s, categories }: { s: typeof STORE_SETTINGS; categories
           </div>
         </div>
 
-        {/* giant avaள wordmark in Vanilla (#F9F6ED) with Periwinkle (#D36CA9) bloom */}
-        <div className="pointer-events-none flex justify-center overflow-hidden pb-4 pt-[9vw] 2xl:pt-32">
-          <Wordmark replay tone="light" size="min(24vw, 21rem)" />
-        </div>
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-ink/15 py-6 text-xs text-ink/80 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-2 py-5 text-xs text-ink/80 sm:flex-row">
           <p>© {new Date().getFullYear()} {s.store_name}. All rights reserved.</p>
           <p>{s.tagline}</p>
         </div>
@@ -46,11 +45,13 @@ export function Footer({ s, categories }: { s: typeof STORE_SETTINGS; categories
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterCol({ title, children, twoCol = false }: { title: string; children: React.ReactNode; twoCol?: boolean }) {
   return (
     <div>
-      <p className="mb-4 text-sm font-semibold text-vanilla">{title}</p>
-      <ul className="space-y-2.5 text-sm text-ink/90">{children}</ul>
+      <p className="mb-3 text-sm font-semibold text-vanilla">{title}</p>
+      <ul className={twoCol ? 'grid grid-cols-1 gap-x-4 gap-y-2 text-sm text-ink/90 xl:grid-cols-2' : 'space-y-2 text-sm text-ink/90'}>
+        {children}
+      </ul>
     </div>
   );
 }
