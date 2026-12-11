@@ -66,7 +66,7 @@ export default async function Shop({ searchParams }: { searchParams: SP }) {
           <nav className="mt-16 flex justify-center gap-2" aria-label="Pagination">
             {Array.from({ length: pages }).map((_, i) => (
               <Link key={i} href={qs(i + 1)} aria-current={page === i + 1 ? 'page' : undefined}
-                className={`grid h-11 w-11 place-items-center rounded-xs border text-sm transition ${page === i + 1 ? 'border-ink bg-ink text-ivory' : 'border-line hover:border-ink'}`}>
+                className={`grid h-11 w-11 place-items-center rounded-xs border text-sm transition ${page === i + 1 ? 'border-ink bg-ink text-ivory' : 'border-line hover:border-green'}`}>
                 {i + 1}
               </Link>
             ))}

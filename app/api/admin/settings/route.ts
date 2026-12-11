@@ -5,7 +5,7 @@ import { getAdmin, hashPassword, verifyPassword } from '@/lib/auth';
 const KEYS = [
   'hero_line_1', 'hero_line_2', 'hero_line_3', 'hero_line_4', 'store_name', 'tagline', 'announcement', 'hero_title', 'hero_subtitle', 'story',
   'shipping_fee', 'free_shipping_min', 'cod_enabled', 'online_enabled',
-  'contact_email', 'contact_phone', 'address', 'instagram', 'whatsapp',
+  'contact_email', 'contact_phone', 'contact_phone_2', 'reviews', 'map_query', 'gstin', 'instagram_reel', 'instagram_images', 'maps_url', 'google_rating', 'google_review_count', 'google_rating_breakdown', 'google_reviews_url', 'google_write_review_url', 'address', 'instagram', 'whatsapp',
 ];
 
 export const PUT = adminRoute(async (req) => {

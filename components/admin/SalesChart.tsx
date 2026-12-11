@@ -35,7 +35,7 @@ export function SalesChart({ data }: { data: { label: string; value: number; ord
               {h > 0 && (
                 <path
                   d={`M${x} ${pad.t + ih} V${top + r} Q${x} ${top} ${x + r} ${top} H${x + bw - r} Q${x + bw} ${top} ${x + bw} ${top + r} V${pad.t + ih} Z`}
-                  fill="#B4428C" opacity={hover === null || hover === i ? 1 : 0.45} style={{ transition: 'opacity .2s' }}
+                  fill="#D36CA9" opacity={hover === null || hover === i ? 1 : 0.45} style={{ transition: 'opacity .2s' }}
                 />
               )}
               {(i % 2 === 0 || data.length <= 8) && (

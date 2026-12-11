@@ -7,29 +7,29 @@
   ─ Shape:  temple arch = imagery only · 2px = controls · 0 + 1px border = cards · pill = badges only
 */
 @theme {
-  --color-ivory: #F7F2E8;
-  --color-sandal: #EBDFCB;
-  --color-paper: #FFFCF6;
-  --color-green: #24382B;
-  --color-green-2: #3D5A45;
-  --color-gold: #D9A43A;
-  --color-gold-deep: #A67A24;
-  --color-pink: #C2569B;
-  --color-pink-soft: #F3DCEA;
-  --color-berry: #9E194D;
-  --color-ink: #2A1F22;
-  --color-muted: #6F625C;
-  --color-line: #DDD0B9;
+  --color-ivory: #F9F6ED;
+  --color-sandal: #F5EBD3;
+  --color-paper: #FFFDF8;
+  --color-green: #D36CA9;
+  --color-green-2: #E08BBE;
+  --color-gold: #E6B95C;
+  --color-gold-deep: #B8862F;
+  --color-pink: #D36CA9;
+  --color-pink-soft: #F7E2EE;
+  --color-berry: #D36CA9;
+  --color-ink: #3B3034;
+  --color-muted: #7B6E70;
+  --color-line: #EBDDC2;
 
   /* legacy aliases used by inner pages */
-  --color-cream: #F7F2E8;
-  --color-cream-2: #EBDFCB;
-  --color-blush: #F3DCEA;
-  --color-pink-deep: #A93F84;
-  --color-leaf: #24382B;
-  --color-leaf-2: #3D5A45;
+  --color-cream: #F9F6ED;
+  --color-cream-2: #F5EBD3;
+  --color-blush: #F7E2EE;
+  --color-pink-deep: #B9558F;
+  --color-leaf: #D36CA9;
+  --color-leaf-2: #E08BBE;
 
-  --font-display: var(--font-bodoni), 'Didot', Georgia, serif;
+  --font-display: var(--font-manrope), system-ui, sans-serif;
   --font-script: var(--font-script), 'Great Vibes', cursive;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-logo: var(--font-playfair), Georgia, serif;
@@ -60,7 +60,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.05; text-wrap: balance; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-green); color: var(--color-ivory); }
   :focus-visible { outline: 2px solid var(--color-pink); outline-offset: 3px; }
@@ -74,13 +74,16 @@
   @media (min-width: 1920px) { .container-x { max-width: 1680px; } }
 
   /* type scale (≈ perfect fourth) */
-  .t-hero { font-family: var(--font-display); font-size: clamp(2.9rem, 6.4vw, 6.6rem); line-height: .98; letter-spacing: -0.025em; font-weight: 500; }
-  .t-h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.6rem); line-height: 1.02; font-weight: 500; }
+  .t-hero { font-family: var(--font-display); font-size: clamp(2.9rem, 6.4vw, 6.6rem); line-height: .98; letter-spacing: -0.035em; font-weight: 500; }
+  .t-h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3.6rem); line-height: 1.02; font-weight: 500; letter-spacing: -0.03em; }
   .t-h3 { font-family: var(--font-display); font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.15; font-weight: 500; }
   .t-lead { font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.7; color: var(--color-muted); }
   .t-kicker { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--color-gold-deep); }
-  .section-title { font-family: var(--font-display); color: var(--color-green); font-weight: 500; font-size: clamp(2.1rem, 3.8vw, 3.6rem); line-height: 1.02; }
+  .section-title { font-family: var(--font-display); color: var(--color-green); font-weight: 500; letter-spacing: -0.03em; font-size: clamp(2.1rem, 3.8vw, 3.6rem); line-height: 1.02; }
   .eyebrow { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--color-gold-deep); }
+
+  /* small spaced label above headings, e.g. REVIEWS */
+  .kicker { display: block; font-family: var(--font-sans); font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; line-height: 1.2; }
 
   /* vertical rail text */
   .v-text { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .14em; font-size: .75rem; }
@@ -94,18 +97,20 @@
     transition: color .35s ease, transform .2s ease, box-shadow .35s ease;
   }
   .btn::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-ink);
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-gold);
     transform: scaleX(0); transform-origin: right; transition: transform .55s cubic-bezier(.7,0,.2,1);
   }
   .btn:hover::before { transform: scaleX(1); transform-origin: left; }
+  .btn:hover { color: var(--color-ink); }
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
   .btn .arrow { transition: transform .35s ease; }
   .btn:hover .arrow { transform: translateX(4px); }
   .btn-gold { background: var(--color-gold); color: var(--color-ink); }
+  .btn-gold::before { background: var(--color-pink); }
   .btn-gold:hover { color: var(--color-ivory); }
-  .btn-ghost { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
-  .btn-ghost::before { background: var(--color-ink); }
+  .btn-ghost { background: transparent; color: var(--color-pink); box-shadow: inset 0 0 0 1px var(--color-pink); }
+  .btn-ghost::before { background: var(--color-pink); }
   .btn-ghost:hover { color: var(--color-ivory); }
   .btn-light { background: var(--color-ivory); color: var(--color-ink); }
   .btn-light::before { background: var(--color-gold); }
@@ -122,7 +127,7 @@
     padding: 0 1rem; font-size: .9375rem; color: var(--color-ink); transition: border-color .2s, box-shadow .2s;
   }
   textarea.input { height: auto; padding: .85rem 1rem; }
-  .input:focus { outline: none; border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(36,56,43,.12); }
+  .input:focus { outline: none; border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(211,108,169,.18); }
   .label { display: block; font-size: .8125rem; font-weight: 600; margin-bottom: .45rem; color: var(--color-ink); }
 
   /* ── cards: flat, 1px border, no radius ── */
@@ -132,7 +137,7 @@
     display: inline-flex; align-items: center; gap: .4rem; height: 2.4rem; padding-inline: 1rem; border-radius: var(--radius-ctl);
     font-size: .875rem; border: 1px solid var(--color-line); background: var(--color-paper); transition: all .2s; cursor: pointer; white-space: nowrap;
   }
-  .chip:hover { border-color: var(--color-ink); }
+  .chip:hover { border-color: var(--color-pink); }
   .chip[data-active="true"] { background: var(--color-green); color: var(--color-ivory); border-color: var(--color-green); }
 
   .badge { display: inline-flex; align-items: center; height: 1.5rem; padding-inline: .6rem; border-radius: 999px; font-size: .6875rem; font-weight: 700; letter-spacing: .02em; }

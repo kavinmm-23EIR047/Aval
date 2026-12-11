@@ -5,8 +5,8 @@ import { Butterfly, Periwinkle, SparkleStar } from './Botanicals';
 const DRIFTING_PETALS = [
   { left: '12%', delay: 0, dur: 9, size: 13, color: '#E88EB9', drift: '36px' },
   { left: '84%', delay: -3.2, dur: 10.5, size: 11, color: '#F2B6D3', drift: '-34px' },
-  { left: '22%', delay: -5.4, dur: 11.5, size: 10, color: '#E3B04B', drift: '28px' },
-  { left: '76%', delay: -1.8, dur: 9.5, size: 12, color: '#D46BAE', drift: '-28px' },
+  { left: '22%', delay: -5.4, dur: 11.5, size: 10, color: '#E6B95C', drift: '28px' },
+  { left: '76%', delay: -1.8, dur: 9.5, size: 12, color: '#D36CA9', drift: '-28px' },
 ];
 
 /**
@@ -25,7 +25,7 @@ export function GardenScene({ className = '' }: { className?: string }) {
         className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(227,176,75,0.28)_0%,rgba(227,176,75,0.06)_52%,transparent_75%)]"
       />
 
-      {/* Arch cameo container blending the #20382A artwork smoothly into #24382B */}
+      {/* Arch cameo container blending the #20382A artwork smoothly into #D36CA9 */}
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -84,7 +84,7 @@ export function GardenScene({ className = '' }: { className?: string }) {
         {/* Soft edge fade into the dark Kanchi green background */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 z-10 [box-shadow:inset_0_0_32px_10px_#24382B]"
+          className="pointer-events-none absolute inset-0 z-10 [box-shadow:inset_0_0_32px_10px_#D36CA9]"
         />
 
         {/* Gentle floating periwinkle petals in the sanctuary */}
@@ -116,7 +116,7 @@ export function GardenScene({ className = '' }: { className?: string }) {
         transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut' }}
         className="pointer-events-none absolute left-[7%] top-[14%] z-20"
       >
-        <SparkleStar size={16} color="#E3B04B" />
+        <SparkleStar size={16} color="#E6B95C" />
       </motion.div>
       <motion.div
         aria-hidden
@@ -124,12 +124,12 @@ export function GardenScene({ className = '' }: { className?: string }) {
         transition={{ duration: 3.6, delay: 0.7, repeat: Infinity, ease: 'easeInOut' }}
         className="pointer-events-none absolute right-[8%] top-[19%] z-20"
       >
-        <SparkleStar size={13} color="#E3B04B" />
+        <SparkleStar size={13} color="#E6B95C" />
       </motion.div>
 
       {/* Living fluttering botanical accents near outer edges (never blocking her face) */}
       <div className="pointer-events-none absolute -bottom-3 -left-2 z-20 animate-float">
-        <Periwinkle size={54} petal="#EB98C0" eye="#9E194D" delay={0.3} />
+        <Periwinkle size={54} petal="#EB98C0" eye="#D36CA9" delay={0.3} />
       </div>
       <Butterfly className="pointer-events-none absolute bottom-[26%] right-[4%] z-20" size={38} delay={0.5} />
     </div>

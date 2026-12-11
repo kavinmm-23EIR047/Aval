@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   icons: { icon: '/assets/logo.png' },
 };
 
-export const viewport: Viewport = { themeColor: '#F7F2E8' };
+export const viewport: Viewport = { themeColor: '#F9F6ED' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

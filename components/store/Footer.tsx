@@ -8,7 +8,7 @@ export function Footer({ s, categories }: { s: Settings; categories: { name: str
   return (
     <footer className="relative overflow-hidden bg-green text-ivory">
       <BotanicalSprig className="pointer-events-none absolute -right-8 bottom-12 hidden w-48 md:block" />
-      <BotanicalSprig flip className="pointer-events-none absolute -left-8 bottom-12 hidden w-40 md:block" petal="#D46BAE" />
+      <BotanicalSprig flip className="pointer-events-none absolute -left-8 bottom-12 hidden w-40 md:block" petal="#D36CA9" />
       <div className="container-x pt-20">
         <div className="grid gap-12 border-b border-ivory/15 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-5">

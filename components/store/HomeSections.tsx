@@ -34,7 +34,7 @@ export function CopyCode({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button onClick={() => { navigator.clipboard?.writeText(code).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1800); }}
-      className="group flex h-14 items-center gap-5 border border-dashed border-gold-deep bg-paper px-5 transition hover:border-solid hover:border-ink" aria-label={`Copy code ${code}`}>
+      className="group flex h-14 items-center gap-5 border border-dashed border-gold-deep bg-paper px-5 transition hover:border-solid hover:border-green" aria-label={`Copy code ${code}`}>
       <span className="font-display text-2xl tracking-[.12em]">{code}</span>
       <span className="relative w-14 text-left text-sm font-semibold text-gold-deep">
         <AnimatePresence mode="wait" initial={false}>
@@ -60,11 +60,11 @@ export function Testimonials() {
   return (
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-4">
-        <p className="font-script text-[2rem] leading-none text-berry">In her words</p>
+        <p className="kicker text-berry">In her words</p>
         <h2 className="t-h2 mt-1 text-green">What she says</h2>
         <div className="mt-8 flex items-center gap-3">
-          <button onClick={() => setI((i - 1 + QUOTES.length) % QUOTES.length)} aria-label="Previous review" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:border-ink hover:bg-ink hover:text-ivory">←</button>
-          <button onClick={() => setI((i + 1) % QUOTES.length)} aria-label="Next review" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:border-ink hover:bg-ink hover:text-ivory">→</button>
+          <button onClick={() => setI((i - 1 + QUOTES.length) % QUOTES.length)} aria-label="Previous review" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:border-green hover:bg-green hover:text-ivory">←</button>
+          <button onClick={() => setI((i + 1) % QUOTES.length)} aria-label="Next review" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:border-green hover:bg-green hover:text-ivory">→</button>
           <span className="ml-3 text-sm tabular-nums text-muted">{i + 1} / {QUOTES.length}</span>
         </div>
       </div>

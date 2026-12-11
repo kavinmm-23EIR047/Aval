@@ -83,12 +83,12 @@ export function ProductForm({ initial, categories }: { initial?: ProductInput; c
             <div className="space-y-2">
               {p.colors.map((c, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <input type="color" value={c.hex || '#D46BAE'} onChange={(e) => set('colors', p.colors.map((x, k) => (k === i ? { ...x, hex: e.target.value } : x)))} className="h-10 w-12 cursor-pointer rounded-xs border border-line" aria-label="Colour swatch" />
+                  <input type="color" value={c.hex || '#D36CA9'} onChange={(e) => set('colors', p.colors.map((x, k) => (k === i ? { ...x, hex: e.target.value } : x)))} className="h-10 w-12 cursor-pointer rounded-xs border border-line" aria-label="Colour swatch" />
                   <input className="input !py-2" value={c.name} placeholder="Colour name" onChange={(e) => set('colors', p.colors.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)))} />
                   <button type="button" onClick={() => set('colors', p.colors.filter((_, k) => k !== i))} className="px-2 text-pink-deep" aria-label="Remove colour">✕</button>
                 </div>
               ))}
-              <button type="button" className="chip" onClick={() => set('colors', [...p.colors, { name: '', hex: '#D46BAE' }])}>＋ Add colour</button>
+              <button type="button" className="chip" onClick={() => set('colors', [...p.colors, { name: '', hex: '#D36CA9' }])}>＋ Add colour</button>
             </div>
           </div>
         </section>

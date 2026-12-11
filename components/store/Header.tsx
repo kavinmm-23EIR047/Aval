@@ -72,7 +72,7 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
           </div>
 
           <Link href="/" className="pt-1.5" aria-label="Aval home">
-            <Wordmark size={scrolled ? 32 : 40} />
+            <Wordmark size={scrolled ? 32 : 40} immediate fast />
           </Link>
 
           <div className="flex items-center justify-end gap-1 sm:gap-2">
@@ -136,7 +136,7 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
         {menu && (
           <motion.div className="fixed inset-0 z-[61] flex flex-col bg-ivory lg:hidden" initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}>
             <div className="container-x flex h-20 items-center justify-between border-b border-line">
-              <Wordmark size={32} />
+              <Wordmark size={32} immediate fast />
               <button onClick={() => setMenu(false)} aria-label="Close menu" className="p-1"><Svg d={Icon.close} /></button>
             </div>
             <nav className="container-x flex-1 overflow-y-auto py-6">

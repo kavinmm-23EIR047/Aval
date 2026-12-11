@@ -17,7 +17,7 @@ export default async function AdminLoginPage() {
       </div>
       <div className="grid place-items-center px-5 py-12">
         <div className="w-full max-w-sm">
-          <Wordmark size={52} />
+          <Wordmark size={52} immediate fast />
           <h1 className="t-h3 mt-8">Sign in to the admin panel</h1>
           <p className="mt-2 text-sm text-muted">Only staff accounts with admin access can sign in here.</p>
           <div className="mt-8"><AdminLogin /></div>

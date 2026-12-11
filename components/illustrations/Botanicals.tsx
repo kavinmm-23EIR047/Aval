@@ -9,7 +9,7 @@ export const INK = '#3A2328';
  * Petals unfold one by one, then the bloom keeps breathing; hover turns it.
  */
 export function Periwinkle({
-  size = 80, petal = '#D46BAE', eye = '#A92552', delay = 0, still = false, className = '',
+  size = 80, petal = '#D36CA9', eye = '#A92552', delay = 0, still = false, className = '',
 }: { size?: number; petal?: string; eye?: string; delay?: number; still?: boolean; className?: string }) {
   const gid = useId().replace(/:/g, '');
   return (
@@ -78,7 +78,7 @@ export function BotanicalSprig({
           initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: delay + 1.4 }} />
         <g transform="translate(145 12)"><Periwinkle size={94} petal={petal} delay={delay + 1.2} /></g>
         <g transform="translate(192 100)"><Periwinkle size={62} petal={petal} delay={delay + 1.6} /></g>
-        <g transform="translate(188 214)"><Periwinkle size={52} petal="#D46BAE" delay={delay + 2} /></g>
+        <g transform="translate(188 214)"><Periwinkle size={52} petal="#D36CA9" delay={delay + 2} /></g>
       </g>
     </svg>
   );
@@ -132,7 +132,7 @@ export function KolamDivider({ className = '', color = '#B98A3A' }: { className?
 
 /** Periwinkle petals drifting down (CSS animation, light on the browser). */
 export function FallingPetals({ count = 12, className = '' }: { count?: number; className?: string }) {
-  const colors = ['#D46BAE', '#E58FB8', '#E3B04B', '#F2B6D3'];
+  const colors = ['#D36CA9', '#E58FB8', '#E6B95C', '#F2B6D3'];
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
       {Array.from({ length: count }).map((_, i) => {
@@ -150,7 +150,7 @@ export function FallingPetals({ count = 12, className = '' }: { count?: number; 
 }
 
 /** Butterfly that flutters around a small path. */
-export function Butterfly({ size = 40, color = '#E3B04B', delay = 0, className = '' }: { size?: number; color?: string; delay?: number; className?: string }) {
+export function Butterfly({ size = 40, color = '#E6B95C', delay = 0, className = '' }: { size?: number; color?: string; delay?: number; className?: string }) {
   const wing = 'M0 0 C -6 -18 -26 -22 -24 -8 C -23 0 -10 2 0 0 C -12 2 -20 14 -12 17 C -5 19 -1 9 0 0Z';
   const flap = { animate: { scaleX: [1, 0.35, 1] }, transition: { duration: 0.55, repeat: Infinity, ease: 'easeInOut' as const } };
   return (
@@ -215,7 +215,7 @@ export function SparkleStar({ size = 18, color = '#C4933F', className = '' }: { 
 }
 
 /** Three playful burst ticks placed at the shoulder of script display words. */
-export function BurstTicks({ color = '#9E194D', className = '' }: { color?: string; className?: string }) {
+export function BurstTicks({ color = '#D36CA9', className = '' }: { color?: string; className?: string }) {
   return (
     <svg viewBox="0 0 32 32" width="24" height="24" className={className} aria-hidden>
       <path d="M6 16 L9 5 M13 19 L22 10 M16 25 L28 22" stroke={color} strokeWidth="2.8" strokeLinecap="round" fill="none" />

@@ -52,7 +52,7 @@ export function ProductCard({ p, index = 0 }: { p: CardProduct; index?: number }
           className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-paper/90 backdrop-blur transition hover:bg-paper">
           <motion.svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" animate={wished ? { scale: [1, 1.35, 1] } : { scale: 1 }}>
             <path d="M12 20s-7-4.4-8.5-9A4.6 4.6 0 0 1 12 6.5 4.6 4.6 0 0 1 20.5 11C19 15.6 12 20 12 20Z"
-              fill={wished ? '#C2569B' : 'none'} stroke={wished ? '#C2569B' : '#2A1F22'} strokeWidth="1.4" />
+              fill={wished ? '#D36CA9' : 'none'} stroke={wished ? '#D36CA9' : '#2A1F22'} strokeWidth="1.4" />
           </motion.svg>
         </motion.button>
 
@@ -61,7 +61,7 @@ export function ProductCard({ p, index = 0 }: { p: CardProduct; index?: number }
             {pick && p.sizes.length > 1 ? (
               <div className="flex flex-wrap justify-center gap-1 bg-paper p-2">
                 {p.sizes.map((s) => (
-                  <button key={s} onClick={() => quickAdd(s)} className="h-9 min-w-10 rounded-xs border border-line px-2 text-xs font-medium transition hover:border-ink hover:bg-ink hover:text-ivory">{s}</button>
+                  <button key={s} onClick={() => quickAdd(s)} className="h-9 min-w-10 rounded-xs border border-line px-2 text-xs font-medium transition hover:border-green hover:bg-green hover:text-ivory">{s}</button>
                 ))}
               </div>
             ) : (

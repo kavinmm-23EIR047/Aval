@@ -87,8 +87,8 @@ export function ProductDetail({ p, freeShippingMin, whatsapp }: { p: ProductView
           {!soldOut && <QtyStepper value={qty} onChange={setQty} max={Math.min(10, p.stock)} />}
           <button onClick={addToBag} disabled={soldOut} className="btn flex-1">{soldOut ? 'Sold out' : 'Add to bag'}</button>
           <motion.button whileTap={{ scale: 0.85 }} onClick={() => toggleWish({ productId: p.id, slug: p.slug, name: p.name, image: p.images[0] || '', price: p.price })}
-            className="grid h-[3.25rem] w-[3.25rem] place-items-center rounded-xs border border-line transition hover:border-ink" aria-label="Wishlist" aria-pressed={wished}>
-            <svg viewBox="0 0 24 24" className="h-5 w-5"><path d="M12 20s-7-4.4-8.5-9A4.6 4.6 0 0 1 12 6.5 4.6 4.6 0 0 1 20.5 11C19 15.6 12 20 12 20Z" fill={wished ? '#C2569B' : 'none'} stroke={wished ? '#C2569B' : '#2A1F22'} strokeWidth="1.6" /></svg>
+            className="grid h-[3.25rem] w-[3.25rem] place-items-center rounded-xs border border-line transition hover:border-green" aria-label="Wishlist" aria-pressed={wished}>
+            <svg viewBox="0 0 24 24" className="h-5 w-5"><path d="M12 20s-7-4.4-8.5-9A4.6 4.6 0 0 1 12 6.5 4.6 4.6 0 0 1 20.5 11C19 15.6 12 20 12 20Z" fill={wished ? '#D36CA9' : 'none'} stroke={wished ? '#D36CA9' : '#2A1F22'} strokeWidth="1.6" /></svg>
           </motion.button>
         </div>
         {!soldOut && p.stock <= 5 && <p className="mt-3 flex items-center gap-2 text-sm text-pink-deep"><span className="h-2 w-2 animate-pulse rounded-full bg-pink-deep" />Only {p.stock} left — she’s popular!</p>}

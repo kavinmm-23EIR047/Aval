@@ -39,7 +39,7 @@ function CategoryCard({ c, i }: { c: Cat; i: number }) {
           <motion.path
             d={archFrame}
             fill="none"
-            stroke="#D9A43A"
+            stroke="#E6B95C"
             strokeWidth="1.4"
             vectorEffect="non-scaling-stroke"
             initial={{ pathLength: 0, opacity: 0 }}
@@ -79,7 +79,7 @@ function ShopAllCard({ total }: { total: number }) {
   return (
     <Link
       href="/shop"
-      className="group flex h-full flex-col items-center justify-center border border-line bg-green p-4 text-center text-ivory transition hover:bg-ink sm:p-5"
+      className="group flex h-full flex-col items-center justify-center border border-line bg-green p-4 text-center text-ivory transition hover:bg-green sm:p-5"
     >
       <Periwinkle size={58} />
       <p className="mt-3 font-display text-xl sm:text-2xl">Shop all</p>

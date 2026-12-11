@@ -18,25 +18,36 @@ const write = (name, svg) => {
 };
 
 const SETTINGS = {
-  store_name: 'Aval Boutique',
+  instagram_reel: "https://www.instagram.com/reel/DcEDkodSHmB/",
+  map_query: "11.0529709,77.0146085",
+  maps_url: "https://maps.app.goo.gl/T4HPpyDnEzj9pWhY7",
+  google_write_review_url: "https://maps.app.goo.gl/T4HPpyDnEzj9pWhY7",
+  google_reviews_url: "https://maps.app.goo.gl/T4HPpyDnEzj9pWhY7",
+  google_rating_breakdown: "27,5,0,0,0",
+  google_review_count: "32",
+  google_rating: "4.8",
+  gstin: '33ADTPI0344K1ZH',
+  reviews: "ibrahim wahab | Google review | This boutique is an absolute gem. Visited this place to get something unique for my wife. Every piece feels carefully hand-selected and unique. The quality is exceptional for the price.\nIndhira Prabhakaran | Local Guide | Nice range of choices! Good collection at affordable prices.\nraji lakshmi | Google review | Hi Iniyaa, the collection you have is so beautiful, very affordable and trendy too.\nNethra Kannan | Google review | A beautiful little store with thoughtfully curated collections, definitely one to visit.\nGayathri Srinivasan | Google review | Lovely collections of office wear and college wear outfits at reasonable price. Don’t miss her essence!\nRajshree Sundararajan | Local Guide | Such an elegant space presenting carefully chosen collections for women. A must visit boutique!\nMithra J. S | Google review | Amazing collections of salwars and sarees. I highly recommend to everyone.\ngeetu geetu | Local Guide | Very nice n unique collections and comfort clothings and color choices are wow 😊\nKousalya Devi Kousalya | Google review | Quality and collections are good. Price is also reasonable.\nDeethya Krishnaraj | Google review | This shop is honestly underrated, there is great collection. They have really nice designs too.",
+  contact_phone_2: "96001 37205",
+  store_name: "Aval Boutiques",
   tagline: 'the essence of her',
-  hero_line_1: 'Have you seen the new Kanchi silks at Aval?',
-  hero_line_2: 'Yes! And the cotton kurtas are so soft.',
-  hero_line_3: 'I found my wedding lehenga here!',
-  hero_line_4: 'Use AVAL10 and you get 10% off.',
-  announcement: 'Free shipping above ₹1,999  ✿  Use AVAL10 for 10% off your first order',
+  hero_line_1: "Have you seen the new Kanchi silks?",
+  hero_line_2: "Yes! The cotton kurtas are so soft.",
+  hero_line_3: "I found my wedding lehenga here.",
+  hero_line_4: "Come, let’s visit Vilankuruchi Road!",
+  announcement: "Visit us on Vilankuruchi Road, Coimbatore      WhatsApp 95666 61191      Follow @avalboutiques",
   hero_title: 'Silk, jasmine and the quiet confidence of her',
-  hero_subtitle: 'Kanchipuram silks, everyday kurtas and festive lehengas, handpicked in Coimbatore for the woman who wears tradition her own way.',
-  story: 'Aval Boutiques, derived from the Tamil word for ‘her’, is a celebration of femininity in its purest form. Rooted in cultural identity and expressed through contemporary design, the brand reflects strength, grace, and individuality. Inspired by organic forms and subtle elegance, Aval creates a visual language that is soft yet powerful — honoring every essence of ‘her’.',
+  hero_subtitle: "Sarees, kurtas and lehengas, picked by hand. Right here in Coimbatore.",
+  story: "Aval means “her” in Tamil. We started this boutique for her. She loves tradition, but wears it her own way. So we choose every piece by hand. Soft fabrics. Honest colours. Clothes made to be worn and loved.",
   shipping_fee: '99',
   free_shipping_min: '1999',
   cod_enabled: '1',
   online_enabled: '1',
-  contact_email: 'hello@avalboutique.in',
-  contact_phone: '+91 98765 43210',
-  address: 'Coimbatore, Tamil Nadu',
-  instagram: 'https://instagram.com/',
-  whatsapp: '919876543210',
+  contact_email: "avalcbe.26@gmail.com",
+  contact_phone: "95666 61191",
+  address: "No 2, Ramathal Layout, Vilankuruchi Road, Coimbatore 641035",
+  instagram: "https://instagram.com/avalboutiques",
+  whatsapp: "919566661191",
 };
 
 async function main() {
@@ -59,13 +70,13 @@ async function main() {
   if (await prisma.category.count()) { console.log('Catalogue already seeded — skipping.'); return; }
 
   const cats = [
-    { name: 'Kurtas', slug: 'kurtas', type: 'kurta', base: '#D46BAE', bg: '#F8E6EF', d: 'Everyday elegance in breathable cottons and soft silks.' },
-    { name: 'Sarees', slug: 'sarees', type: 'saree', base: '#3F6B4E', bg: '#E4EEDF', d: 'Six yards of heritage — Kanchipuram, cotton and organza.', alt: '#2F5540' },
-    { name: 'Lehengas', slug: 'lehengas', type: 'lehenga', base: '#C9473F', bg: '#F7E1DA', d: 'Festive flare for weddings and celebrations.' },
-    { name: 'Anarkalis', slug: 'anarkalis', type: 'anarkali', base: '#E6B656', bg: '#FBF0D8', d: 'Graceful silhouettes that twirl with you.' },
-    { name: 'Dresses', slug: 'dresses', type: 'dress', base: '#7A6FB5', bg: '#E9E6F5', d: 'Fusion dresses with a soft, modern touch.' },
-    { name: 'Co-ord Sets', slug: 'co-ord-sets', type: 'coord', base: '#5E9E9A', bg: '#DFF0EE', d: 'Matching sets, effortlessly put together.' },
-    { name: 'Dupattas', slug: 'dupattas', type: 'dupatta', base: '#E28C5B', bg: '#FBE6D8', d: 'The finishing touch — handblock, bandhani and more.' },
+    { name: 'Kurtas', slug: 'kurtas', type: 'kurta', base: '#D46BAE', bg: '#F8E6EF', d: "Cotton and silk kurtas. Straight, A-line and flared. Easy for warm Coimbatore afternoons." },
+    { name: 'Sarees', slug: 'sarees', type: 'saree', base: '#3F6B4E', bg: '#E4EEDF', d: "Kanchi silks for the big day. Cottons and Chettinad checks for every day. Light organzas for parties.", alt: '#2F5540' },
+    { name: 'Lehengas', slug: 'lehengas', type: 'lehenga', base: '#C9473F', bg: '#F7E1DA', d: "Zari, mirror and thread work. Made for weddings, receptions and sangeets." },
+    { name: 'Anarkalis', slug: 'anarkalis', type: 'anarkali', base: '#E6B656', bg: '#FBF0D8', d: "Long, flowing and made to twirl. For festivals and family functions." },
+    { name: 'Dresses', slug: 'dresses', type: 'dress', base: '#7A6FB5', bg: '#E9E6F5', d: "Soft printed midis and wrap dresses. For brunch, college and evenings out." },
+    { name: 'Co-ord Sets', slug: 'co-ord-sets', type: 'coord', base: '#5E9E9A', bg: '#DFF0EE', d: "Matching tops and pants in linen and cotton. Easy for work and travel." },
+    { name: 'Dupattas', slug: 'dupattas', type: 'dupatta', base: '#E28C5B', bg: '#FBE6D8', d: "Bandhani, Ajrakh and Kota. Finish an outfit, or give an old one new life." },
   ];
   const catId = {};
   for (const [i, c] of cats.entries()) {

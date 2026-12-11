@@ -41,7 +41,7 @@ export function AuthForms({ next = '/account' }: { next?: string }) {
               <motion.span
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="font-script text-[1.45rem] leading-none text-berry"
+                className="kicker text-berry"
               >
                 {mode === 'login' ? 'Hello again!' : 'Hi & welcome!'}
               </motion.span>

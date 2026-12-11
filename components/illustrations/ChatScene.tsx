@@ -145,7 +145,7 @@ export function ChatScene({ lines }: { lines: string[] }) {
 
       {/* Unified boutique seated team illustration + animated hand sprites, blinking eyes & talking lips */}
       <div className="relative mx-auto w-full max-w-[1160px] pt-6 sm:pt-8 md:pt-14">
-        <div className="relative overflow-hidden rounded-t-[2rem] border border-line/80 bg-[#FAF4E6] shadow-[0_18px_50px_-28px_rgba(36,56,43,0.22)] md:rounded-t-[3.5rem]">
+        <div className="relative overflow-hidden rounded-t-[2rem] border border-line/80 bg-[#FAF4E6] shadow-[0_18px_50px_-28px_rgba(211,108,169,0.22)] md:rounded-t-[3.5rem]">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -327,7 +327,7 @@ export function ChatScene({ lines }: { lines: string[] }) {
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition ${
                 isTalking
                   ? 'border-green bg-green text-ivory shadow-xs'
-                  : 'border-line bg-paper/85 text-muted hover:border-ink hover:text-ink'
+                  : 'border-line bg-paper/85 text-muted hover:border-green hover:text-ink'
               }`}
             >
               <span className={`h-1.5 w-1.5 rounded-full ${isTalking ? 'bg-gold' : 'bg-gold/50'}`} />

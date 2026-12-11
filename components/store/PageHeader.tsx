@@ -8,7 +8,7 @@ export function PageHeader({ title, intro, crumbs = [], children }: { title: str
       <div className="pointer-events-none absolute right-[4%] top-1/2 hidden -translate-y-1/2 items-end gap-2 md:flex" aria-hidden>
         <Periwinkle size={44} petal="#E58FB8" delay={0.5} />
         <Periwinkle size={92} delay={0.2} />
-        <Periwinkle size={30} petal="#E3B04B" delay={0.8} />
+        <Periwinkle size={30} petal="#E6B95C" delay={0.8} />
       </div>
       <div className="container-x relative py-10 md:py-14">
         <nav className="text-[13px] text-muted" aria-label="Breadcrumb">

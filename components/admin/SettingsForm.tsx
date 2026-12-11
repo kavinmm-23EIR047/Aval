@@ -1,7 +1,9 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { api, Field, Notice, Toggle } from './ui';
+import { api, Field, ImageUploader, Notice, Toggle } from './ui';
+
+const parseList = (v: string): string[] => { try { const a = JSON.parse(v || '[]'); return Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []; } catch { return []; } };
 
 export function SettingsForm({ initial }: { initial: Record<string, string> }) {
   const [s, setS] = useState(initial);
@@ -49,9 +51,28 @@ export function SettingsForm({ initial }: { initial: Record<string, string> }) {
         <h2 className="text-2xl sm:col-span-2">Contact</h2>
         <Field label="Email"><input className="input" value={v('contact_email')} onChange={up('contact_email')} /></Field>
         <Field label="Phone"><input className="input" value={v('contact_phone')} onChange={up('contact_phone')} /></Field>
+        <Field label="Second phone"><input className="input" value={v('contact_phone_2')} onChange={up('contact_phone_2')} /></Field>
         <Field label="WhatsApp number" hint="With country code, digits only — e.g. 919876543210"><input className="input" value={v('whatsapp')} onChange={up('whatsapp')} /></Field>
         <Field label="Instagram URL"><input className="input" value={v('instagram')} onChange={up('instagram')} /></Field>
+        <Field label="Featured Instagram reel" hint="Paste a reel link, or a video file path like /assets/reel.mp4. Empty = hide."><input className="input" value={v('instagram_reel')} onChange={up('instagram_reel')} /></Field>
+        <div className="sm:col-span-2">
+          <span className="label">Instagram grid photos</span>
+          <p className="mb-3 text-xs text-muted">Upload product photos (square works best). Each one links to your Instagram. With none, the illustrations show.</p>
+          <ImageUploader value={parseList(v('instagram_images'))} onChange={(list) => setS({ ...s, instagram_images: JSON.stringify(list) })} />
+        </div>
         <Field label="Address" className="sm:col-span-2"><input className="input" value={v('address')} onChange={up('address')} /></Field>
+        <Field label="GSTIN" hint="Shown in the footer and Terms of Use. Leave empty to hide."><input className="input" value={v('gstin')} onChange={up('gstin')} /></Field>
+        <Field label="Map location" className="sm:col-span-2" hint="What the map searches for. Paste the shop's name as listed on Google Maps, or coordinates like 11.0420, 76.9630. Empty = use the address."><input className="input" value={v('map_query')} onChange={up('map_query')} /></Field>
+        <p className="text-sm font-semibold sm:col-span-2">Google reviews</p>
+        <Field label="Google rating" hint="e.g. 4.8"><input className="input" value={v('google_rating')} onChange={up('google_rating')} /></Field>
+        <Field label="Number of reviews"><input className="input" value={v('google_review_count')} onChange={up('google_review_count')} /></Field>
+        <Field label="Star breakdown" hint="How many 5,4,3,2,1-star reviews, e.g. 27,5,0,0,0"><input className="input" value={v('google_rating_breakdown')} onChange={up('google_rating_breakdown')} /></Field>
+        <Field label="Google Maps link"><input className="input" value={v('maps_url')} onChange={up('maps_url')} /></Field>
+        <Field label="“See all reviews” link"><input className="input" value={v('google_reviews_url')} onChange={up('google_reviews_url')} /></Field>
+        <Field label="“Write a review” link" hint="From Google Business Profile → Ask for reviews (g.page/r/…/review)"><input className="input" value={v('google_write_review_url')} onChange={up('google_write_review_url')} /></Field>
+        <Field label="Customer reviews" className="sm:col-span-2" hint="One per line: Name | Label (e.g. Local Guide) | Review. Copy real reviews only.">
+          <textarea className="input min-h-36 font-mono text-[13px]" value={v('reviews')} onChange={up('reviews')} />
+        </Field>
       </section>
 
       <div className="sticky bottom-4 z-10 flex items-center gap-4 rounded-none bg-paper/90 p-3 shadow-lg ring-1 ring-line backdrop-blur">

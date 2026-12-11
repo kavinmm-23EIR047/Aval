@@ -36,7 +36,7 @@ export function AnimatedSmiley({ size = 26, className = '' }: { size?: number; c
       <motion.path
         d="M11.5 20.5 C13.5 25.5 22.5 25.5 24.5 20.5"
         fill="none"
-        stroke="#9E194D"
+        stroke="#D36CA9"
         strokeWidth="2.1"
         strokeLinecap="round"
         style={{ transformOrigin: '18px 21px' }}
@@ -104,7 +104,7 @@ export function WelcomePortrait() {
             <motion.span
               animate={{ y: [0, -3, 0] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="font-script text-[1.75rem] leading-none text-berry"
+              className="kicker text-berry"
             >
               Hi!
             </motion.span>
@@ -139,7 +139,7 @@ export function WelcomePortrait() {
           >
             <AnimatedSmiley size={28} />
             <div>
-              <span className="block font-script text-[1.55rem] leading-none text-berry">Hi!</span>
+              <span className="kicker block text-berry">Hi!</span>
               <AnimatePresence mode="wait">
                 <motion.span
                   key={idx}

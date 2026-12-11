@@ -21,7 +21,7 @@ export default async function About() {
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <p className="font-tamil text-xl text-gold-deep">அவள் <span className="font-sans text-sm text-muted">means “her” in Tamil</span></p>
-              <span className="font-script text-[1.75rem] leading-none text-berry">the essence of her</span>
+              <span className="kicker text-berry">the essence of her</span>
             </div>
             <h1 className="t-hero mt-4 text-green">A boutique named after her</h1>
             <Reveal delay={0.1}><p className="mt-8 max-w-[60ch] font-display text-[1.3rem] leading-[1.65] text-ink/85">{s.story}</p></Reveal>
