@@ -31,7 +31,7 @@ export function LandingFooter({ name, tagline, info, tel, gstin = '' }: { name: 
           </div>
         </div>
         <div className="pointer-events-none flex justify-center overflow-hidden pb-4 pt-[8vw] 2xl:pt-28">
-          <Wordmark replay size="min(24vw, 21rem)" />
+          <Wordmark replay size="min(17vw, 12rem)" />
         </div>
         <div className="flex flex-col gap-4 border-t border-gold/40 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {name}, Coimbatore.{gstin && <span className="ml-2 whitespace-nowrap">GSTIN {gstin}</span>}</p>

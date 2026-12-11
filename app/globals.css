@@ -30,7 +30,7 @@
   --color-leaf-2: #E08BBE;
 
   --font-display: var(--font-manrope), system-ui, sans-serif;
-  --font-script: var(--font-script), 'Great Vibes', cursive;
+  --font-script: var(--font-manrope), system-ui, sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-logo: var(--font-playfair), Georgia, serif;
   --font-tamil: var(--font-tamil-serif), serif;
