@@ -32,10 +32,10 @@ export function SettingsForm({ initial }: { initial: Record<string, string> }) {
         <Field label="Hero headline" className="sm:col-span-2"><input className="input" value={v('hero_title')} onChange={up('hero_title')} /></Field>
         <Field label="Hero sub-text" className="sm:col-span-2"><textarea className="input min-h-20" value={v('hero_subtitle')} onChange={up('hero_subtitle')} /></Field>
         <p className="text-sm font-semibold sm:col-span-2">Home page conversation (the four illustrated women say these in turn)</p>
-        <Field label="Saree"><input className="input" maxLength={70} value={v('hero_line_1')} onChange={up('hero_line_1')} /></Field>
-        <Field label="Kurta"><input className="input" maxLength={70} value={v('hero_line_2')} onChange={up('hero_line_2')} /></Field>
-        <Field label="Lehenga"><input className="input" maxLength={70} value={v('hero_line_3')} onChange={up('hero_line_3')} /></Field>
-        <Field label="Anarkali"><input className="input" maxLength={70} value={v('hero_line_4')} onChange={up('hero_line_4')} /></Field>
+        <Field label="Sarees"><input className="input" maxLength={70} value={v('hero_line_1')} onChange={up('hero_line_1')} /></Field>
+        <Field label="Kurtis"><input className="input" maxLength={70} value={v('hero_line_2')} onChange={up('hero_line_2')} /></Field>
+        <Field label="Salwar Sets"><input className="input" maxLength={70} value={v('hero_line_3')} onChange={up('hero_line_3')} /></Field>
+        <Field label="Co-ords"><input className="input" maxLength={70} value={v('hero_line_4')} onChange={up('hero_line_4')} /></Field>
         <Field label="Brand story" className="sm:col-span-2"><textarea className="input min-h-32" value={v('story')} onChange={up('story')} /></Field>
       </section>
 

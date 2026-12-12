@@ -113,6 +113,31 @@ const shapes = {
       ${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path d="M${176 + (i < 4 ? i * 30 : 70 + i * 30)} 680 l0 24" stroke="${a}" stroke-width="4" stroke-linecap="round"/><circle cx="${176 + (i < 4 ? i * 30 : 70 + i * 30)}" cy="708" r="4" fill="${a}" stroke="${INK}" stroke-width="1"/>`).join('')}`,
     hanger: false,
   },
+  salwar: {
+    body: 'M248 170 Q300 210 352 170 L414 190 L480 312 L442 332 L404 260 L410 470 L190 470 L196 260 L158 332 L120 312 L186 190 Z M210 486 L390 486 L414 676 L326 676 L300 540 L274 676 L186 676 Z',
+    folds: 'M242 290 Q246 380 236 462 M358 290 Q354 380 364 462 M238 504 Q228 590 222 670 M362 504 Q372 590 378 670',
+    extra: (a, base, alt) => `<path d="M196 184 Q248 270 234 490 L166 490 Q158 320 186 190 Z" fill="${alt}" stroke="${INK}" stroke-width="2.5"/>
+      <rect x="190" y="446" width="220" height="16" fill="${a}" stroke="${INK}" stroke-width="2"/>
+      <path d="M248 170 Q300 210 352 170" fill="none" stroke="${a}" stroke-width="6"/>`,
+    hanger: true,
+  },
+  fabric: {
+    body: 'M140 250 L460 250 Q482 250 482 284 L482 344 Q482 368 460 368 L140 368 Q118 368 118 344 L118 284 Q118 250 140 250 Z M140 378 L460 378 Q482 378 482 412 L482 472 Q482 496 460 496 L140 496 Q118 496 118 472 L118 412 Q118 378 140 378 Z M140 506 L460 506 Q482 506 482 540 L482 600 Q482 624 460 624 L140 624 Q118 624 118 600 L118 540 Q118 506 140 506 Z',
+    folds: 'M154 276 L446 276 M154 404 L446 404 M154 532 L446 532',
+    extra: (a) => `<rect x="378" y="250" width="38" height="118" fill="${a}" stroke="${INK}" stroke-width="2"/>
+      <rect x="378" y="378" width="38" height="118" fill="${a}" stroke="${INK}" stroke-width="2"/>
+      <rect x="378" y="506" width="38" height="118" fill="${a}" stroke="${INK}" stroke-width="2"/>`,
+    hanger: false,
+  },
+  nightwear: {
+    body: 'M252 174 L300 218 L348 174 L416 196 L468 292 L430 314 L402 262 L406 404 L194 404 L198 262 L170 314 L132 292 L184 196 Z M202 422 L398 422 L416 680 L324 680 L300 508 L276 680 L184 680 Z',
+    folds: 'M242 290 Q240 350 242 396 M358 290 Q360 350 358 396 M232 450 Q224 560 218 672 M368 450 Q376 560 382 672',
+    extra: (a) => `<path d="M252 174 L276 226 L300 218 L324 226 L348 174" fill="none" stroke="${a}" stroke-width="5"/>
+      <path d="M300 218 L300 400" stroke="${a}" stroke-width="4" stroke-dasharray="1 18" stroke-linecap="round"/>
+      <rect x="326" y="266" width="44" height="48" rx="4" fill="none" stroke="${a}" stroke-width="4"/>
+      <rect x="202" y="422" width="196" height="14" fill="${a}" stroke="${INK}" stroke-width="2"/>`,
+    hanger: true,
+  },
 };
 
 export function garmentSVG({ type = 'kurta', base = '#D46BAE', accent = '#E6B656', motif = 'butta', motifColor = '#FFFFFF', bg = '#F6EBDD', alt }) {

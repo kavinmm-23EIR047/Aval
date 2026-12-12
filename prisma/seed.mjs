@@ -32,12 +32,12 @@ const SETTINGS = {
   store_name: "Aval Boutiques",
   tagline: 'the essence of her',
   hero_line_1: "Have you seen the new Kanchi silks?",
-  hero_line_2: "Yes! The cotton kurtas are so soft.",
-  hero_line_3: "I found my wedding lehenga here.",
-  hero_line_4: "Come, let’s visit Vilankuruchi Road!",
+  hero_line_2: "Yes! The cotton kurtis are so soft.",
+  hero_line_3: "I found my favourite salwar set here.",
+  hero_line_4: "And the linen co-ords! Let’s visit Vilankuruchi Road.",
   announcement: "Visit us on Vilankuruchi Road, Coimbatore      WhatsApp 95666 61191      Follow @avalboutiques",
   hero_title: 'Silk, jasmine and the quiet confidence of her',
-  hero_subtitle: "Sarees, kurtas and lehengas, picked by hand. Right here in Coimbatore.",
+  hero_subtitle: "Kurtis, co-ords, salwar sets, sarees, salwar fabrics and night wear, picked by hand in Coimbatore.",
   story: "Aval means “her” in Tamil. We started this boutique for her. She loves tradition, but wears it her own way. So we choose every piece by hand. Soft fabrics. Honest colours. Clothes made to be worn and loved.",
   shipping_fee: '99',
   free_shipping_min: '1999',
@@ -70,55 +70,58 @@ async function main() {
   if (await prisma.category.count()) { console.log('Catalogue already seeded — skipping.'); return; }
 
   const cats = [
-    { name: 'Kurtas', slug: 'kurtas', type: 'kurta', base: '#D46BAE', bg: '#F8E6EF', d: "Cotton and silk kurtas. Straight, A-line and flared. Easy for warm Coimbatore afternoons." },
-    { name: 'Sarees', slug: 'sarees', type: 'saree', base: '#3F6B4E', bg: '#E4EEDF', d: "Kanchi silks for the big day. Cottons and Chettinad checks for every day. Light organzas for parties.", alt: '#2F5540' },
-    { name: 'Lehengas', slug: 'lehengas', type: 'lehenga', base: '#C9473F', bg: '#F7E1DA', d: "Zari, mirror and thread work. Made for weddings, receptions and sangeets." },
-    { name: 'Anarkalis', slug: 'anarkalis', type: 'anarkali', base: '#E6B656', bg: '#FBF0D8', d: "Long, flowing and made to twirl. For festivals and family functions." },
-    { name: 'Dresses', slug: 'dresses', type: 'dress', base: '#7A6FB5', bg: '#E9E6F5', d: "Soft printed midis and wrap dresses. For brunch, college and evenings out." },
-    { name: 'Co-ord Sets', slug: 'co-ord-sets', type: 'coord', base: '#5E9E9A', bg: '#DFF0EE', d: "Matching tops and pants in linen and cotton. Easy for work and travel." },
-    { name: 'Dupattas', slug: 'dupattas', type: 'dupatta', base: '#E28C5B', bg: '#FBE6D8', d: "Bandhani, Ajrakh and Kota. Finish an outfit, or give an old one new life." },
+    { name: 'Kurtis', slug: 'kurtis', image: '/assets/illustrations/look-kurta.jpg', d: 'Breathable cottons, chanderi blends and block-printed kurtis. Easy silhouettes made for warm Coimbatore days, office hours and everyday wear.' },
+    { name: 'Co-ords', slug: 'co-ords', image: '/assets/illustrations/look-coords.jpg', d: 'Effortless matching tops and trousers in soft linen and pure cotton. Clean cuts and earthy prints made for work, travel and relaxed outings.' },
+    { name: 'Salwar Sets', slug: 'salwar-sets', image: '/assets/illustrations/look-salwar-set.jpg', d: 'Ready-to-wear stitched kurta sets paired with matching bottoms and flowing dupattas. Graceful everyday comfort to festive family gatherings.' },
+    { name: 'Sarees', slug: 'sarees', image: '/assets/illustrations/look-saree.jpg', d: 'Kanchi silks for the big day. Chettinad checks and soft cottons for every day. Light organzas and festive weaves picked by hand.' },
+    { name: 'Salwar Fabrics', slug: 'salwar-fabrics', image: '/assets/illustrations/look-salwar-fabric.jpg', d: 'Unstitched three-piece dress materials in handloom cotton, silk blends and subtle embroidery — ready to be tailored to your exact fit.' },
+    { name: 'Night Wear', slug: 'night-wear', image: '/assets/illustrations/look-night-wear.jpg', d: 'Feather-soft pure cotton night suits, lounge sets and breathable sleepwear. Gentle on skin for quiet nights and slow mornings.' },
   ];
   const catId = {};
   for (const [i, c] of cats.entries()) {
-    const image = write(`cat-${c.slug}.svg`, garmentSVG({ type: c.type, base: c.base, bg: c.bg, alt: c.alt, accent: '#E6B656' }));
-    const row = await prisma.category.create({ data: { name: c.name, slug: c.slug, description: c.d, image, sortOrder: i } });
+    const row = await prisma.category.create({ data: { name: c.name, slug: c.slug, description: c.d, image: c.image, sortOrder: i } });
     catId[c.slug] = row.id;
   }
 
   const P = (name, cat, type, price, compare, base, accent, motif, motifColor, bg, o = {}) => ({ name, cat, type, price, compare, base, accent, motif, motifColor, bg, ...o });
   const products = [
-    P('Mallige Cotton Kurta', 'kurtas', 'kurta', 1290, 1690, '#F2EBDD', '#D46BAE', 'butta', '#D46BAE', '#F8E6EF', { featured: true, isNew: true }),
-    P('Periwinkle Block-Print Kurta', 'kurtas', 'kurta', 1490, 0, '#D46BAE', '#E6B656', 'butta', '#FFFFFF', '#FBEFF5', { featured: true }),
-    P('Kaveri Striped Straight Kurta', 'kurtas', 'kurta', 1190, 1490, '#4A7A8C', '#E6B656', 'stripes', '#FFFFFF', '#E1EEF2'),
-    P('Thulasi Leaf Print Kurta', 'kurtas', 'kurta', 1350, 0, '#5E7F55', '#F2D08A', 'leaves', '#DDE9CF', '#E8F0E1', { isNew: true }),
+    P('Mallige Cotton Kurti', 'kurtis', 'kurta', 1290, 1690, '#F2EBDD', '#D46BAE', 'butta', '#D46BAE', '#F8E6EF', { featured: true, isNew: true }),
+    P('Periwinkle Block-Print Kurti', 'kurtis', 'kurta', 1490, 0, '#D46BAE', '#E6B656', 'butta', '#FFFFFF', '#FBEFF5', { featured: true }),
+    P('Thulasi Leaf Print Kurti', 'kurtis', 'kurta', 1350, 0, '#5E7F55', '#F2D08A', 'leaves', '#DDE9CF', '#E8F0E1', { isNew: true }),
+    P('Sage Linen Co-ord Set', 'co-ords', 'coord', 2690, 3190, '#9DB596', '#FFFFFF', 'stripes', '#FFFFFF', '#E7F0E3', { featured: true }),
+    P('Terracotta Printed Co-ord', 'co-ords', 'coord', 2490, 0, '#C46A45', '#F2D08A', 'leaves', '#F2D08A', '#F8E4DA', { isNew: true }),
+    P('Mustard Botanical Co-ord', 'co-ords', 'coord', 2590, 2990, '#5E9E9A', '#E6B656', 'butta', '#F2D08A', '#DFF0EE'),
+    P('Sevvanthi Festive Salwar Set', 'salwar-sets', 'salwar', 3290, 3990, '#6B2D5C', '#E6B656', 'butta', '#FFF6DC', '#EFE7F2', { featured: true, alt: '#F5DDD6' }),
+    P('Kaveri Cotton Salwar Set', 'salwar-sets', 'salwar', 2390, 0, '#4A7A8C', '#E6B656', 'stripes', '#FFFFFF', '#E1EEF2', { isNew: true, alt: '#FAF0DC' }),
+    P('Marigold Chanderi Salwar Set', 'salwar-sets', 'salwar', 3690, 4290, '#E6B656', '#C2407F', 'dots', '#FFF8E8', '#FBF0D8', { alt: '#F7E1EA' }),
     P('Kanchi Silk Saree Rani Pink', 'sarees', 'saree', 8990, 10990, '#C2407F', '#E6B656', 'butta', '#F5C76A', '#F9E3EC', { featured: true, alt: '#A92F69' }),
     P('Chettinad Checks Cotton Saree', 'sarees', 'saree', 2490, 2990, '#E8A33D', '#3F5B3A', 'checks', '#7B3E2A', '#FBF0D8', { alt: '#C7801E' }),
     P('Vaanam Organza Saree', 'sarees', 'saree', 4290, 0, '#9FB8D9', '#E6B656', 'dots', '#FFFFFF', '#E7EEF7', { isNew: true, featured: true, alt: '#7E9CC4' }),
-    P('Pavazham Bridal Lehenga', 'lehengas', 'lehenga', 18990, 22990, '#B3263A', '#E6B656', 'butta', '#F5C76A', '#F7E1DA', { featured: true }),
-    P('Mint Mirror-work Lehenga', 'lehengas', 'lehenga', 9490, 0, '#9FD3C0', '#D46BAE', 'dots', '#FFFFFF', '#E2F4EC', { isNew: true }),
-    P('Sevvanthi Flared Anarkali', 'anarkalis', 'anarkali', 3290, 3990, '#E6B656', '#C2407F', 'butta', '#FFF6DC', '#FBF0D8', { featured: true }),
-    P('Midnight Zari Anarkali', 'anarkalis', 'anarkali', 4590, 0, '#2E3557', '#E6B656', 'dots', '#E6B656', '#E4E6F0'),
-    P('Lavender Tiered Midi Dress', 'dresses', 'dress', 2190, 2590, '#A89BD6', '#FFFFFF', 'butta', '#FFFFFF', '#EEEAF8', { isNew: true, featured: true }),
-    P('Rose Wrap Dress', 'dresses', 'dress', 1990, 0, '#E58FA8', '#7A2F49', 'dots', '#FFFFFF', '#FBE7ED'),
-    P('Sage Linen Co-ord Set', 'co-ord-sets', 'coord', 2690, 3190, '#9DB596', '#FFFFFF', 'stripes', '#FFFFFF', '#E7F0E3', { featured: true }),
-    P('Terracotta Printed Co-ord', 'co-ord-sets', 'coord', 2490, 0, '#C46A45', '#F2D08A', 'leaves', '#F2D08A', '#F8E4DA', { isNew: true }),
-    P('Bandhani Silk Dupatta', 'dupattas', 'dupatta', 1290, 1590, '#D9344F', '#E6B656', 'dots', '#FFFFFF', '#FADDE2'),
-    P('Ajrakh Handblock Dupatta', 'dupattas', 'dupatta', 1490, 0, '#2F4F7A', '#C9473F', 'butta', '#F2D08A', '#E1E8F2', { featured: true }),
-    P('Marigold Kota Dupatta', 'dupattas', 'dupatta', 990, 1290, '#F0A23B', '#C2407F', 'checks', '#FFFFFF', '#FCEBD2', { isNew: true }),
+    P('Coimbatore Handloom Salwar Fabric', 'salwar-fabrics', 'fabric', 1890, 2290, '#B3263A', '#E6B656', 'checks', '#F5C76A', '#F6ECD8', { featured: true }),
+    P('Kalamkari Cotton Dress Material', 'salwar-fabrics', 'fabric', 1690, 0, '#3F6B4E', '#E6B656', 'leaves', '#DDE9CF', '#E4EEDF', { isNew: true }),
+    P('Chanderi Zari Unstitched Set', 'salwar-fabrics', 'fabric', 2490, 2890, '#D46BAE', '#E6B656', 'butta', '#FFFFFF', '#F8E6EF'),
+    P('Rose Botanical Cotton Night Suit', 'night-wear', 'nightwear', 1190, 1490, '#E59BB0', '#FFFFFF', 'leaves', '#FFFFFF', '#F7E8EC', { featured: true, isNew: true }),
+    P('Jasmine Mulmul Lounge Set', 'night-wear', 'nightwear', 1290, 0, '#8FAEC4', '#FFFFFF', 'dots', '#FFFFFF', '#E8F0F6'),
+    P('Sandalwood Striped Night Wear', 'night-wear', 'nightwear', 1090, 1350, '#C9A87C', '#FFFFFF', 'stripes', '#FFFFFF', '#F5ECE0'),
   ];
   const apparel = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   for (const [i, p] of products.entries()) {
     const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const art = { type: p.type, base: p.base, accent: p.accent, motif: p.motif, motifColor: p.motifColor, bg: p.bg, alt: p.alt };
     const images = [write(`p${i + 1}-a.svg`, garmentSVG(art)), write(`p${i + 1}-b.svg`, swatchSVG(art))];
-    const free = ['sarees', 'dupattas'].includes(p.cat);
+    const isSaree = p.cat === 'sarees';
+    const isFabric = p.cat === 'salwar-fabrics';
     await prisma.product.create({
       data: {
         name: p.name, slug, categoryId: catId[p.cat], price: p.price, comparePrice: p.compare,
         stock: 6 + ((i * 7) % 25), featured: !!p.featured, isNew: !!p.isNew, tags: p.cat,
         description: `A ${p.name.toLowerCase()} crafted for the woman who carries tradition lightly and wears it beautifully. Soft on skin, rich in detail, and made to be loved for years.`,
-        details: free ? 'Length: 5.5 m + 0.8 m blouse piece\nFabric: Pure blend\nCare: Dry clean recommended' : 'Fabric: Premium cotton / silk blend\nFit: Relaxed, true to size\nCare: Gentle hand wash in cold water',
-        sizes: JSON.stringify(free ? ['Free Size'] : apparel),
+        details: isSaree
+          ? 'Length: 5.5 m + 0.8 m blouse piece\nFabric: Pure blend\nCare: Dry clean recommended'
+          : isFabric
+            ? 'Length: 2.5 m top + 2.5 m bottom + 2.25 m dupatta\nFabric: Unstitched cotton / silk blend\nCare: Gentle hand wash in cold water'
+            : 'Fabric: Premium cotton / silk blend\nFit: Relaxed, true to size\nCare: Gentle hand wash in cold water',
+        sizes: JSON.stringify(isSaree || isFabric ? ['Free Size'] : apparel),
         colors: JSON.stringify([{ name: 'As shown', hex: p.base }]),
         images: JSON.stringify(images),
       },
@@ -132,7 +135,7 @@ async function main() {
       { code: 'HER20', description: '20% off — limited edition', type: 'percent', value: 20, minOrder: 2999, maxDiscount: 1500, usageLimit: 50, expiresAt: new Date('2027-06-30') },
     ],
   });
-  console.log('Seeded 7 categories, 18 products and 3 coupons.');
+  console.log('Seeded 6 categories, 18 products and 3 coupons.');
 }
 
 main().catch((e) => { console.error(e); process.exit(1); }).finally(() => prisma.$disconnect());

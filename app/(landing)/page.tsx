@@ -5,7 +5,8 @@ import { Hero } from '@/components/store/Hero';
 import { Parallax, Reveal } from '@/components/store/Reveal';
 import { Reviews } from '@/components/landing/Reviews';
 import { EnquiryForm } from '@/components/landing/EnquiryForm';
-import { ArchReveal, BigBloom, Magnetic, RiseWords, VelocityRibbon } from '@/components/landing/Motion';
+import { BigBloom, Magnetic, RiseWords, VelocityRibbon } from '@/components/landing/Motion';
+import { CollectionsShowcase } from '@/components/landing/CollectionsShowcase';
 import { InstaTile } from '@/components/landing/InstaTile';
 import { ReelEmbed } from '@/components/landing/ReelEmbed';
 import { GardenScene } from '@/components/illustrations/Scenes';
@@ -13,24 +14,29 @@ import { LineIcon } from '@/components/illustrations/Icons';
 import { BowFlourish, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
 
 const LOOK_ART: Record<string, string> = {
+  kurtis: '/assets/illustrations/look-kurta.jpg',
+  'co-ords': '/assets/illustrations/look-coords.jpg',
+  'salwar-sets': '/assets/illustrations/look-salwar-set.jpg',
   sarees: '/assets/illustrations/look-saree.jpg',
-  kurtas: '/assets/illustrations/look-kurta.jpg',
-  lehengas: '/assets/illustrations/look-lehenga.jpg',
-  anarkalis: '/assets/illustrations/look-anarkali.jpg',
+  'salwar-fabrics': '/assets/illustrations/look-salwar-fabric.jpg',
+  'night-wear': '/assets/illustrations/look-night-wear.jpg',
 };
 const INSTA_TILES = [
   '/assets/illustrations/look-saree.jpg', '/assets/illustrations/hero-team-scene.jpg', '/assets/illustrations/look-kurta.jpg',
-  '/assets/illustrations/look-lehenga.jpg', '/assets/illustrations/story-her-scene.jpg', '/assets/illustrations/look-anarkali.jpg',
+  '/assets/illustrations/look-salwar-set.jpg', '/assets/illustrations/story-her-scene.jpg', '/assets/illustrations/look-coords.jpg',
 ];
 
 export default async function Landing() {
   const s = await getSettings();
   const c = contactInfo(s);
   const cats = await prisma.category.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } });
-  const heroLooks = ([['sarees', 'saree'], ['kurtas', 'kurta'], ['lehengas', 'lehenga'], ['anarkalis', 'anarkali']] as const).flatMap(([slug, look]) => {
-    const cat = cats.find((x) => x.slug === slug);
-    return cat ? [{ look, slug, name: cat.name, from: 0 }] : [];
-  });
+  const catName = (slug: string, fallback: string) => cats.find((x) => x.slug === slug)?.name || fallback;
+  const heroLooks = [
+    { slug: 'sarees', name: catName('sarees', 'Sarees'), src: '/assets/illustrations/look-saree.jpg', who: 'Meenakshi', tamil: 'பட்டு', alt: 'Illustration of Meenakshi in a saree' },
+    { slug: 'kurtis', name: catName('kurtis', 'Kurtis'), src: '/assets/illustrations/look-kurta.jpg', who: 'Divya', tamil: 'பருத்தி', alt: 'Illustration of Divya in a kurti' },
+    { slug: 'salwar-sets', name: catName('salwar-sets', 'Salwar Sets'), src: '/assets/illustrations/look-salwar-set.jpg', who: 'Nila', tamil: 'சல்வார்', alt: 'Illustration of Nila in a salwar set' },
+    { slug: 'co-ords', name: catName('co-ords', 'Co-ords'), src: '/assets/illustrations/look-coords.jpg', who: 'Priya', tamil: 'லினன்', alt: 'Illustration of Priya in a co-ord set' },
+  ];
   const reviews = parseReviews(s.reviews);
   let uploaded: string[] = [];
   try { const a = JSON.parse(s.instagram_images || '[]'); if (Array.isArray(a)) uploaded = a.filter((x) => typeof x === 'string'); } catch { /* not set */ }
@@ -45,7 +51,7 @@ export default async function Landing() {
 
   return (
     <>
-      <Hero title={s.hero_title} subtitle={s.hero_subtitle} looks={heroLooks}
+      <Hero title={s.hero_title} subtitle={s.hero_subtitle} looks={heroLooks} collectionsCount={cats.length}
         lines={[s.hero_line_1, s.hero_line_2, s.hero_line_3, s.hero_line_4].map((l) => l || '')} />
 
       {/* collection ribbon, reacts to scroll speed */}
@@ -80,7 +86,7 @@ export default async function Landing() {
       </section>
 
       {/* collections, explained */}
-      <section id="collections" className="isolate relative scroll-mt-20 overflow-hidden border-y border-line bg-sandal/50">
+      <section id="collections" className="isolate relative scroll-mt-20 overflow-x-clip border-y border-line bg-sandal/50">
         <BigBloom size={600} depth={1.4} className="-left-64 top-[30%] opacity-70" />
         <BigBloom size={380} depth={0.8} className="-right-40 top-[62%] opacity-70" />
         <div className="container-x relative py-14 md:py-28">
@@ -88,31 +94,18 @@ export default async function Landing() {
             <p className="kicker text-berry">our collections</p>
             <h2 className="t-h2 mt-1 text-green"><RiseWords text="What you’ll find at Aval" /></h2>
             <KolamDivider className="mx-auto mt-3 h-7" />
-            <p className="mt-3 text-muted">Seven collections. Everyday cottons to bridal silks. Ask us about any of them.</p>
+            <p className="mt-3 text-muted">Six collections — from everyday kurtis and sarees to soft night wear. Ask us about any of them.</p>
           </div>
-          <div className="mt-10 space-y-14 md:mt-14 md:space-y-24">
-            {cats.map((cat, i) => {
-              const art = LOOK_ART[cat.slug] || cat.image;
-              const flip = i % 2 === 1;
-              return (
-                <Reveal key={cat.id}>
-                  <article id={`collection-${cat.slug}`} className="grid scroll-mt-24 items-center gap-6 md:grid-cols-12 md:gap-12">
-                    <div className={`relative mx-auto w-[72%] max-w-[17rem] md:w-full md:max-w-sm md:col-span-5 ${flip ? 'md:order-2 md:col-start-8' : ''}`}>
-                      <ArchReveal src={art} alt={`Illustration for ${cat.name}`} />
-                    </div>
-                    <div className={`md:col-span-6 ${flip ? 'md:order-1 md:col-start-1' : 'md:col-start-7'}`}>
-                      <p className="text-sm font-semibold tabular-nums text-gold-deep">{String(i + 1).padStart(2, '0')} / {String(cats.length).padStart(2, '0')}</p>
-                      <h3 className="mt-2 font-display text-[clamp(2rem,3.4vw,3rem)] leading-tight text-green">{cat.name}</h3>
-                      <p className="mt-3 max-w-[52ch] text-[1rem] leading-[1.7] text-ink/80 md:mt-4 md:text-[1.05rem]">{cat.description}</p>
-                      {c.whatsappUrl() && (
-                        <a href={ask(cat.name)} target="_blank" rel="noreferrer" className="link-line mt-6 inline-block text-[15px] text-green">Ask about {cat.name.toLowerCase()}</a>
-                      )}
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
+          <CollectionsShowcase
+            items={cats.map((cat) => ({
+              id: cat.id,
+              name: cat.name,
+              slug: cat.slug,
+              description: cat.description,
+              image: cat.image || LOOK_ART[cat.slug] || '',
+              whatsappHref: c.whatsappUrl() ? ask(cat.name) : undefined,
+            }))}
+          />
         </div>
       </section>
 

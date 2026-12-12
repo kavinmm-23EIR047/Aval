@@ -10,7 +10,7 @@ const tamil = localFont({ src: './fonts/noto-serif-tamil.woff2', weight: '400 70
 
 export const metadata: Metadata = {
   title: { default: 'Aval Boutiques, Coimbatore — the essence of her', template: '%s · Aval Boutiques' },
-  description: 'Aval — from the Tamil word for “her”. Kanchipuram silks, kurtas, lehengas and festive wear, handpicked in Coimbatore.',
+  description: 'Aval — from the Tamil word for “her”. Kurtis, co-ords, salwar sets, sarees, salwar fabrics and night wear, handpicked in Coimbatore.',
   icons: { icon: '/assets/logo.png' },
 };
 

@@ -6,12 +6,17 @@ import { Wordmark } from '../illustrations/Wordmark';
 
 const NAV = [
   { href: '/#about', label: 'About', note: 'who we are' },
-  { href: '/#collections', label: 'Collections', note: 'seven edits' },
+  { href: '/#collections', label: 'Collections', note: 'six edits' },
   { href: '/#instagram', label: 'Instagram', note: 'new arrivals' },
   { href: '/#reviews', label: 'Reviews', note: 'in her words' },
   { href: '/#visit', label: 'Visit us', note: 'Coimbatore' },
 ];
-const FACES = ['saree', 'kurta', 'lehenga', 'anarkali'];
+const FACES = [
+  '/assets/illustrations/look-saree.jpg',
+  '/assets/illustrations/look-kurta.jpg',
+  '/assets/illustrations/look-salwar-set.jpg',
+  '/assets/illustrations/look-coords.jpg',
+];
 
 export function LandingHeader({ whatsappUrl, tel, instagramUrl = '', address = '' }: { whatsappUrl: string; tel: string; instagramUrl?: string; address?: string }) {
   const [scrolled, setScrolled] = useState(false);
@@ -95,10 +100,10 @@ export function LandingHeader({ whatsappUrl, tel, instagramUrl = '', address = '
 
               {/* the four of her, small arch portraits */}
               <motion.div className="mt-6 flex items-end gap-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7 }}>
-                {FACES.map((f, i) => (
-                  <a key={f} href="/#collections" onClick={() => setOpen(false)} className="arch block flex-1 overflow-hidden border border-gold/60 bg-sandal" style={{ aspectRatio: '3 / 4', marginBottom: i % 2 ? 0 : 10 }}>
+                {FACES.map((src, i) => (
+                  <a key={src} href="/#collections" onClick={() => setOpen(false)} className="arch block flex-1 overflow-hidden border border-gold/60 bg-sandal" style={{ aspectRatio: '3 / 4', marginBottom: i % 2 ? 0 : 10 }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/assets/illustrations/look-${f}.jpg`} alt="" className="h-full w-full object-cover object-top" />
+                    <img src={src} alt="" className="h-full w-full object-cover object-top" />
                   </a>
                 ))}
               </motion.div>

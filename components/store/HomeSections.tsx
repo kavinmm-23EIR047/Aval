@@ -49,8 +49,8 @@ export function CopyCode({ code }: { code: string }) {
 
 const QUOTES = [
   { q: 'The Kanchi silk felt like my grandmother’s, but styled like something I would choose today. It arrived wrapped with so much care.', n: 'Priya R.', c: 'Coimbatore', item: 'Kanchi silk saree' },
-  { q: 'Finally a boutique that gets everyday wear right. My block-print kurta has been through ten washes and still looks new.', n: 'Divya S.', c: 'Bengaluru', item: 'Cotton kurta' },
-  { q: 'They helped me pick a lehenga over WhatsApp and the fit was perfect for my sister’s wedding. Aval is my go-to now.', n: 'Meera K.', c: 'Madurai', item: 'Bridal lehenga' },
+  { q: 'Finally a boutique that gets everyday wear right. My block-print kurti has been through ten washes and still looks new.', n: 'Divya S.', c: 'Bengaluru', item: 'Cotton kurti' },
+  { q: 'They helped me pick a salwar set over WhatsApp and the fit was perfect for my sister’s wedding. Aval is my go-to now.', n: 'Meera K.', c: 'Madurai', item: 'Salwar set' },
 ];
 
 export function Testimonials() {

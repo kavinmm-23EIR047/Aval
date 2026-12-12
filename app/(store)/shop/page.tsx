@@ -43,7 +43,7 @@ export default async function Shop({ searchParams }: { searchParams: SP }) {
   return (
     <div>
       <PageHeader title={sp.q ? `Results for “${sp.q}”` : current?.name || 'Shop all'}
-        intro={current?.description || (sp.q ? undefined : 'Every piece in the boutique, from everyday cottons to bridal silks.')}
+        intro={current?.description || (sp.q ? undefined : 'Every piece in the boutique, from everyday kurtis and sarees to soft night wear.')}
         crumbs={[{ href: '/shop', label: 'Shop' }, ...(current ? [{ href: `/shop?category=${current.slug}`, label: current.name }] : [])]} />
 
       <div className="container-x py-10">

@@ -115,7 +115,7 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
                   ))}
                 </ul>
                 <div className="grid grid-cols-2 gap-5">
-                  {[{ href: '/shop?category=sarees', img: '/uploads/seed/cat-sarees.svg', t: 'The Kanchi silk edit' }, { href: '/shop?category=kurtas', img: '/uploads/seed/cat-kurtas.svg', t: 'Everyday kurtas' }].map((f) => (
+                  {[{ href: '/shop?category=sarees', img: '/assets/illustrations/look-saree.jpg', t: 'The Kanchi silk edit' }, { href: '/shop?category=kurtis', img: '/assets/illustrations/look-kurta.jpg', t: 'Everyday kurtis' }].map((f) => (
                     <Link key={f.href} href={f.href} className="group block">
                       <div className="aspect-[4/5] overflow-hidden bg-sandal">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -194,7 +194,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
               <form className="flex items-center gap-4 border-b border-ink pb-3"
                 onSubmit={(e) => { e.preventDefault(); if (q.trim()) { router.push(`/shop?q=${encodeURIComponent(q.trim())}`); onClose(); } }}>
                 <Svg d={Icon.search} className="h-6 w-6 shrink-0" />
-                <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search silk sarees, kurtas, dupattas"
+                <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search sarees, kurtis, salwar sets, co-ords"
                   aria-label="Search products" className="min-w-0 flex-1 bg-transparent font-display text-2xl outline-none placeholder:text-muted/50 md:text-4xl" />
                 <button type="button" onClick={onClose} aria-label="Close search"><Svg d={Icon.close} className="h-6 w-6" /></button>
               </form>
@@ -213,7 +213,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
               {q.trim().length < 2 && (
                 <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
                   <span className="mr-2 text-muted">Popular:</span>
-                  {['Kanchi silk', 'Cotton kurta', 'Lehenga', 'Dupatta'].map((s) => <button key={s} type="button" className="chip" onClick={() => setQ(s)}>{s}</button>)}
+                  {['Kanchi silk', 'Cotton kurti', 'Salwar set', 'Night wear'].map((s) => <button key={s} type="button" className="chip" onClick={() => setQ(s)}>{s}</button>)}
                 </div>
               )}
             </div>

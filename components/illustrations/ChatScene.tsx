@@ -42,7 +42,7 @@ const SPEAKERS: SpeakerSpec[] = [
   },
   {
     look: 'kurta',
-    label: 'Kurtas',
+    label: 'Kurtis',
     x: 40.5,
     hitLeft: '28%',
     hitWidth: '22%',
@@ -59,7 +59,7 @@ const SPEAKERS: SpeakerSpec[] = [
   },
   {
     look: 'lehenga',
-    label: 'Lehengas',
+    label: 'Salwar Sets',
     x: 61.5,
     hitLeft: '50%',
     hitWidth: '22%',
@@ -76,7 +76,7 @@ const SPEAKERS: SpeakerSpec[] = [
   },
   {
     look: 'anarkali',
-    label: 'Anarkalis',
+    label: 'Co-ords',
     x: 83,
     hitLeft: '72%',
     hitWidth: '24%',
@@ -156,7 +156,7 @@ export function ChatScene({ lines }: { lines: string[] }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/illustrations/hero-team-base.jpg"
-              alt="Four South Indian women in a saree, kurta, lehenga and anarkali seated together on a boutique sofa chatting happily"
+              alt="Four South Indian women seated together on a boutique sofa chatting happily"
               className="h-full w-full object-cover object-center select-none"
             />
 
