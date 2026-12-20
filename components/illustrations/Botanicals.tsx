@@ -14,7 +14,7 @@ export function Periwinkle({
       <motion.g
         animate={still ? undefined : { rotate: [-6, 8, -6], scale: [1, 1.05, 1] }}
         transition={{ duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }}>
-        <image href="/assets/aval-flower.png" x="-50" y="-50" width="100" height="100" preserveAspectRatio="xMidYMid meet" />
+        <image href="/assets/aval-flower.png" xlinkHref="/assets/aval-flower.png" x="-50" y="-50" width="100" height="100" preserveAspectRatio="xMidYMid meet" />
       </motion.g>
     </motion.svg>
   );
