@@ -8,26 +8,92 @@ export type HeroLook = { slug: string; name: string; src: string; who: string; t
 const EASE = [0.2, 0.7, 0.2, 1] as const;
 
 export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { title: string; subtitle: string; looks: HeroLook[]; lines: string[]; collectionsCount?: number }) {
+  void title;
+  void subtitle;
+  void collectionsCount;
+
   return (
     <>
-      {/* ── full-screen hero placeholder ── */}
-      <section className="relative flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden xl:min-h-[calc(100svh-6rem)]">
-        <Thoranam className="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 w-full opacity-90 md:h-12" />
-        <div className="container-x relative z-10 flex min-h-0 flex-1 items-center justify-center py-8 pt-12 md:py-10 md:pt-16">
-          <div className="relative w-full max-w-[1280px]" style={{ maxWidth: 'min(1280px, calc((100svh - 14rem) * 1.7917))' }}>
-            <ChatScene lines={[]} showControls={false} fullScreen />
-            <div className="absolute bottom-4 right-4 flex gap-2 md:bottom-5 md:right-5">
-              <a href="#collections" aria-label="View collections" className="grid h-9 w-9 place-items-center rounded-full border border-gold/70 bg-paper/90 text-green shadow-sm backdrop-blur transition hover:border-green hover:bg-paper">
-                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M10 3v13M5 11l5 5 5-5" /></svg>
-              </a>
-              <a href="#visit" aria-label="Visit the boutique" className="grid h-9 w-9 place-items-center rounded-full border border-gold/70 bg-paper/90 text-green shadow-sm backdrop-blur transition hover:border-green hover:bg-paper">
-                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 15 15 5M7 5h8v8" /></svg>
-              </a>
-            </div>
+      {/* ── full-bleed illustrated boutique banner (warm dusk tint on mobile & desktop) ── */}
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#FAF4E6] from-58% via-[#C8B2A6] to-[#6A5056] md:bg-none md:bg-[#FAF4E6]">
+        <Thoranam className="pointer-events-none absolute inset-x-0 top-0 z-40 h-[5.2vw] min-h-[3.25rem] max-h-[5.75rem] w-full opacity-95" />
+
+        {/* Surrounding boutique interior wings (desktop/tablet) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-0 top-12 z-0 hidden w-[34%] max-w-[460px] md:block lg:top-16 [mask-image:linear-gradient(90deg,black_70%,transparent_100%)]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/illustrations/hero-wing-left.jpg"
+            alt=""
+            className="h-full w-full object-contain object-left-bottom select-none"
+          />
+        </div>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 right-0 top-12 z-0 hidden w-[34%] max-w-[460px] md:block lg:top-16 [mask-image:linear-gradient(270deg,black_70%,transparent_100%)]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/illustrations/hero-wing-right.jpg"
+            alt=""
+            className="h-full w-full object-contain object-right-bottom select-none"
+          />
+        </div>
+
+        {/* Center uncropped sofa conversation illustration */}
+        <div className="relative z-10 px-0 pb-[8.5rem] pt-12 sm:pb-[9rem] sm:pt-14 md:px-6 md:pb-0 md:pt-14 lg:pt-16">
+          <div className="mx-auto w-full md:max-w-[min(920px,calc((100svh-10rem)*1.7917))] lg:translate-x-[7%] xl:translate-x-[6%]">
+            <ChatScene lines={lines} showControls={false} seamlessBanner />
           </div>
         </div>
-        <div className="container-x flex w-full justify-center pb-8 md:pb-12">
-          <p className="text-center font-display text-xl text-green md:text-2xl">Online shopping is coming soon</p>
+
+        {/* Slightly deeper warm dusk scrim (keeps contrast crisp without harsh black) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[13.5rem] bg-gradient-to-t from-[#422D33]/82 via-[#422D33]/46 via-58% to-transparent md:hidden"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-16 z-20 hidden md:block bg-[radial-gradient(ellipse_50%_78%_at_12%_88%,rgba(46,30,36,0.62)_0%,rgba(46,30,36,0.28)_45%,transparent_76%)]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[26%] md:block bg-gradient-to-t from-[#36242A]/44 via-[#36242A]/14 to-transparent"
+        />
+
+        {/* Text & CTAs overlaid cleanly in the bottom-left corner */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-6 text-ivory md:px-8 md:pb-5 lg:px-10 lg:pb-7">
+          <div className="pointer-events-auto w-full">
+            <div className="max-w-sm lg:max-w-md">
+              <div className="inline-flex items-center gap-2 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-ink shadow-sm backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-pink" />
+                <span>Coimbatore Boutique · Handpicked Weaves</span>
+              </div>
+
+              <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.65rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ivory drop-shadow-[0_2px_12px_rgba(32,20,24,0.42)] md:mt-3">
+                Online shopping is
+                <span className="block text-gold">coming soon</span>
+              </h1>
+
+              <div className="mt-3.5 flex flex-wrap items-center gap-2.5 md:mt-4">
+                <a
+                  href="#collections"
+                  className="inline-flex items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-xs font-semibold tracking-wide text-ivory shadow-md transition hover:bg-pink-deep sm:text-sm"
+                >
+                  <span>Explore collections</span>
+                  <span aria-hidden>→</span>
+                </a>
+                <a
+                  href="#visit"
+                  className="inline-flex items-center justify-center rounded-full border border-ivory/50 bg-ink/30 px-5 py-2.5 text-xs font-semibold text-ivory backdrop-blur-md transition hover:border-ivory/80 hover:bg-ink/45 sm:text-sm"
+                >
+                  Visit us
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

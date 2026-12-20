@@ -35,13 +35,13 @@ export function LandingHeader({ whatsappUrl, tel, instagramUrl = '', address = '
     <>
       <header className={`sticky top-0 z-50 border-b transition-colors duration-500 ${scrolled ? 'border-line bg-ivory/90 backdrop-blur-md' : 'border-transparent bg-ivory'}`}>
         <div className={`container-x grid grid-cols-[1fr_auto_1fr] items-center gap-4 transition-[height] duration-500 ${scrolled ? 'h-16' : 'h-20 xl:h-24'}`}>
-          {/* left: menu (phones) / first sections (desktop) */}
+          {/* left: menu (phones) / all section links (desktop) */}
           <div className="flex items-center">
             <button className="-ml-2 grid h-10 w-10 place-items-center lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M3.5 8h17M3.5 16h17" /></svg>
             </button>
-            <nav className="hidden items-center gap-7 text-[14.5px] font-medium lg:flex" aria-label="Sections">
-              {NAV.slice(0, 3).map((n) => <a key={n.href} href={n.href} className="link-u py-2">{n.label}</a>)}
+            <nav className="hidden items-center gap-3.5 text-[13px] font-medium lg:flex xl:gap-6 xl:text-[14px]" aria-label="Sections">
+              {NAV.map((n) => <a key={n.href} href={n.href} className="link-u whitespace-nowrap py-2">{n.label}</a>)}
             </nav>
           </div>
 
@@ -50,16 +50,13 @@ export function LandingHeader({ whatsappUrl, tel, instagramUrl = '', address = '
             <Wordmark size={scrolled ? 34 : 42} immediate />
           </Link>
 
-          {/* right: remaining sections + WhatsApp */}
-          <div className="flex items-center justify-end gap-7">
-            <nav className="hidden items-center gap-7 text-[14.5px] font-medium lg:flex" aria-label="More sections">
-              {NAV.slice(3).map((n) => <a key={n.href} href={n.href} className="link-u py-2">{n.label}</a>)}
-            </nav>
+          {/* right: Chat on WhatsApp pill */}
+          <div className="flex items-center justify-end">
             {contact && (
               <a href={contact} target={whatsappUrl ? '_blank' : undefined} rel="noreferrer" aria-label={whatsappUrl ? 'Chat on WhatsApp' : 'Call us'}
-                className="btn btn-sm !px-3 sm:!px-4">
-                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>
-                <span className="hidden sm:inline">{whatsappUrl ? 'WhatsApp' : 'Call us'}</span>
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-pink px-3.5 text-sm font-semibold text-ivory shadow-sm transition hover:bg-pink-deep sm:px-5">
+                <svg viewBox="0 0 24 24" className="h-[17px] w-[17px] shrink-0" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" /></svg>
+                <span className="hidden sm:inline">{whatsappUrl ? 'Chat on WhatsApp' : 'Call us'}</span>
               </a>
             )}
           </div>

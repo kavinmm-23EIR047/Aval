@@ -115,7 +115,7 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
                   ))}
                 </ul>
                 <div className="grid grid-cols-2 gap-5">
-                  {[{ href: '/shop?category=sarees', img: '/assets/illustrations/look-saree.jpg', t: 'The Kanchi silk edit' }, { href: '/shop?category=kurtis', img: '/assets/illustrations/look-kurta.jpg', t: 'Everyday kurtis' }].map((f) => (
+                  {[{ href: '/shop?category=sarees', img: '/assets/illustrations/collection-sarees.jpg', t: 'The Kanchi silk edit' }, { href: '/shop?category=kurtis', img: '/assets/illustrations/collection-kurtis.jpg', t: 'Everyday kurtis' }].map((f) => (
                     <Link key={f.href} href={f.href} className="group block">
                       <div className="aspect-[4/5] overflow-hidden bg-sandal">
                         {/* eslint-disable-next-line @next/next/no-img-element */}

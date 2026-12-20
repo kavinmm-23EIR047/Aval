@@ -70,12 +70,12 @@ async function main() {
   if (await prisma.category.count()) { console.log('Catalogue already seeded — skipping.'); return; }
 
   const cats = [
-    { name: 'Kurtis', slug: 'kurtis', image: '/assets/illustrations/look-kurta.jpg', d: 'Breathable cottons, chanderi blends and block-printed kurtis. Easy silhouettes made for warm Coimbatore days, office hours and everyday wear.' },
-    { name: 'Co-ords', slug: 'co-ords', image: '/assets/illustrations/look-coords.jpg', d: 'Effortless matching tops and trousers in soft linen and pure cotton. Clean cuts and earthy prints made for work, travel and relaxed outings.' },
-    { name: 'Salwar Sets', slug: 'salwar-sets', image: '/assets/illustrations/look-salwar-set.jpg', d: 'Ready-to-wear stitched kurta sets paired with matching bottoms and flowing dupattas. Graceful everyday comfort to festive family gatherings.' },
-    { name: 'Sarees', slug: 'sarees', image: '/assets/illustrations/look-saree.jpg', d: 'Kanchi silks for the big day. Chettinad checks and soft cottons for every day. Light organzas and festive weaves picked by hand.' },
-    { name: 'Salwar Fabrics', slug: 'salwar-fabrics', image: '/assets/illustrations/look-salwar-fabric.jpg', d: 'Unstitched three-piece dress materials in handloom cotton, silk blends and subtle embroidery — ready to be tailored to your exact fit.' },
-    { name: 'Night Wear', slug: 'night-wear', image: '/assets/illustrations/look-night-wear.jpg', d: 'Feather-soft pure cotton night suits, lounge sets and breathable sleepwear. Gentle on skin for quiet nights and slow mornings.' },
+    { name: 'Kurtis', slug: 'kurtis', image: '/assets/illustrations/collection-kurtis.jpg', d: 'Breathable cottons, chanderi blends and block-printed kurtis. Easy silhouettes made for warm Coimbatore days, office hours and everyday wear.' },
+    { name: 'Co-ords', slug: 'co-ords', image: '/assets/illustrations/collection-co-ords.jpg', d: 'Effortless matching tops and trousers in soft linen and pure cotton. Clean cuts and earthy prints made for work, travel and relaxed outings.' },
+    { name: 'Salwar Sets', slug: 'salwar-sets', image: '/assets/illustrations/collection-salwar-sets.jpg', d: 'Ready-to-wear stitched kurta sets paired with matching bottoms and flowing dupattas. Graceful everyday comfort to festive family gatherings.' },
+    { name: 'Sarees', slug: 'sarees', image: '/assets/illustrations/collection-sarees.jpg', d: 'Kanchi silks for the big day. Chettinad checks and soft cottons for every day. Light organzas and festive weaves picked by hand.' },
+    { name: 'Salwar Fabrics', slug: 'salwar-fabrics', image: '/assets/illustrations/collection-salwar-fabrics.jpg', d: 'Unstitched three-piece dress materials in handloom cotton, silk blends and subtle embroidery — ready to be tailored to your exact fit.' },
+    { name: 'Night Wear', slug: 'night-wear', image: '/assets/illustrations/collection-night-wear.jpg', d: 'Feather-soft pure cotton night suits, lounge sets and breathable sleepwear. Gentle on skin for quiet nights and slow mornings.' },
   ];
   const catId = {};
   for (const [i, c] of cats.entries()) {

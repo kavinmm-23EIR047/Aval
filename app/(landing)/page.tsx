@@ -7,24 +7,19 @@ import { Reviews } from '@/components/landing/Reviews';
 import { EnquiryForm } from '@/components/landing/EnquiryForm';
 import { BigBloom, Magnetic, RiseWords, VelocityRibbon } from '@/components/landing/Motion';
 import { CollectionsShowcase } from '@/components/landing/CollectionsShowcase';
-import { InstaTile } from '@/components/landing/InstaTile';
 import { ReelEmbed } from '@/components/landing/ReelEmbed';
 import { GardenScene } from '@/components/illustrations/Scenes';
 import { LineIcon } from '@/components/illustrations/Icons';
 import { BowFlourish, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
 
 const LOOK_ART: Record<string, string> = {
-  kurtis: '/assets/illustrations/look-kurta.jpg',
-  'co-ords': '/assets/illustrations/look-coords.jpg',
-  'salwar-sets': '/assets/illustrations/look-salwar-set.jpg',
-  sarees: '/assets/illustrations/look-saree.jpg',
-  'salwar-fabrics': '/assets/illustrations/look-salwar-fabric.jpg',
-  'night-wear': '/assets/illustrations/look-night-wear.jpg',
+  kurtis: '/assets/illustrations/collection-kurtis.jpg',
+  'co-ords': '/assets/illustrations/collection-co-ords.jpg',
+  'salwar-sets': '/assets/illustrations/collection-salwar-sets.jpg',
+  sarees: '/assets/illustrations/collection-sarees.jpg',
+  'salwar-fabrics': '/assets/illustrations/collection-salwar-fabrics.jpg',
+  'night-wear': '/assets/illustrations/collection-night-wear.jpg',
 };
-const INSTA_TILES = [
-  '/assets/illustrations/look-saree.jpg', '/assets/illustrations/hero-team-scene.jpg', '/assets/illustrations/look-kurta.jpg',
-  '/assets/illustrations/look-salwar-set.jpg', '/assets/illustrations/story-her-scene.jpg', '/assets/illustrations/look-coords.jpg',
-];
 
 export default async function Landing() {
   const s = await getSettings();
@@ -38,9 +33,6 @@ export default async function Landing() {
     { slug: 'co-ords', name: catName('co-ords', 'Co-ords'), src: '/assets/illustrations/look-coords.jpg', who: 'Priya', tamil: 'லினன்', alt: 'Illustration of Priya in a co-ord set' },
   ];
   const reviews = parseReviews(s.reviews);
-  let uploaded: string[] = [];
-  try { const a = JSON.parse(s.instagram_images || '[]'); if (Array.isArray(a)) uploaded = a.filter((x) => typeof x === 'string'); } catch { /* not set */ }
-  const tiles = uploaded.length ? uploaded : INSTA_TILES;
   const ask = (name: string) => c.whatsappUrl(`Hi Aval Boutiques! I'd like to know more about your ${name.toLowerCase()}.`);
 
   const pillars = [
@@ -121,17 +113,49 @@ export default async function Landing() {
               </div>
               <Magnetic><a href={c.instagramUrl} target="_blank" rel="noreferrer" className="btn">Follow on Instagram</a></Magnetic>
             </div>
-            <div className={`mt-8 grid gap-4 md:mt-10 ${s.instagram_reel ? 'lg:grid-cols-12 lg:gap-6' : ''}`}>
+            <div className={`mt-8 grid items-stretch gap-5 md:mt-10 ${s.instagram_reel ? 'lg:grid-cols-12 lg:gap-6' : ''}`}>
               {s.instagram_reel && (
                 <Reveal className="lg:col-span-5">
                   <ReelEmbed src={s.instagram_reel} handle={c.handle} profileUrl={c.instagramUrl} />
                 </Reveal>
               )}
-              <div className={`grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4 ${s.instagram_reel ? 'content-start lg:col-span-7 lg:grid-cols-2' : ''}`}>
-                {tiles.slice(0, s.instagram_reel ? 4 : 6).map((src, i) => (
-                  <InstaTile key={src} src={src} i={i} href={c.instagramUrl} handle={c.handle} />
-                ))}
-              </div>
+              <Reveal delay={0.08} className={s.instagram_reel ? 'lg:col-span-7' : ''}>
+                <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-[#FAF4E6] shadow-[0_24px_60px_-30px_rgba(59,48,52,0.18)]">
+                  <div className="relative min-h-[360px] w-full flex-1 overflow-hidden sm:min-h-[480px] lg:min-h-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/assets/illustrations/boutique-interior.jpg"
+                      alt="Illustrated view of Aval Boutiques showroom in Coimbatore"
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center"
+                    />
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#3B2A30]/68 via-[#3B2A30]/32 to-transparent sm:h-[44%] sm:from-[#3B2A30]/62 sm:via-[#3B2A30]/28"
+                    />
+                  </div>
+
+                  {/* Simple editorial description of the boutique space */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-5 text-ivory sm:px-7 sm:pb-7">
+                    <div className="pointer-events-auto flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1 text-ink shadow-sm">
+                        <span className="h-2 w-2 rounded-full bg-pink" />
+                        <span>Women-owned boutique</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-ivory/35 bg-ink/35 px-3 py-1 text-ivory backdrop-blur-sm">
+                        <span>Open daily · Closes 9 PM</span>
+                      </span>
+                    </div>
+
+                    <h3 className="mt-2.5 font-[family-name:var(--font-logo)] text-xl font-bold leading-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:mt-3 sm:text-[1.85rem]">
+                      Step inside Aval Boutiques
+                    </h3>
+                    <p className="mt-1 max-w-lg text-xs leading-relaxed text-ivory/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] sm:mt-1.5 sm:text-sm">
+                      A calm, welcoming space to feel every cotton, linen and silk weave in person, try silhouettes at ease, and get personal styling help.
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
