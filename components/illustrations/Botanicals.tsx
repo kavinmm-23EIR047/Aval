@@ -9,10 +9,14 @@ export function Periwinkle({
 }: { size?: number; petal?: string; eye?: string; delay?: number; still?: boolean; className?: string }) {
   void petal; void eye;
   return (
-    <motion.img src="/assets/aval-flower.png" alt="" aria-hidden draggable={false} width={size} height={size}
-      className={`object-contain ${className}`} whileHover={{ rotate: 72 }}
-      animate={still ? undefined : { rotate: [-6, 8, -6], scale: [1, 1.05, 1] }}
-      transition={{ duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }} />
+    <motion.svg viewBox="-50 -50 100 100" width={size} height={size} className={`overflow-visible ${className}`} aria-hidden
+      whileHover={{ rotate: 72 }} transition={{ type: 'spring', stiffness: 60, damping: 12 }}>
+      <motion.g
+        animate={still ? undefined : { rotate: [-6, 8, -6], scale: [1, 1.05, 1] }}
+        transition={{ duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }}>
+        <image href="/assets/aval-flower.png" x="-50" y="-50" width="100" height="100" preserveAspectRatio="xMidYMid meet" />
+      </motion.g>
+    </motion.svg>
   );
 }
 
