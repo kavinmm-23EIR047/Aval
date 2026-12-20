@@ -11,7 +11,7 @@ export function ScrollProgress() {
   return <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-pink via-pink to-gold" style={{ scaleX: x }} />;
 }
 
-/** The big pale periwinkle from the logo poster. Turns slowly; drifts with scroll and pointer. */
+/** The logo flower, enlarged for the soft homepage background. Turns slowly; drifts with scroll and pointer. */
 export function BigBloom({ size = 420, className = '', depth = 1, tint = '#F7E2EE' }: { size?: number; className?: string; depth?: number; tint?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -28,16 +28,12 @@ export function BigBloom({ size = 420, className = '', depth = 1, tint = '#F7E2E
   }, [reduce, depth, px, py]);
 
   return (
-    <motion.div ref={ref} aria-hidden className={`pointer-events-none absolute -z-10 ${className}`} style={{ y: reduce ? 0 : y, x: sx, translateY: sy, width: size, height: size }}>
-      <motion.svg viewBox="-50 -50 100 100" className="h-full w-full" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}>
-        {[0, 72, 144, 216, 288].map((a) => (
-          <g key={a} transform={`rotate(${a})`}>
-            <path d="M0 0 C -20 -8 -30 -40 -4 -44 C 20 -47 26 -24 12 -10 C 8 -5 4 -2 0 0Z" fill={tint} />
-            <path d="M0 -4 Q -2 -22 -5 -36 M2 -5 Q 6 -18 8 -28" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth=".8" />
-          </g>
-        ))}
-        <circle r="5" fill="#FBF1D6" />
-      </motion.svg>
+    <motion.div ref={ref} aria-hidden className={`pointer-events-none absolute -z-10 ${className}`} style={{ y: reduce ? 0 : y, x: sx, translateY: sy, width: size, height: size, opacity: 0.18 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <motion.img src="/assets/aval-flower.png" alt="" aria-hidden draggable={false}
+        className="h-full w-full object-contain" animate={reduce ? undefined : { rotate: 360 }}
+        transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
+        style={{ filter: tint === '#F7E2EE' ? 'saturate(.55) brightness(1.24)' : 'saturate(.3) brightness(1.4)' }} />
     </motion.div>
   );
 }

@@ -94,7 +94,7 @@ const SPEAKERS: SpeakerSpec[] = [
 ];
 
 /** Four friends seated together in one boutique lounge with natural eye blinks, talking smiles, and hand gestures. */
-export function ChatScene({ lines }: { lines: string[] }) {
+export function ChatScene({ lines, showControls = true, fullScreen = false }: { lines: string[]; showControls?: boolean; fullScreen?: boolean }) {
   const [speaker, setSpeaker] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -109,7 +109,7 @@ export function ChatScene({ lines }: { lines: string[] }) {
 
   return (
     <div
-      className="relative mx-auto w-full"
+      className={`relative mx-auto w-full ${fullScreen ? 'max-w-[1440px]' : ''}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -144,8 +144,8 @@ export function ChatScene({ lines }: { lines: string[] }) {
       </div>
 
       {/* Unified boutique seated team illustration + animated hand sprites, blinking eyes & talking lips */}
-      <div className="relative mx-auto w-full max-w-[1160px] pt-6 sm:pt-8 md:pt-14">
-        <div className="relative overflow-hidden rounded-t-[2rem] border border-line/80 bg-[#FAF4E6] shadow-[0_18px_50px_-28px_rgba(211,108,169,0.22)] md:rounded-t-[3.5rem]">
+      <div className={`relative mx-auto w-full ${fullScreen ? 'max-w-none pt-0' : 'max-w-[1160px] pt-6 sm:pt-8 md:pt-14'}`}>
+        <div className={`relative overflow-hidden border border-line/80 bg-[#FAF4E6] shadow-[0_18px_50px_-28px_rgba(211,108,169,0.22)] ${fullScreen ? 'rounded-[1.75rem] md:rounded-[2.5rem]' : 'rounded-t-[2rem] md:rounded-t-[3.5rem]'}`}>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -314,28 +314,30 @@ export function ChatScene({ lines }: { lines: string[] }) {
       </div>
 
       {/* Interactive team conversation tabs */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="tablist" aria-label="Choose who is speaking">
-        {SPEAKERS.map((sp, i) => {
-          const isTalking = speaker === i;
-          return (
-            <button
-              key={sp.look}
-              type="button"
-              role="tab"
-              aria-selected={isTalking}
-              onClick={() => setSpeaker(i)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition ${
-                isTalking
-                  ? 'border-green bg-green text-ivory shadow-xs'
-                  : 'border-line bg-paper/85 text-muted hover:border-green hover:text-ink'
-              }`}
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${isTalking ? 'bg-gold' : 'bg-gold/50'}`} />
-              {sp.label}
-            </button>
-          );
-        })}
-      </div>
+      {showControls && (
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="tablist" aria-label="Choose who is speaking">
+          {SPEAKERS.map((sp, i) => {
+            const isTalking = speaker === i;
+            return (
+              <button
+                key={sp.look}
+                type="button"
+                role="tab"
+                aria-selected={isTalking}
+                onClick={() => setSpeaker(i)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition ${
+                  isTalking
+                    ? 'border-green bg-green text-ivory shadow-xs'
+                    : 'border-line bg-paper/85 text-muted hover:border-green hover:text-ink'
+                }`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${isTalking ? 'bg-gold' : 'bg-gold/50'}`} />
+                {sp.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

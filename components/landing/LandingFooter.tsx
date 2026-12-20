@@ -19,7 +19,7 @@ export function LandingFooter({ name, tagline, info, tel, gstin = '' }: { name: 
             <ul className="space-y-1 text-sm text-ink/80">{info.phones.map((p) => <li key={p}><a className="link-u" href={tel(p)}>{p}</a></li>)}</ul>
           </div>
           <div>
-            <p className="mb-2 text-sm font-semibold text-pink">Write</p>
+            <p className="mb-2 text-sm font-semibold text-pink">Connect</p>
             <ul className="space-y-1 text-sm text-ink/80">
               {info.email && <li><a className="link-u break-all" href={`mailto:${info.email}`}>{info.email}</a></li>}
               {info.waUrl && <li><a className="link-u" href={info.waUrl} target="_blank" rel="noreferrer">WhatsApp</a></li>}

@@ -1,95 +1,49 @@
 'use client';
 import { motion } from 'framer-motion';
 import { ChatScene } from '../illustrations/ChatScene';
-import { BigBloom, Magnetic, TiltCard } from '../landing/Motion';
-import { BowFlourish, SparkleStar, Thoranam } from '../illustrations/Botanicals';
+import { BigBloom, TiltCard } from '../landing/Motion';
+import { BowFlourish, Thoranam } from '../illustrations/Botanicals';
 
 export type HeroLook = { slug: string; name: string; src: string; who: string; tamil: string; alt: string };
 const EASE = [0.2, 0.7, 0.2, 1] as const;
 
-/** Headline split over two lines at “and”; falls back to a single line. */
-function MixedTitle({ title }: { title: string }) {
-  const m = title.match(/^(.*?)\s+(?:and|&)\s+(.*)$/i);
-  const rise = (delay: number) => ({ initial: { y: '110%' }, animate: { y: 0 }, transition: { delay, duration: 0.85, ease: EASE } });
-  if (!m) {
-    return (
-      <h1 className="font-display text-[clamp(2.15rem,4.4vw,4.6rem)] font-medium leading-[1.02] text-green">
-        <span className="block overflow-hidden pb-[0.06em]"><motion.span className="block" {...rise(0.15)}>{title}</motion.span></span>
-      </h1>
-    );
-  }
-  return (
-    <h1 className="font-display text-[clamp(2.15rem,4.4vw,4.6rem)] font-medium leading-[1.02] text-green" aria-label={title}>
-      <span className="block overflow-hidden pb-[0.06em]" aria-hidden><motion.span className="block" {...rise(0.15)}>{m[1]}</motion.span></span>
-      <span className="block overflow-hidden pb-[0.06em]" aria-hidden>
-        <motion.span className="block" {...rise(0.28)}>
-          <span>and </span>
-          <span>{m[2]}</span>
-        </motion.span>
-      </span>
-    </h1>
-  );
-}
-
 export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { title: string; subtitle: string; looks: HeroLook[]; lines: string[]; collectionsCount?: number }) {
   return (
     <>
-      {/* ── part 1: headline + live conversation ── */}
-      <section className="isolate relative overflow-hidden">
-        <BigBloom size={380} depth={0.8} className="-left-40 top-40 opacity-60" />
-        <Thoranam className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-10 w-full md:h-12" />
-        <div className="kolam-dots pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-30 [mask-image:linear-gradient(90deg,black,transparent)]" />
-
-        <div className="container-x relative grid items-center gap-10 pb-10 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pb-16 lg:pt-20">
-          <div className="relative lg:col-span-5">
-            <SparkleStar size={14} className="pointer-events-none absolute -left-2 -top-6 hidden opacity-80 lg:block" />
-            <motion.div className="flex items-end gap-3" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-              <span className="font-tamil text-[2.2rem] font-semibold leading-none text-gold md:text-[3.2rem]">அவள்</span>
-              <span className="kicker pb-1.5 text-berry">the essence of her</span>
-            </motion.div>
-            <div className="mt-5 h-px w-24 bg-gold" />
-
-            <div className="mt-6"><MixedTitle title={title} /></div>
-
-            <motion.p className="mt-6 max-w-[34rem] text-[1.02rem] leading-[1.75] text-muted" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
-              {subtitle}
-            </motion.p>
-
-            <motion.div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
-              <Magnetic><a href="#collections" className="btn">Explore collections <span className="arrow" aria-hidden>→</span></a></Magnetic>
-              <a href="#visit" className="link-line text-[15px]">Visit the boutique</a>
-            </motion.div>
-
-            <motion.dl className="mt-10 grid max-w-md grid-cols-3 border-t border-line pt-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
-              {[[String(collectionsCount || 6), 'collections'], ['Tamil', 'craft'], ['Coimbatore', 'our home']].map(([n, l], i) => (
-                <div key={l} className={i ? 'border-l border-line pl-4' : 'pr-4'}>
-                  <dt className="truncate font-display text-[1.15rem] text-green sm:text-2xl">{n}</dt>
-                  <dd className="mt-0.5 text-xs text-muted">{l}</dd>
-                </div>
-              ))}
-            </motion.dl>
+      {/* ── full-screen hero placeholder ── */}
+      <section className="relative flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden xl:min-h-[calc(100svh-6rem)]">
+        <Thoranam className="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 w-full opacity-90 md:h-12" />
+        <div className="container-x relative z-10 flex min-h-0 flex-1 items-center justify-center py-8 pt-12 md:py-10 md:pt-16">
+          <div className="relative w-full max-w-[1280px]" style={{ maxWidth: 'min(1280px, calc((100svh - 14rem) * 1.7917))' }}>
+            <ChatScene lines={[]} showControls={false} fullScreen />
+            <div className="absolute bottom-4 right-4 flex gap-2 md:bottom-5 md:right-5">
+              <a href="#collections" aria-label="View collections" className="grid h-9 w-9 place-items-center rounded-full border border-gold/70 bg-paper/90 text-green shadow-sm backdrop-blur transition hover:border-green hover:bg-paper">
+                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M10 3v13M5 11l5 5 5-5" /></svg>
+              </a>
+              <a href="#visit" aria-label="Visit the boutique" className="grid h-9 w-9 place-items-center rounded-full border border-gold/70 bg-paper/90 text-green shadow-sm backdrop-blur transition hover:border-green hover:bg-paper">
+                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 15 15 5M7 5h8v8" /></svg>
+              </a>
+            </div>
           </div>
-
-          <motion.div className="relative lg:col-span-7" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 1, ease: EASE }}>
-            <ChatScene lines={lines} />
-          </motion.div>
+        </div>
+        <div className="container-x flex w-full justify-center pb-8 md:pb-12">
+          <p className="text-center font-display text-xl text-green md:text-2xl">Online shopping is coming soon</p>
         </div>
       </section>
 
-      {/* ── part 2: meet the four of her ── */}
+      {/* ── part 2: meet the collections ── */}
       <section className="isolate relative overflow-hidden border-y border-line bg-sandal/45">
         <BigBloom size={520} depth={1.2} className="-right-56 -top-32 opacity-70" />
         <div className="container-x relative py-12 md:py-20">
           <div className="grid gap-5 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <p className="kicker text-berry">four of her</p>
               <h2 className="mt-2 font-display text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.05] text-green">
                 One boutique. Every kind of her.
               </h2>
               <BowFlourish className="mt-3 h-5 w-48 opacity-90" />
             </div>
             <p className="max-w-md text-[0.98rem] leading-relaxed text-muted md:col-span-5 md:justify-self-end">
-              Silk sarees for the big day. Cotton kurtis for every day. Effortless co-ords and salwar sets. Find yours.
+              Cotton sarees for every day. Designer sarees for special occasions. Effortless co-ords and salwar sets. Find yours.
             </p>
           </div>
 

@@ -32,7 +32,7 @@ export default async function Landing() {
   const cats = await prisma.category.findMany({ where: { active: true }, orderBy: { sortOrder: 'asc' } });
   const catName = (slug: string, fallback: string) => cats.find((x) => x.slug === slug)?.name || fallback;
   const heroLooks = [
-    { slug: 'sarees', name: catName('sarees', 'Sarees'), src: '/assets/illustrations/look-saree.jpg', who: 'Meenakshi', tamil: 'பட்டு', alt: 'Illustration of Meenakshi in a saree' },
+    { slug: 'sarees', name: catName('sarees', 'Sarees'), src: '/assets/illustrations/look-saree.jpg', who: 'Meenakshi', tamil: 'சேலை', alt: 'Illustration of Meenakshi in a saree' },
     { slug: 'kurtis', name: catName('kurtis', 'Kurtis'), src: '/assets/illustrations/look-kurta.jpg', who: 'Divya', tamil: 'பருத்தி', alt: 'Illustration of Divya in a kurti' },
     { slug: 'salwar-sets', name: catName('salwar-sets', 'Salwar Sets'), src: '/assets/illustrations/look-salwar-set.jpg', who: 'Nila', tamil: 'சல்வார்', alt: 'Illustration of Nila in a salwar set' },
     { slug: 'co-ords', name: catName('co-ords', 'Co-ords'), src: '/assets/illustrations/look-coords.jpg', who: 'Priya', tamil: 'லினன்', alt: 'Illustration of Priya in a co-ord set' },
@@ -94,7 +94,7 @@ export default async function Landing() {
             <p className="kicker text-berry">our collections</p>
             <h2 className="t-h2 mt-1 text-green"><RiseWords text="What you’ll find at Aval" /></h2>
             <KolamDivider className="mx-auto mt-3 h-7" />
-            <p className="mt-3 text-muted">Six collections — from everyday kurtis and sarees to soft night wear. Ask us about any of them.</p>
+            <p className="mt-3 text-muted">From everyday kurtis and sarees to soft night wear. Ask us about any of them.</p>
           </div>
           <CollectionsShowcase
             items={cats.map((cat) => ({

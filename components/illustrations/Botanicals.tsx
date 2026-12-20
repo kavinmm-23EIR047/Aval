@@ -1,49 +1,18 @@
 'use client';
 import { motion } from 'framer-motion';
-import { useId } from 'react';
 
 export const INK = '#3A2328';
 
-/**
- * Periwinkle (nithya kalyani) from the Aval logo.
- * Petals unfold one by one, then the bloom keeps breathing; hover turns it.
- */
+/** The exact cropped flower artwork from the Aval logo; petals breathe and the bloom turns on hover. */
 export function Periwinkle({
   size = 80, petal = '#D36CA9', eye = '#A92552', delay = 0, still = false, className = '',
 }: { size?: number; petal?: string; eye?: string; delay?: number; still?: boolean; className?: string }) {
-  const gid = useId().replace(/:/g, '');
+  void petal; void eye;
   return (
-    <motion.svg viewBox="-50 -50 100 100" width={size} height={size} className={`overflow-visible ${className}`} aria-hidden
-      whileHover={{ rotate: 72 }} transition={{ type: 'spring', stiffness: 60, damping: 12 }}>
-      <defs>
-        <radialGradient id={gid} cx="0" cy="0" r="46" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={eye} />
-          <stop offset=".18" stopColor={eye} />
-          <stop offset=".38" stopColor={petal} />
-          <stop offset="1" stopColor={petal} />
-        </radialGradient>
-      </defs>
-      <motion.g
-        animate={still ? undefined : { rotate: [-6, 8, -6], scale: [1, 1.05, 1] }}
-        transition={{ duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }}>
-        <circle r="48" fill="none" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <motion.g key={i}
-            initial={still ? false : { scale: 0, rotate: i * 72 - 60 }}
-            whileInView={{ scale: 1, rotate: i * 72 }} viewport={{ once: true }}
-            transition={{ delay: delay + i * 0.12, type: 'spring', stiffness: 90, damping: 11 }}>
-            <circle r="46" fill="none" />
-            <path d="M0 0 C -22 -8 -31 -39 -6 -45 C 17 -49 26 -27 11 -12 C 7 -6 3 -2 0 0Z" fill={`url(#${gid})`} stroke={INK} strokeOpacity=".6" strokeWidth="1.2" />
-            <path d="M1 -5 Q 0 -24 -4 -39" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1" />
-            <path d="M3 -7 Q 8 -20 8 -32 M-2 -7 Q -11 -20 -15 -31" fill="none" stroke={INK} strokeOpacity=".2" strokeWidth=".7" />
-          </motion.g>
-        ))}
-        <motion.g initial={still ? false : { scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: delay + 0.7 }}>
-          <circle r="5" fill="#F2D08A" stroke={INK} strokeWidth="1" />
-          <circle r="1.8" fill={INK} />
-        </motion.g>
-      </motion.g>
-    </motion.svg>
+    <motion.img src="/assets/aval-flower.png" alt="" aria-hidden draggable={false} width={size} height={size}
+      className={`object-contain ${className}`} whileHover={{ rotate: 72 }}
+      animate={still ? undefined : { rotate: [-6, 8, -6], scale: [1, 1.05, 1] }}
+      transition={{ duration: 6, delay, repeat: Infinity, ease: 'easeInOut' }} />
   );
 }
 
