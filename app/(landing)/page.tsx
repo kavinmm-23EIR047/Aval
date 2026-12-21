@@ -78,6 +78,20 @@ export default async function Landing() {
           addressRegion: 'Tamil Nadu',
           addressCountry: 'IN',
         },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '11:00',
+            closes: '21:00',
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: 'Monday',
+            opens: '17:30',
+            closes: '21:00',
+          },
+        ],
         ...(sameAs.length > 0 ? { sameAs } : {}),
         ...(google && google.count > 0
           ? {
@@ -127,7 +141,7 @@ export default async function Landing() {
                 const body = hasSignOff ? paras.slice(0, -2) : paras;
                 const signOff = hasSignOff ? paras.slice(-2) : [];
                 return (
-                  <div className="mt-5 max-w-[58ch] space-y-3.5 text-[0.98rem] leading-[1.7] text-ink/80 md:mt-6 md:text-[1.04rem]">
+                  <div className="mt-5 max-w-[58ch] space-y-3.5 text-[0.98rem] leading-[1.7] text-ink/90 md:mt-6 md:text-[1.04rem]">
                     {body.map((para, i) => (
                       <p key={i} className={i === 0 ? 'font-display text-[1.2rem] font-semibold leading-snug text-green md:text-[1.35rem]' : ''}>
                         {para}
@@ -241,6 +255,19 @@ export default async function Landing() {
                 <div className="flex gap-4"><dt className="text-pink"><LineIcon kind="silk" className="h-6 w-6" /><span className="sr-only">Address</span></dt>
                   <dd><a href={c.mapsUrl} target="_blank" rel="noreferrer" className="link-u leading-relaxed">{c.address}</a></dd></div>
               )}
+              <div className="flex gap-4">
+                <dt className="text-pink">
+                  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span className="sr-only">Opening hours</span>
+                </dt>
+                <dd className="leading-relaxed">
+                  <span className="block">Tuesday – Sunday: 11:00 AM – 9:00 PM</span>
+                  <span className="block">Monday: 5:30 PM – 9:00 PM</span>
+                </dd>
+              </div>
               {c.phones.length > 0 && (
                 <div className="flex gap-4"><dt className="text-pink"><LineIcon kind="chat" className="h-6 w-6" /><span className="sr-only">Phone</span></dt>
                   <dd className="space-x-3">{c.phones.map((p) => <a key={p} href={c.tel(p)} className="link-u">{p}</a>)}</dd></div>

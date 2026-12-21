@@ -14,8 +14,8 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
 
   return (
     <>
-      {/* ── full-bleed illustrated boutique banner (warm dusk tint on mobile & desktop) ── */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#FAF4E6] from-58% via-[#C8B2A6] to-[#6A5056] md:bg-none md:bg-[#FAF4E6]">
+      {/* ── full-bleed illustrated boutique banner (soft translucent scrim, no heavy box) ── */}
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#FAF4E6] from-60% via-[#D8C7C3] to-[#8F767C] md:bg-none md:bg-[#FAF4E6]">
         <Thoranam className="pointer-events-none absolute inset-x-0 top-0 z-40 h-[5.2vw] min-h-[3.25rem] max-h-[5.75rem] w-full opacity-95" />
 
         {/* Surrounding boutique interior wings (desktop/tablet) */}
@@ -49,21 +49,21 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
           </div>
         </div>
 
-        {/* Slightly deeper warm dusk scrim (keeps contrast crisp without harsh black) */}
+        {/* Moderate translucent scrim on both mobile & desktop (no heavy dark block) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[13.5rem] bg-gradient-to-t from-[#422D33]/82 via-[#422D33]/46 via-58% to-transparent md:hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[13.5rem] bg-gradient-to-t from-[#3F2A30]/38 via-[#3F2A30]/14 via-58% to-transparent md:hidden"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-16 z-20 hidden md:block bg-[radial-gradient(ellipse_50%_78%_at_12%_88%,rgba(46,30,36,0.62)_0%,rgba(46,30,36,0.28)_45%,transparent_76%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-16 z-20 hidden md:block bg-[radial-gradient(ellipse_50%_78%_at_12%_88%,rgba(46,30,36,0.34)_0%,rgba(46,30,36,0.14)_45%,transparent_76%)]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[26%] md:block bg-gradient-to-t from-[#36242A]/44 via-[#36242A]/14 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[26%] md:block bg-gradient-to-t from-[#36242A]/24 via-[#36242A]/8 to-transparent"
         />
 
-        {/* Text & CTAs overlaid cleanly in the bottom-left corner */}
+        {/* Borderless text & CTAs floating cleanly in the bottom-left */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-6 text-ivory md:px-8 md:pb-5 lg:px-10 lg:pb-7">
           <div className="pointer-events-auto w-full">
             <div className="max-w-sm lg:max-w-md">
@@ -72,7 +72,7 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
                 <span>Coimbatore Boutique</span>
               </div>
 
-              <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.65rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ivory drop-shadow-[0_2px_12px_rgba(32,20,24,0.42)] md:mt-3">
+              <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.65rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ivory drop-shadow-[0_2px_10px_rgba(32,20,24,0.38)] md:mt-3">
                 Online shopping
                 <span className="block text-gold">coming soon</span>
               </h1>
@@ -87,7 +87,7 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
                 </a>
                 <a
                   href="#visit"
-                  className="inline-flex items-center justify-center rounded-full border border-ivory/50 bg-ink/30 px-5 py-2.5 text-xs font-semibold text-ivory backdrop-blur-md transition hover:border-ivory/80 hover:bg-ink/45 sm:text-sm"
+                  className="inline-flex items-center justify-center rounded-full border border-ivory/60 bg-ink/25 px-5 py-2.5 text-xs font-semibold text-ivory backdrop-blur-sm transition hover:border-ivory/90 hover:bg-ink/40 sm:text-sm"
                 >
                   Visit us
                 </a>

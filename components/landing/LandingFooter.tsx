@@ -12,22 +12,26 @@ export function LandingFooter({ name, tagline, info, tel, gstin = '' }: { name: 
         <div className="grid grid-cols-2 gap-6 border-b border-gold/40 pb-7 lg:grid-cols-4">
           <div>
             <p className="mb-2 text-sm font-semibold text-pink">Visit</p>
-            {info.address && <a href={info.mapsUrl} target="_blank" rel="noreferrer" className="link-u text-sm leading-relaxed text-ink/80">{info.address}</a>}
+            {info.address && <a href={info.mapsUrl} target="_blank" rel="noreferrer" className="link-u text-sm leading-relaxed text-ink/90">{info.address}</a>}
+            <p className="mt-2 text-xs leading-relaxed text-ink/85">
+              Tue – Sun: 11:00 AM – 9:00 PM<br />
+              Mon: 5:30 PM – 9:00 PM
+            </p>
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold text-pink">Call</p>
-            <ul className="space-y-1 text-sm text-ink/80">{info.phones.map((p) => <li key={p}><a className="link-u" href={tel(p)}>{p}</a></li>)}</ul>
+            <ul className="space-y-1 text-sm text-ink/90">{info.phones.map((p) => <li key={p}><a className="link-u" href={tel(p)}>{p}</a></li>)}</ul>
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold text-pink">Connect</p>
-            <ul className="space-y-1 text-sm text-ink/80">
+            <ul className="space-y-1 text-sm text-ink/90">
               {info.email && <li><a className="link-u break-all" href={`mailto:${info.email}`}>{info.email}</a></li>}
               {info.waUrl && <li><a className="link-u" href={info.waUrl} target="_blank" rel="noreferrer">WhatsApp</a></li>}
             </ul>
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold text-pink">Follow</p>
-            {info.instagramUrl && <a className="link-u text-sm text-ink/80" href={info.instagramUrl} target="_blank" rel="noreferrer">@{info.handle} on Instagram</a>}
+            {info.instagramUrl && <a className="link-u text-sm text-ink/90" href={info.instagramUrl} target="_blank" rel="noreferrer">@{info.handle} on Instagram</a>}
           </div>
         </div>
         <div className="pointer-events-none flex justify-center overflow-hidden py-5 md:py-6">
