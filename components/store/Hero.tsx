@@ -14,8 +14,8 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
 
   return (
     <>
-      {/* ── full-bleed illustrated boutique banner (soft translucent scrim, no heavy box) ── */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#FAF4E6] from-60% via-[#D8C7C3] to-[#8F767C] md:bg-none md:bg-[#FAF4E6]">
+      {/* ── full-bleed illustrated boutique banner (clean ivory below on mobile, translucent overlay on desktop) ── */}
+      <section className="relative w-full overflow-hidden bg-[#FAF4E6]">
         <Thoranam className="pointer-events-none absolute inset-x-0 top-0 z-40 h-[5.2vw] min-h-[3.25rem] max-h-[5.75rem] w-full opacity-95" />
 
         {/* Surrounding boutique interior wings (desktop/tablet) */}
@@ -43,17 +43,13 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
         </div>
 
         {/* Center uncropped sofa conversation illustration */}
-        <div className="relative z-10 px-0 pb-[8.5rem] pt-12 sm:pb-[9rem] sm:pt-14 md:px-6 md:pb-0 md:pt-14 lg:pt-16">
+        <div className="relative z-10 px-0 pt-12 sm:pt-14 md:px-6 md:pb-0 md:pt-14 lg:pt-16">
           <div className="mx-auto w-full md:max-w-[min(920px,calc((100svh-10rem)*1.7917))] lg:translate-x-[7%] xl:translate-x-[6%]">
             <ChatScene lines={lines} showControls={false} seamlessBanner />
           </div>
         </div>
 
-        {/* Moderate translucent scrim on both mobile & desktop (no heavy dark block) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[13.5rem] bg-gradient-to-t from-[#3F2A30]/38 via-[#3F2A30]/14 via-58% to-transparent md:hidden"
-        />
+        {/* Desktop-only light translucent scrim (keeps the laptop look untouched) */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 top-16 z-20 hidden md:block bg-[radial-gradient(ellipse_50%_78%_at_12%_88%,rgba(46,30,36,0.34)_0%,rgba(46,30,36,0.14)_45%,transparent_76%)]"
@@ -63,31 +59,31 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
           className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[26%] md:block bg-gradient-to-t from-[#36242A]/24 via-[#36242A]/8 to-transparent"
         />
 
-        {/* Borderless text & CTAs floating cleanly in the bottom-left */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-6 text-ivory md:px-8 md:pb-5 lg:px-10 lg:pb-7">
+        {/* Mobile: clean ivory block below illustration · Desktop: floating borderless overlay */}
+        <div className="relative z-30 bg-[#FAF4E6] px-5 pb-7 pt-5 text-ink md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:px-8 md:pb-5 md:pt-0 md:text-ivory lg:px-10 lg:pb-7">
           <div className="pointer-events-auto w-full">
             <div className="max-w-sm lg:max-w-md">
-              <div className="inline-flex items-center gap-2 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-ink shadow-sm backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-ink shadow-xs md:border-transparent md:bg-paper/95 md:shadow-sm md:backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-pink" />
                 <span>Coimbatore Boutique</span>
               </div>
 
-              <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.65rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ivory drop-shadow-[0_2px_10px_rgba(32,20,24,0.38)] md:mt-3">
+              <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.85rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ink md:mt-3 md:text-ivory md:drop-shadow-[0_2px_10px_rgba(32,20,24,0.38)]">
                 Online shopping
-                <span className="block text-gold">coming soon</span>
+                <span className="block text-gold-deep md:text-gold">coming soon</span>
               </h1>
 
-              <div className="mt-3.5 flex flex-wrap items-center gap-2.5 md:mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#collections"
-                  className="inline-flex items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-xs font-semibold tracking-wide text-ivory shadow-md transition hover:bg-pink-deep sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-xs font-semibold tracking-wide text-ivory shadow-sm transition hover:bg-pink-deep sm:text-sm md:shadow-md"
                 >
                   <span>Explore collections</span>
                   <span aria-hidden>→</span>
                 </a>
                 <a
                   href="#visit"
-                  className="inline-flex items-center justify-center rounded-full border border-ivory/60 bg-ink/25 px-5 py-2.5 text-xs font-semibold text-ivory backdrop-blur-sm transition hover:border-ivory/90 hover:bg-ink/40 sm:text-sm"
+                  className="inline-flex items-center justify-center rounded-full border border-ink/25 bg-paper px-5 py-2.5 text-xs font-semibold text-ink transition hover:border-pink md:border-ivory/60 md:bg-ink/25 md:text-ivory md:backdrop-blur-sm md:hover:border-ivory/90 md:hover:bg-ink/40 sm:text-sm"
                 >
                   Visit us
                 </a>
