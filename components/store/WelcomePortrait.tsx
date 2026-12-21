@@ -56,7 +56,7 @@ function WavingKurtaPortrait({ compact = false }: { compact?: boolean }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/assets/illustrations/look-kurta-wave-base.jpg"
-        alt="Smiling woman in a Kanchi emerald-green kurta waving hello"
+        alt="Smiling woman in an emerald-green kurta waving hello"
         className="h-full w-full object-cover object-top select-none"
       />
       {/* Exact artist-painted waving hand pivoted cleanly at the wrist (164, 782 in 896×1200 => 18.3% 65.2%) */}

@@ -55,6 +55,7 @@ export function SettingsForm({ initial }: { initial: Record<string, string> }) {
         <Field label="WhatsApp number" hint="With country code, digits only — e.g. 919876543210"><input className="input" value={v('whatsapp')} onChange={up('whatsapp')} /></Field>
         <Field label="Instagram URL"><input className="input" value={v('instagram')} onChange={up('instagram')} /></Field>
         <Field label="Featured Instagram reel" hint="Paste a reel link, or a video file path like /assets/reel.mp4. Empty = hide."><input className="input" value={v('instagram_reel')} onChange={up('instagram_reel')} /></Field>
+        <Field label="Inside the boutique reel" hint="Optional second reel shown alongside the boutique section. Empty = hide."><input className="input" value={v('instagram_reel_2')} onChange={up('instagram_reel_2')} /></Field>
         <div className="sm:col-span-2">
           <span className="label">Instagram grid photos</span>
           <p className="mb-3 text-xs text-muted">Upload product photos (square works best). Each one links to your Instagram. With none, the illustrations show.</p>

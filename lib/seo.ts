@@ -20,7 +20,7 @@ export function getSiteUrl(): string {
   const vercelUrl = process.env.VERCEL_URL?.trim();
   if (vercelUrl) return `https://${vercelUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
 
-  return 'http://localhost:3000';
+  return 'https://avalboutiques.com';
 }
 
 export function absoluteUrl(path = '/'): string {

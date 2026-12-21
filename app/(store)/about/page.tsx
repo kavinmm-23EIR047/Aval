@@ -14,7 +14,7 @@ export const metadata = {
 export default async function About() {
   const s = await getSettings();
   const values = [
-    { k: 'silk' as const, t: 'Rooted in craft', d: 'Kanchi weaves, Chettinad checks and hand block prints chosen directly from weavers and makers we know.' },
+    { k: 'silk' as const, t: 'Rooted in craft', d: 'Handpicked sarees, Chettinad checks and hand block prints chosen directly from weavers and makers we know.' },
     { k: 'heart' as const, t: 'Worn your way', d: 'Silhouettes that work for the office, a family lunch or a wedding. Tradition, worn lightly.' },
     { k: 'exchange' as const, t: 'Honest and easy', d: 'Fair prices, clear sizing and a 7-day exchange if something isn’t quite right.' },
   ];
@@ -28,7 +28,15 @@ export default async function About() {
               <span className="kicker text-berry">the essence of her</span>
             </div>
             <h1 className="t-hero mt-4 text-green">A boutique named after her</h1>
-            <Reveal delay={0.1}><p className="mt-8 max-w-[60ch] font-display text-[1.3rem] leading-[1.65] text-ink/85">{s.story}</p></Reveal>
+            <Reveal delay={0.1}>
+              <div className="mt-8 max-w-[60ch] space-y-4 font-display text-[1.15rem] leading-[1.65] text-ink/85 md:text-[1.22rem]">
+                {(s.story || '').split(/\n\s*\n/).filter(Boolean).map((para, i) => (
+                  <p key={i} className={i === 0 ? 'text-[1.35rem] font-semibold text-green md:text-[1.45rem]' : ''}>
+                    {para.trim()}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
           </div>
           <div className="relative mx-auto w-[86%] max-w-md pt-6 lg:col-span-5 lg:col-start-8 lg:w-full">
             <div className="arch pointer-events-none absolute inset-x-0 bottom-0 top-6 translate-x-3.5 -translate-y-3.5 border border-gold" />

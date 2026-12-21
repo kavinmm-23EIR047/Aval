@@ -10,6 +10,7 @@ import { CollectionsShowcase } from '@/components/landing/CollectionsShowcase';
 import { ReelEmbed } from '@/components/landing/ReelEmbed';
 import { GardenScene } from '@/components/illustrations/Scenes';
 import { LineIcon } from '@/components/illustrations/Icons';
+import { Wordmark } from '@/components/illustrations/Wordmark';
 import { BowFlourish, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { absoluteUrl, getSiteUrl, SITE_DESCRIPTION, SITE_ICON_512, SITE_NAME, SITE_OG_IMAGE } from '@/lib/seo';
@@ -38,9 +39,9 @@ export default async function Landing() {
   const ask = (name: string) => c.whatsappUrl(`Hi Aval Boutiques! I'd like to know more about your ${name.toLowerCase()}.`);
 
   const pillars = [
-    { k: 'silk' as const, t: 'Picked by hand', d: 'We choose every piece ourselves. Fabric first, always.' },
-    { k: 'heart' as const, t: 'Rooted in Tamil craft', d: 'Kanchi silks. Chettinad checks. Block prints. Styled for today.' },
-    { k: 'chat' as const, t: 'Here to help', d: 'Not sure of a colour or size? Message us. We’re happy to help.' },
+    { k: 'silk' as const, t: 'Thoughtfully curated', d: 'Beautifully you.' },
+    { k: 'heart' as const, t: 'Inspired by her', d: 'For everything that she stands for.' },
+    { k: 'chat' as const, t: 'Fashion without boundaries', d: 'For every essence of you.' },
   ];
 
   const google = googleSummary(s);
@@ -105,15 +106,50 @@ export default async function Landing() {
       <section id="about" className="isolate relative scroll-mt-20 overflow-hidden">
         <BigBloom size={520} depth={1.2} className="-right-40 top-10 opacity-80" />
         <BigBloom size={260} depth={0.6} tint="#FBEFD3" className="-left-24 bottom-40 opacity-90" />
-        <div className="container-x relative grid items-center gap-12 py-14 md:py-28 lg:grid-cols-12">
-          <Parallax speed={24} className="mx-auto w-full max-w-[18rem] sm:max-w-md lg:col-span-5">
-            <GardenScene />
+        <div className="container-x relative grid items-center gap-10 py-14 md:py-24 lg:grid-cols-12 lg:gap-14">
+          <Parallax speed={18} className="mx-auto flex w-full max-w-[21rem] flex-col items-center sm:max-w-[25rem] lg:col-span-5 lg:max-w-[28rem]">
+            <div className="w-full">
+              <GardenScene />
+            </div>
+            <div className="mt-5 w-full max-w-[22rem] rounded-2xl border border-line bg-paper/90 px-5 py-4 text-center shadow-[0_14px_40px_-24px_rgba(59,48,52,0.2)] backdrop-blur-sm">
+              <p className="font-tamil text-2xl leading-none text-gold-deep">அவள்</p>
+              <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-berry">the essence of her</p>
+              <p className="mt-2 text-xs text-muted">Coimbatore · Women-owned boutique</p>
+            </div>
           </Parallax>
-          <div className="lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-7">
             <Reveal><p className="kicker text-berry">who we are</p></Reveal>
             <h2 className="t-h2 mt-1 text-green"><RiseWords text="Aval means “her” in Tamil" /></h2>
             <Reveal delay={0.1}><BowFlourish className="mt-3 h-5 w-48" /></Reveal>
-            <Reveal delay={0.15}><p className="mt-5 max-w-[60ch] text-[1.05rem] leading-[1.75] text-ink/80 md:mt-6 md:text-[1.15rem]">{s.story}</p></Reveal>
+            <Reveal delay={0.15}>
+              {(() => {
+                const paras = (s.story || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+                const hasSignOff = paras.length >= 4 && /shop\.\s*celebrate/i.test(paras[paras.length - 2]);
+                const body = hasSignOff ? paras.slice(0, -2) : paras;
+                const signOff = hasSignOff ? paras.slice(-2) : [];
+                return (
+                  <div className="mt-5 max-w-[58ch] space-y-3.5 text-[0.98rem] leading-[1.7] text-ink/80 md:mt-6 md:text-[1.04rem]">
+                    {body.map((para, i) => (
+                      <p key={i} className={i === 0 ? 'font-display text-[1.2rem] font-semibold leading-snug text-green md:text-[1.35rem]' : ''}>
+                        {para}
+                      </p>
+                    ))}
+                    {signOff.length > 0 && (
+                      <div className="mt-5 border-t border-line pt-4">
+                        <p className="font-display text-[1.05rem] font-semibold tracking-wide text-berry md:text-[1.15rem]">
+                          {signOff[0]}
+                        </p>
+                        {signOff[1] && (
+                          <p className="mt-1 text-sm font-medium text-muted">
+                            {signOff[1]}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+            </Reveal>
           </div>
         </div>
         <div className="container-x relative pb-14 md:pb-28">
@@ -165,15 +201,52 @@ export default async function Landing() {
               </div>
               <Magnetic><a href={c.instagramUrl} target="_blank" rel="noreferrer" className="btn">Follow on Instagram</a></Magnetic>
             </div>
-            <div className={`mt-8 grid items-stretch gap-5 md:mt-10 ${s.instagram_reel ? 'lg:grid-cols-12 lg:gap-6' : ''}`}>
+            <div
+              className={`mt-8 grid items-stretch gap-5 md:mt-10 lg:gap-6 ${
+                s.instagram_reel && s.instagram_reel_2
+                  ? 'lg:grid-cols-3'
+                  : s.instagram_reel || s.instagram_reel_2
+                    ? 'lg:grid-cols-12'
+                    : ''
+              }`}
+            >
               {s.instagram_reel && (
-                <Reveal className="lg:col-span-5">
-                  <ReelEmbed src={s.instagram_reel} handle={c.handle} profileUrl={c.instagramUrl} />
+                <Reveal className={s.instagram_reel_2 ? 'h-full' : 'h-full lg:col-span-5'}>
+                  <ReelEmbed src={s.instagram_reel} handle={c.handle} profileUrl={c.instagramUrl} label="The women behind Aval" subtitle="Featured reel" />
                 </Reveal>
               )}
-              <Reveal delay={0.08} className={s.instagram_reel ? 'lg:col-span-7' : ''}>
-                <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-[#FAF4E6] shadow-[0_24px_60px_-30px_rgba(59,48,52,0.18)]">
-                  <div className="relative min-h-[360px] w-full flex-1 overflow-hidden sm:min-h-[480px] lg:min-h-full">
+              {s.instagram_reel_2 && (
+                <Reveal delay={0.05} className={s.instagram_reel ? 'h-full' : 'h-full lg:col-span-5'}>
+                  <ReelEmbed src={s.instagram_reel_2} handle={c.handle} profileUrl={c.instagramUrl} label="Inside the boutique" subtitle="Boutique tour" />
+                </Reveal>
+              )}
+              <Reveal
+                delay={0.08}
+                className={
+                  s.instagram_reel && s.instagram_reel_2
+                    ? 'h-full'
+                    : s.instagram_reel || s.instagram_reel_2
+                      ? 'h-full lg:col-span-7'
+                      : 'h-full'
+                }
+              >
+                <div className="mx-auto flex h-full w-full max-w-sm flex-col overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-[0_24px_60px_-30px_rgba(59,48,52,0.18)] lg:max-w-none">
+                  {/* Matching card header */}
+                  <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-line px-4">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-tr from-gold to-pink p-[2px]">
+                      <span className="grid h-full w-full place-items-center rounded-full bg-ivory pt-1">
+                        <Wordmark size={11} immediate />
+                      </span>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold text-ink">Aval Boutiques</span>
+                      <span className="block text-xs text-muted">Coimbatore showroom</span>
+                    </span>
+                    <a href="#visit" className="btn btn-sm !h-8 !px-3 !text-xs">Visit us</a>
+                  </div>
+
+                  {/* Matching media height */}
+                  <div className="relative h-[460px] w-full overflow-hidden sm:h-[500px] lg:h-[520px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/assets/illustrations/boutique-interior.jpg"
@@ -183,28 +256,38 @@ export default async function Landing() {
                     />
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#3B2A30]/68 via-[#3B2A30]/32 to-transparent sm:h-[44%] sm:from-[#3B2A30]/62 sm:via-[#3B2A30]/28"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#3B2A30]/75 via-[#3B2A30]/35 to-transparent"
                     />
+
+                    {/* Simple editorial description of the boutique space */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-5 text-ivory">
+                      <div className="pointer-events-auto flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1 text-ink shadow-sm">
+                          <span className="h-2 w-2 rounded-full bg-pink" />
+                          <span>Women-owned</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-ivory/35 bg-ink/35 px-3 py-1 text-ivory backdrop-blur-sm">
+                          <span>Open daily · 9 PM</span>
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2.5 font-[family-name:var(--font-logo)] text-xl font-bold leading-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
+                        Step inside Aval Boutiques
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-ivory/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
+                        A calm, welcoming space to feel every cotton, linen and silk weave in person, try silhouettes at ease, and get personal styling help.
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Simple editorial description of the boutique space */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-5 text-ivory sm:px-7 sm:pb-7">
-                    <div className="pointer-events-auto flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1 text-ink shadow-sm">
-                        <span className="h-2 w-2 rounded-full bg-pink" />
-                        <span>Women-owned boutique</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-ivory/35 bg-ink/35 px-3 py-1 text-ivory backdrop-blur-sm">
-                        <span>Open daily · Closes 9 PM</span>
-                      </span>
-                    </div>
-
-                    <h3 className="mt-2.5 font-[family-name:var(--font-logo)] text-xl font-bold leading-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:mt-3 sm:text-[1.85rem]">
-                      Step inside Aval Boutiques
-                    </h3>
-                    <p className="mt-1 max-w-lg text-xs leading-relaxed text-ivory/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] sm:mt-1.5 sm:text-sm">
-                      A calm, welcoming space to feel every cotton, linen and silk weave in person, try silhouettes at ease, and get personal styling help.
-                    </p>
+                  {/* Matching card footer */}
+                  <div className="flex h-[52px] shrink-0 items-center justify-between border-t border-line px-4 text-sm">
+                    <span className="kicker truncate text-berry">Vilankuruchi Road</span>
+                    {c.mapsUrl ? (
+                      <a href={c.mapsUrl} target="_blank" rel="noreferrer" className="link-line shrink-0 text-green">Get directions</a>
+                    ) : (
+                      <a href="#visit" className="link-line shrink-0 text-green">Visit boutique</a>
+                    )}
                   </div>
                 </div>
               </Reveal>

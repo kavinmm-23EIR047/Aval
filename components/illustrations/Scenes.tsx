@@ -45,7 +45,7 @@ export function GardenScene({ className = '' }: { className?: string }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/illustrations/story-her-scene.jpg"
-            alt="Editorial portrait of a poised South Indian woman in an ivory and gold Kanchipuram saree surrounded by blooming pink periwinkle flowers"
+            alt="Editorial portrait of a poised South Indian woman in an ivory and gold saree surrounded by blooming pink periwinkle flowers"
             className="h-full w-full object-cover object-center select-none"
           />
 

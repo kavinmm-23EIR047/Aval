@@ -69,11 +69,11 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
             <div className="max-w-sm lg:max-w-md">
               <div className="inline-flex items-center gap-2 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-ink shadow-sm backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-pink" />
-                <span>Coimbatore Boutique · Handpicked Weaves</span>
+                <span>Coimbatore Boutique</span>
               </div>
 
               <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.65rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ivory drop-shadow-[0_2px_12px_rgba(32,20,24,0.42)] md:mt-3">
-                Online shopping is
+                Online shopping
                 <span className="block text-gold">coming soon</span>
               </h1>
 
