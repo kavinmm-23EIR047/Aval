@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { getSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_TITLE } from '@/lib/seo';
+import { getSiteUrl, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_OG_IMAGE, SITE_TITLE } from '@/lib/seo';
 import './globals.css';
 
 // Fonts ship with the site (no download from Google at build time, which failed at random).
@@ -14,18 +14,12 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    'Aval Boutiques',
-    'Aval Fashion Coimbatore',
-    'women boutique Coimbatore',
-    'kurtis Coimbatore',
-    'sarees Coimbatore',
-    'salwar sets Coimbatore',
-    'co-ord sets Coimbatore',
-    'salwar fabrics',
-    'night wear women',
-    'Tamil Nadu ethnic wear',
-  ],
+  category: 'fashion',
+  keywords: SITE_KEYWORDS,
+  other: {
+    'geo.region': 'IN-TN',
+    'geo.placename': 'Coimbatore, Tamil Nadu',
+  },
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,

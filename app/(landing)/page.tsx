@@ -12,7 +12,7 @@ import { GardenScene } from '@/components/illustrations/Scenes';
 import { LineIcon } from '@/components/illustrations/Icons';
 import { BowFlourish, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { absoluteUrl, getSiteUrl, SITE_DESCRIPTION, SITE_ICON_512, SITE_NAME, SITE_OG_IMAGE } from '@/lib/seo';
+import { absoluteUrl, getSiteUrl, LOCAL_AREAS_SERVED, SITE_DESCRIPTION, SITE_ICON_512, SITE_NAME, SITE_OG_IMAGE } from '@/lib/seo';
 
 const LOOK_ART: Record<string, string> = {
   kurtis: '/assets/illustrations/collection-kurtis.jpg',
@@ -73,10 +73,25 @@ export default async function Landing() {
         currenciesAccepted: 'INR',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: c.address || 'Coimbatore',
+          streetAddress: c.address || 'No 2, Ramathal Layout, Vilankuruchi Road',
           addressLocality: 'Coimbatore',
           addressRegion: 'Tamil Nadu',
+          postalCode: '641035',
           addressCountry: 'IN',
+        },
+        areaServed: LOCAL_AREAS_SERVED.map((area) => ({ '@type': 'Place', name: area })),
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Aval Boutiques Collections',
+          itemListElement: cats.map((cat) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Collection',
+              name: cat.name,
+              description: cat.description || undefined,
+              url: absoluteUrl(`/shop?category=${encodeURIComponent(cat.slug)}`),
+            },
+          })),
         },
         openingHoursSpecification: [
           {
@@ -102,6 +117,43 @@ export default async function Landing() {
               },
             }
           : {}),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Where is Aval Boutiques located in Coimbatore?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${storeName} is located at ${c.address || 'No 2, Ramathal Layout, Vilankuruchi Road, Coimbatore 641035'}, easily accessible from Peelamedu, Saravanampatti, Kalapatti, Gandhipuram, Hopes College and RS Puram.`,
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What are Aval Boutiques shop timings?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Aval Boutiques is open Tuesday to Sunday from 11:00 AM to 9:00 PM, and Monday from 5:30 PM to 9:00 PM.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What collections are available at Aval Boutiques?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'We offer curated women’s sarees, cotton kurtis, salwar sets, co-ord sets, unstitched salwar fabrics, and soft cotton night wear — for petite to plus sizes and everyday to festive occasions.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How can I enquire about products, returns or refunds?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You can visit the boutique directly or message us on WhatsApp using the enquiry form on our website for product availability, styling help, return or refund queries.',
+            },
+          },
+        ],
       },
     ],
   };
