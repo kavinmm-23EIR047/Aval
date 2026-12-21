@@ -11,6 +11,8 @@ import { ReelEmbed } from '@/components/landing/ReelEmbed';
 import { GardenScene } from '@/components/illustrations/Scenes';
 import { LineIcon } from '@/components/illustrations/Icons';
 import { BowFlourish, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { absoluteUrl, getSiteUrl, SITE_DESCRIPTION, SITE_ICON_512, SITE_NAME, SITE_OG_IMAGE } from '@/lib/seo';
 
 const LOOK_ART: Record<string, string> = {
   kurtis: '/assets/illustrations/collection-kurtis.jpg',
@@ -41,8 +43,58 @@ export default async function Landing() {
     { k: 'chat' as const, t: 'Here to help', d: 'Not sure of a colour or size? Message us. We’re happy to help.' },
   ];
 
+  const google = googleSummary(s);
+  const storeName = s.store_name || SITE_NAME;
+  const siteUrl = getSiteUrl();
+  const sameAs = [c.instagramUrl, c.mapsUrl].filter(Boolean);
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: storeName,
+        description: SITE_DESCRIPTION,
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'ClothingStore',
+        '@id': `${siteUrl}/#organization`,
+        name: storeName,
+        description: s.story || SITE_DESCRIPTION,
+        url: siteUrl,
+        logo: absoluteUrl(SITE_ICON_512),
+        image: absoluteUrl(SITE_OG_IMAGE),
+        ...(c.phones[0] ? { telephone: c.phones[0] } : {}),
+        ...(c.email ? { email: c.email } : {}),
+        priceRange: '₹₹',
+        currenciesAccepted: 'INR',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: c.address || 'Coimbatore',
+          addressLocality: 'Coimbatore',
+          addressRegion: 'Tamil Nadu',
+          addressCountry: 'IN',
+        },
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+        ...(google && google.count > 0
+          ? {
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: google.rating.toFixed(1),
+                reviewCount: google.count,
+              },
+            }
+          : {}),
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={structuredData} />
       <Hero title={s.hero_title} subtitle={s.hero_subtitle} looks={heroLooks} collectionsCount={cats.length}
         lines={[s.hero_line_1, s.hero_line_2, s.hero_line_3, s.hero_line_4].map((l) => l || '')} />
 

@@ -2,7 +2,11 @@ import { getSettings } from '@/lib/store';
 import { contactInfo } from '@/lib/contact';
 import { LegalPage } from '@/components/landing/LegalPage';
 
-export const metadata = { title: 'Privacy Policy' };
+export const metadata = {
+  title: 'Privacy Policy',
+  description: 'Read how Aval Boutiques, Coimbatore handles your personal information and privacy when you visit our website or contact us.',
+  alternates: { canonical: '/privacy' },
+};
 
 export default async function Privacy() {
   const s = await getSettings();

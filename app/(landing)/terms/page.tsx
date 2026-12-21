@@ -2,7 +2,11 @@ import { getSettings } from '@/lib/store';
 import { contactInfo } from '@/lib/contact';
 import { LegalPage } from '@/components/landing/LegalPage';
 
-export const metadata = { title: 'Terms of Use' };
+export const metadata = {
+  title: 'Terms of Use',
+  description: 'Terms of use for the Aval Boutiques, Coimbatore website, collections, enquiries and boutique purchases.',
+  alternates: { canonical: '/terms' },
+};
 
 export default async function Terms() {
   const s = await getSettings();

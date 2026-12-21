@@ -4,8 +4,9 @@ import { getUser } from '@/lib/auth';
 import { fmtDate, inr, ORDER_STATUSES } from '@/lib/format';
 import { OrderCelebration } from '@/components/store/OrderCelebration';
 import { TrackForm } from '@/components/store/TrackForm';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 
-export const metadata = { title: 'Your order' };
+export const metadata = { title: 'Your order', robots: NOINDEX_ROBOTS };
 
 type P = { params: Promise<{ orderNo: string }>; searchParams: Promise<{ email?: string; new?: string }> };
 type Item = { name: string; slug: string; image: string; size: string; price: number; qty: number };

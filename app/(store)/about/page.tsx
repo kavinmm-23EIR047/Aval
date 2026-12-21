@@ -5,7 +5,11 @@ import { LineIcon } from '@/components/illustrations/Icons';
 import { GardenScene } from '@/components/illustrations/Scenes';
 import { Figure } from '@/components/illustrations/Figures';
 
-export const metadata = { title: 'Our story' };
+export const metadata = {
+  title: 'Our story',
+  description: 'Aval means “her” in Tamil. Discover the story behind Aval Boutiques, Coimbatore — handpicked sarees, kurtis, salwar sets and everyday wear rooted in Tamil craft.',
+  alternates: { canonical: '/about' },
+};
 
 export default async function About() {
   const s = await getSettings();
