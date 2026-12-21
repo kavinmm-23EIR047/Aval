@@ -10,7 +10,6 @@ import { CollectionsShowcase } from '@/components/landing/CollectionsShowcase';
 import { ReelEmbed } from '@/components/landing/ReelEmbed';
 import { GardenScene } from '@/components/illustrations/Scenes';
 import { LineIcon } from '@/components/illustrations/Icons';
-import { Wordmark } from '@/components/illustrations/Wordmark';
 import { BowFlourish, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { absoluteUrl, getSiteUrl, SITE_DESCRIPTION, SITE_ICON_512, SITE_NAME, SITE_OG_IMAGE } from '@/lib/seo';
@@ -201,97 +200,24 @@ export default async function Landing() {
               </div>
               <Magnetic><a href={c.instagramUrl} target="_blank" rel="noreferrer" className="btn">Follow on Instagram</a></Magnetic>
             </div>
-            <div
-              className={`mt-8 grid items-stretch gap-5 md:mt-10 lg:gap-6 ${
-                s.instagram_reel && s.instagram_reel_2
-                  ? 'lg:grid-cols-3'
-                  : s.instagram_reel || s.instagram_reel_2
-                    ? 'lg:grid-cols-12'
-                    : ''
-              }`}
-            >
-              {s.instagram_reel && (
-                <Reveal className={s.instagram_reel_2 ? 'h-full' : 'h-full lg:col-span-5'}>
-                  <ReelEmbed src={s.instagram_reel} handle={c.handle} profileUrl={c.instagramUrl} label="The women behind Aval" subtitle="Featured reel" />
-                </Reveal>
-              )}
-              {s.instagram_reel_2 && (
-                <Reveal delay={0.05} className={s.instagram_reel ? 'h-full' : 'h-full lg:col-span-5'}>
-                  <ReelEmbed src={s.instagram_reel_2} handle={c.handle} profileUrl={c.instagramUrl} label="Inside the boutique" subtitle="Boutique tour" />
-                </Reveal>
-              )}
-              <Reveal
-                delay={0.08}
-                className={
-                  s.instagram_reel && s.instagram_reel_2
-                    ? 'h-full'
-                    : s.instagram_reel || s.instagram_reel_2
-                      ? 'h-full lg:col-span-7'
-                      : 'h-full'
-                }
+            {(s.instagram_reel || s.instagram_reel_2) && (
+              <div
+                className={`mx-auto mt-8 grid items-stretch gap-5 md:mt-10 lg:gap-6 ${
+                  s.instagram_reel && s.instagram_reel_2 ? 'max-w-4xl md:grid-cols-2' : 'max-w-md'
+                }`}
               >
-                <div className="mx-auto flex h-full w-full max-w-sm flex-col overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-[0_24px_60px_-30px_rgba(59,48,52,0.18)] lg:max-w-none">
-                  {/* Matching card header */}
-                  <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-line px-4">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-tr from-gold to-pink p-[2px]">
-                      <span className="grid h-full w-full place-items-center rounded-full bg-ivory pt-1">
-                        <Wordmark size={11} immediate />
-                      </span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-ink">Aval Boutiques</span>
-                      <span className="block text-xs text-muted">Coimbatore showroom</span>
-                    </span>
-                    <a href="#visit" className="btn btn-sm !h-8 !px-3 !text-xs">Visit us</a>
-                  </div>
-
-                  {/* Matching media height */}
-                  <div className="relative h-[460px] w-full overflow-hidden sm:h-[500px] lg:h-[520px]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/assets/illustrations/boutique-interior.jpg"
-                      alt="Illustrated view of Aval Boutiques showroom in Coimbatore"
-                      loading="lazy"
-                      className="h-full w-full object-cover object-center"
-                    />
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#3B2A30]/75 via-[#3B2A30]/35 to-transparent"
-                    />
-
-                    {/* Simple editorial description of the boutique space */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-5 text-ivory">
-                      <div className="pointer-events-auto flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1 text-ink shadow-sm">
-                          <span className="h-2 w-2 rounded-full bg-pink" />
-                          <span>Women-owned</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-ivory/35 bg-ink/35 px-3 py-1 text-ivory backdrop-blur-sm">
-                          <span>Open daily · 9 PM</span>
-                        </span>
-                      </div>
-
-                      <h3 className="mt-2.5 font-[family-name:var(--font-logo)] text-xl font-bold leading-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
-                        Step inside Aval Boutiques
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-ivory/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]">
-                        A calm, welcoming space to feel every cotton, linen and silk weave in person, try silhouettes at ease, and get personal styling help.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Matching card footer */}
-                  <div className="flex h-[52px] shrink-0 items-center justify-between border-t border-line px-4 text-sm">
-                    <span className="kicker truncate text-berry">Vilankuruchi Road</span>
-                    {c.mapsUrl ? (
-                      <a href={c.mapsUrl} target="_blank" rel="noreferrer" className="link-line shrink-0 text-green">Get directions</a>
-                    ) : (
-                      <a href="#visit" className="link-line shrink-0 text-green">Visit boutique</a>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            </div>
+                {s.instagram_reel && (
+                  <Reveal className="h-full">
+                    <ReelEmbed src={s.instagram_reel} handle={c.handle} profileUrl={c.instagramUrl} label="The women behind Aval" subtitle="Featured reel" />
+                  </Reveal>
+                )}
+                {s.instagram_reel_2 && (
+                  <Reveal delay={0.05} className="h-full">
+                    <ReelEmbed src={s.instagram_reel_2} handle={c.handle} profileUrl={c.instagramUrl} label="Inside the boutique" subtitle="Boutique tour" />
+                  </Reveal>
+                )}
+              </div>
+            )}
           </div>
         </section>
       )}
