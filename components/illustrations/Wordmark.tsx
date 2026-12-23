@@ -47,12 +47,13 @@ export function Wordmark({
       role="img" aria-label="Aval" variants={wrap} {...animProps}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <motion.img src="/assets/aval-logo-letters.png" alt="" aria-hidden draggable={false} variants={letters(fast)}
+        loading="eager" fetchPriority="high" decoding="async"
         className="absolute inset-0 h-full w-full" />
       <motion.span className="absolute inset-0 block" variants={flower(fast)} style={{ transformOrigin: FLOWER_ORIGIN }}>
         <motion.span className="block h-full w-full" style={{ transformOrigin: FLOWER_ORIGIN }}
           animate={{ rotate: [-6, 8, -6] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/aval-logo-flower.png" alt="" aria-hidden draggable={false} className="h-full w-full" />
+          <img src="/assets/aval-logo-flower.png" alt="" aria-hidden draggable={false} loading="eager" fetchPriority="low" decoding="async" className="h-full w-full" />
         </motion.span>
       </motion.span>
     </motion.span>

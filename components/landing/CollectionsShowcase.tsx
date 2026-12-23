@@ -93,6 +93,8 @@ function CollectionPageCard({ item, index, total, progress, reduce }: CardProps)
                   src={item.image}
                   alt={`Illustration for ${item.name}`}
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   className="h-full w-full object-cover"
                 />
               </div>

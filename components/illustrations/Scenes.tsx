@@ -46,6 +46,8 @@ export function GardenScene({ className = '' }: { className?: string }) {
           <img
             src="/assets/illustrations/story-her-scene.jpg"
             alt="Editorial portrait of a poised South Indian woman in an ivory and gold saree surrounded by blooming pink periwinkle flowers"
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-center select-none"
           />
 

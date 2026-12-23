@@ -100,7 +100,7 @@ export function LandingHeader({ whatsappUrl, tel, instagramUrl = '', address = '
                 {FACES.map((src, i) => (
                   <a key={src} href="/#collections" onClick={() => setOpen(false)} className="arch block flex-1 overflow-hidden border border-gold/60 bg-sandal" style={{ aspectRatio: '3 / 4', marginBottom: i % 2 ? 0 : 10 }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt="" className="h-full w-full object-cover object-top" />
+                    <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
                   </a>
                 ))}
               </motion.div>

@@ -27,6 +27,9 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
           <img
             src="/assets/illustrations/hero-wing-left.jpg"
             alt=""
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
             className="h-full w-full object-contain object-left-bottom select-none"
           />
         </div>
@@ -38,6 +41,9 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
           <img
             src="/assets/illustrations/hero-wing-right.jpg"
             alt=""
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
             className="h-full w-full object-contain object-right-bottom select-none"
           />
         </div>
@@ -119,7 +125,7 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
                     <div className="relative px-2.5 pt-2.5 sm:px-4 sm:pt-4">
                       <div className="arch relative aspect-[3/4] overflow-hidden bg-sandal">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={l.src} alt={l.alt} loading="lazy"
+                        <img src={l.src} alt={l.alt} loading="lazy" decoding="async"
                           className="h-full w-full object-cover transition duration-[1.1s] ease-out group-hover:scale-[1.06]" />
                       </div>
                       <span className="absolute right-4 top-4 hidden h-11 w-11 place-items-center rounded-full bg-paper/95 font-tamil text-[0.62rem] leading-tight text-gold-deep shadow-sm sm:grid sm:right-6 sm:top-6">{l.tamil}</span>

@@ -31,6 +31,7 @@ export function BigBloom({ size = 420, className = '', depth = 1, tint = '#F7E2E
     <motion.div ref={ref} aria-hidden className={`pointer-events-none absolute -z-10 ${className}`} style={{ y: reduce ? 0 : y, x: sx, translateY: sy, width: size, height: size, opacity: 0.18 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <motion.img src="/assets/aval-flower.png" alt="" aria-hidden draggable={false}
+        loading="lazy" decoding="async"
         className="h-full w-full object-contain" animate={reduce ? undefined : { rotate: 360 }}
         transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
         style={{ filter: tint === '#F7E2EE' ? 'saturate(.55) brightness(1.24)' : 'saturate(.3) brightness(1.4)' }} />
