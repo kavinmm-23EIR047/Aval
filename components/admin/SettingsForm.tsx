@@ -50,6 +50,7 @@ export function SettingsForm({ initial }: { initial: Record<string, string> }) {
       <section className="card grid gap-4 p-6 sm:grid-cols-2">
         <h2 className="text-2xl sm:col-span-2">Contact</h2>
         <Field label="Email"><input className="input" value={v('contact_email')} onChange={up('contact_email')} /></Field>
+        <Field label="Support email"><input className="input" value={v('support_email')} onChange={up('support_email')} /></Field>
         <Field label="Phone"><input className="input" value={v('contact_phone')} onChange={up('contact_phone')} /></Field>
         <Field label="Second phone"><input className="input" value={v('contact_phone_2')} onChange={up('contact_phone_2')} /></Field>
         <Field label="WhatsApp number" hint="With country code, digits only — e.g. 919876543210"><input className="input" value={v('whatsapp')} onChange={up('whatsapp')} /></Field>

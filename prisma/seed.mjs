@@ -44,6 +44,7 @@ const SETTINGS = {
   cod_enabled: '1',
   online_enabled: '1',
   contact_email: "avalcbe.26@gmail.com",
+  support_email: "support@avalboutiques.com",
   contact_phone: "95666 61191",
   address: "No 2, Ramathal Layout, Vilankuruchi Road, Coimbatore 641035",
   instagram: "https://instagram.com/avalboutiques",

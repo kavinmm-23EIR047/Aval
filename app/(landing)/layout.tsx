@@ -16,7 +16,7 @@ export default async function LandingLayout({ children }: { children: React.Reac
       <main>{children}</main>
       <FloatingWhatsApp href={c.whatsappUrl()} />
       <LandingFooter name={s.store_name || 'Aval Boutiques'} tagline={s.tagline || 'the essence of her'} tel={c.tel} gstin={s.gstin || ''}
-        info={{ phones: c.phones, email: c.email, address: c.address, instagramUrl: c.instagramUrl, handle: c.handle, waUrl: c.whatsappUrl(), mapsUrl: c.mapsUrl }} />
+        info={{ phones: c.phones, email: c.email, supportEmail: c.supportEmail, address: c.address, instagramUrl: c.instagramUrl, handle: c.handle, waUrl: c.whatsappUrl(), mapsUrl: c.mapsUrl }} />
     </div>
   );
 }

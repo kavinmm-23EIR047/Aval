@@ -13,6 +13,7 @@ export function contactInfo(s: Settings) {
     phones,
     tel: (p: string) => `tel:${p.replace(/[^\d+]/g, '').replace(/^(\d{10})$/, '+91$1')}`,
     email: (s.contact_email || '').trim(),
+    supportEmail: (s.support_email || 'support@avalboutiques.com').trim(),
     instagramUrl: handle ? `https://instagram.com/${handle}` : '',
     handle,
     whatsappUrl: (text = 'Hi Aval! I would like to know more about your collections.') => (whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}` : ''),
