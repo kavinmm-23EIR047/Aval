@@ -3,20 +3,24 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 
 const OCCASIONS = ['Wedding', 'Festival', 'Office', 'Everyday', 'Gift'];
+const SUPPORT_TOPICS = ['Return', 'Refund'];
 
 /** Quick enquiry: tap what she’s looking for, and WhatsApp opens with the message written. Nothing is stored here. */
 export function EnquiryForm({ whatsapp, collections }: { whatsapp: string; collections: string[] }) {
   const [name, setName] = useState('');
   const [picks, setPicks] = useState<string[]>([]);
   const [occasion, setOccasion] = useState('');
+  const [topics, setTopics] = useState<string[]>([]);
   const [message, setMessage] = useState('');
   const [touched, setTouched] = useState(false);
 
   const toggle = (c: string) => setPicks((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
+  const toggleTopic = (t: string) => setTopics((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]));
   const preview = [
     `Hi Aval Boutiques! I'm ${name.trim() || '…'}.`,
     picks.length > 0 && `I'm looking for ${picks.join(', ').toLowerCase()}.`,
     occasion && `It's for ${occasion === 'Gift' ? 'a gift' : `${occasion.toLowerCase()} wear`}.`,
+    topics.length > 0 && `I have a question about a ${topics.join(' & ').toLowerCase()}.`,
     message.trim(),
   ].filter(Boolean) as string[];
 
@@ -80,6 +84,23 @@ export function EnquiryForm({ whatsapp, collections }: { whatsapp: string; colle
         </div>
       </fieldset>
 
+      {/* return / refund */}
+      <fieldset className="mt-6">
+        <legend className="text-[13px] font-semibold text-ink">Need help with an order? <span className="font-normal text-muted">Optional</span></legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {SUPPORT_TOPICS.map((t) => {
+            const on = topics.includes(t);
+            return (
+              <button key={t} type="button" aria-pressed={on} onClick={() => toggleTopic(t)}
+                className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm transition active:scale-95 ${on ? 'border-green bg-green text-ivory' : 'border-line bg-ivory text-ink hover:border-green'}`}>
+                {on && <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                {t}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
       {/* message */}
       <label className="mt-6 block">
         <span className="text-[13px] font-semibold text-ink">Anything else? <span className="font-normal text-muted">Optional</span></span>
@@ -87,7 +108,7 @@ export function EnquiryForm({ whatsapp, collections }: { whatsapp: string; colle
       </label>
 
       {/* live preview of the WhatsApp message */}
-      <div className="mt-6 rounded-[14px] rounded-tl-none bg-pink-soft/70 px-4 py-3 text-[13.5px] leading-relaxed text-ink/80" aria-live="polite">
+      <div className="mt-6 rounded-[14px] rounded-tl-none bg-pink-soft/75 px-4 py-3 text-[13.5px] leading-relaxed text-ink" aria-live="polite">
         <span className="kicker mb-1 !text-[10px] text-berry">Your message</span>
         {preview.map((l, i) => <span key={i} className="block">{l}</span>)}
       </div>

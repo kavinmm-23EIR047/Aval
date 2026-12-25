@@ -9,7 +9,7 @@ export const LOOKS: Record<Look, { src: string; bg: string; label: string; eyes:
   saree: {
     src: '/assets/illustrations/look-saree.jpg',
     bg: '#F7EAE2',
-    label: 'Editorial illustration of a smiling woman in a berry-pink Kanchi silk saree',
+    label: 'Editorial illustration of a smiling woman in a berry-pink silk saree',
     eyes: [
       { cx: 323, cy: 376, rx: 31, ry: 14.5, lidColor: '#C98A4E', lashY: 386 },
       { cx: 453, cy: 376, rx: 35, ry: 14.5, lidColor: '#A86631', lashY: 386 },
@@ -19,7 +19,7 @@ export const LOOKS: Record<Look, { src: string; bg: string; label: string; eyes:
   kurta: {
     src: '/assets/illustrations/look-kurta.jpg',
     bg: '#E8EFE3',
-    label: 'Editorial illustration of a warmly smiling woman in a Kanchi emerald-green kurta',
+    label: 'Editorial illustration of a warmly smiling woman in an emerald-green kurta',
     eyes: [
       { cx: 340, cy: 369, rx: 34, ry: 17, lidColor: '#C58148', lashY: 381 },
       { cx: 466, cy: 369, rx: 36, ry: 17, lidColor: '#A6622B', lashY: 381 },

@@ -165,9 +165,9 @@ export function ChatScene({
             {topOverlay}
             <div className={`relative overflow-hidden ${fullBleed ? '' : seamlessBanner ? '[mask-image:linear-gradient(180deg,black_78%,transparent_100%)] md:[mask-image:linear-gradient(90deg,transparent,black_7%,black_93%,transparent)]' : fullScreen ? (bottomOverlay ? 'rounded-t-[1.25rem] md:rounded-t-[1.75rem]' : 'rounded-[1.25rem] md:rounded-[1.75rem]') : 'rounded-[1.25rem] md:rounded-[1.5rem]'}`}>
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
+                transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
                 className="relative aspect-[1376/768] w-full"
               >
             {/* Base seated illustration with patched hand resting zones */}
@@ -175,6 +175,9 @@ export function ChatScene({
             <img
               src="/assets/illustrations/hero-team-base.jpg"
               alt="Four South Indian women seated together on a boutique sofa chatting happily"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className={`h-full w-full object-cover object-center select-none ${fullBleed ? 'saturate-[1.06] contrast-[1.03]' : ''}`}
             />
 
@@ -187,6 +190,9 @@ export function ChatScene({
                   src={sp.handSrc}
                   alt=""
                   aria-hidden
+                  loading="eager"
+                  fetchPriority="low"
+                  decoding="async"
                   style={{ transformOrigin: sp.handPivot }}
                   animate={{ rotate: talking ? sp.gestureAngles : 0 }}
                   transition={

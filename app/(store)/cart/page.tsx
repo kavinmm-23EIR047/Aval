@@ -1,7 +1,8 @@
 import { getSettings } from '@/lib/store';
 import { CartView } from '@/components/store/CartView';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 
-export const metadata = { title: 'Your bag' };
+export const metadata = { title: 'Your bag', robots: NOINDEX_ROBOTS };
 
 export default async function CartPage() {
   const s = await getSettings();

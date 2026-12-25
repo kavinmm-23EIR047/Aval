@@ -11,6 +11,8 @@ import { ReelEmbed } from '@/components/landing/ReelEmbed';
 import { GardenScene } from '@/components/illustrations/Scenes';
 import { LineIcon } from '@/components/illustrations/Icons';
 import { BowFlourish, KolamDivider, Periwinkle } from '@/components/illustrations/Botanicals';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { absoluteUrl, getSiteUrl, LOCAL_AREAS_SERVED, SITE_DESCRIPTION, SITE_ICON_512, SITE_NAME, SITE_OG_IMAGE } from '@/lib/seo';
 
 const LOOK_ART: Record<string, string> = {
   kurtis: '/assets/illustrations/collection-kurtis.jpg',
@@ -36,13 +38,129 @@ export default async function Landing() {
   const ask = (name: string) => c.whatsappUrl(`Hi Aval Boutiques! I'd like to know more about your ${name.toLowerCase()}.`);
 
   const pillars = [
-    { k: 'silk' as const, t: 'Picked by hand', d: 'We choose every piece ourselves. Fabric first, always.' },
-    { k: 'heart' as const, t: 'Rooted in Tamil craft', d: 'Kanchi silks. Chettinad checks. Block prints. Styled for today.' },
-    { k: 'chat' as const, t: 'Here to help', d: 'Not sure of a colour or size? Message us. We’re happy to help.' },
+    { k: 'silk' as const, t: 'Thoughtfully curated', d: 'Beautifully you.' },
+    { k: 'heart' as const, t: 'Inspired by her', d: 'For everything that she stands for.' },
+    { k: 'chat' as const, t: 'Fashion without boundaries', d: 'For every essence of you.' },
   ];
+
+  const google = googleSummary(s);
+  const storeName = s.store_name || SITE_NAME;
+  const siteUrl = getSiteUrl();
+  const sameAs = [c.instagramUrl, c.mapsUrl].filter(Boolean);
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: storeName,
+        description: SITE_DESCRIPTION,
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'ClothingStore',
+        '@id': `${siteUrl}/#organization`,
+        name: storeName,
+        description: s.story || SITE_DESCRIPTION,
+        url: siteUrl,
+        logo: absoluteUrl(SITE_ICON_512),
+        image: absoluteUrl(SITE_OG_IMAGE),
+        ...(c.phones[0] ? { telephone: c.phones[0] } : {}),
+        ...(c.email ? { email: c.email } : {}),
+        priceRange: '₹₹',
+        currenciesAccepted: 'INR',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: c.address || 'No 2, Ramathal Layout, Vilankuruchi Road',
+          addressLocality: 'Coimbatore',
+          addressRegion: 'Tamil Nadu',
+          postalCode: '641035',
+          addressCountry: 'IN',
+        },
+        areaServed: LOCAL_AREAS_SERVED.map((area) => ({ '@type': 'Place', name: area })),
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Aval Boutiques Collections',
+          itemListElement: cats.map((cat) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Collection',
+              name: cat.name,
+              description: cat.description || undefined,
+              url: absoluteUrl(`/shop?category=${encodeURIComponent(cat.slug)}`),
+            },
+          })),
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: '11:00',
+            closes: '21:00',
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: 'Monday',
+            opens: '17:30',
+            closes: '21:00',
+          },
+        ],
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+        ...(google && google.count > 0
+          ? {
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: google.rating.toFixed(1),
+                reviewCount: google.count,
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Where is Aval Boutiques located in Coimbatore?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${storeName} is located at ${c.address || 'No 2, Ramathal Layout, Vilankuruchi Road, Coimbatore 641035'}, easily accessible from Peelamedu, Saravanampatti, Kalapatti, Gandhipuram, Hopes College and RS Puram.`,
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What are Aval Boutiques shop timings?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Aval Boutiques is open Tuesday to Sunday from 11:00 AM to 9:00 PM, and Monday from 5:30 PM to 9:00 PM.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What collections are available at Aval Boutiques?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'We offer curated women’s sarees, cotton kurtis, salwar sets, co-ord sets, unstitched salwar fabrics, and soft cotton night wear — for petite to plus sizes and everyday to festive occasions.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How can I enquire about products, returns or refunds?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You can visit the boutique directly or message us on WhatsApp using the enquiry form on our website for product availability, styling help, return or refund queries.',
+            },
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <>
+      <JsonLd data={structuredData} />
       <Hero title={s.hero_title} subtitle={s.hero_subtitle} looks={heroLooks} collectionsCount={cats.length}
         lines={[s.hero_line_1, s.hero_line_2, s.hero_line_3, s.hero_line_4].map((l) => l || '')} />
 
@@ -53,15 +171,50 @@ export default async function Landing() {
       <section id="about" className="isolate relative scroll-mt-20 overflow-hidden">
         <BigBloom size={520} depth={1.2} className="-right-40 top-10 opacity-80" />
         <BigBloom size={260} depth={0.6} tint="#FBEFD3" className="-left-24 bottom-40 opacity-90" />
-        <div className="container-x relative grid items-center gap-12 py-14 md:py-28 lg:grid-cols-12">
-          <Parallax speed={24} className="mx-auto w-full max-w-[18rem] sm:max-w-md lg:col-span-5">
-            <GardenScene />
+        <div className="container-x relative grid items-center gap-10 py-14 md:py-24 lg:grid-cols-12 lg:gap-14">
+          <Parallax speed={18} className="mx-auto flex w-full max-w-[21rem] flex-col items-center sm:max-w-[25rem] lg:col-span-5 lg:max-w-[28rem]">
+            <div className="w-full">
+              <GardenScene />
+            </div>
+            <div className="mt-5 w-full max-w-[22rem] rounded-2xl border border-line bg-paper/90 px-5 py-4 text-center shadow-[0_14px_40px_-24px_rgba(59,48,52,0.2)] backdrop-blur-sm">
+              <p className="font-tamil text-2xl leading-none text-gold-deep">அவள்</p>
+              <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-berry">the essence of her</p>
+              <p className="mt-2 text-xs text-muted">Coimbatore · Women-owned boutique</p>
+            </div>
           </Parallax>
-          <div className="lg:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-7">
             <Reveal><p className="kicker text-berry">who we are</p></Reveal>
             <h2 className="t-h2 mt-1 text-green"><RiseWords text="Aval means “her” in Tamil" /></h2>
             <Reveal delay={0.1}><BowFlourish className="mt-3 h-5 w-48" /></Reveal>
-            <Reveal delay={0.15}><p className="mt-5 max-w-[60ch] text-[1.05rem] leading-[1.75] text-ink/80 md:mt-6 md:text-[1.15rem]">{s.story}</p></Reveal>
+            <Reveal delay={0.15}>
+              {(() => {
+                const paras = (s.story || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+                const hasSignOff = paras.length >= 4 && /shop\.\s*celebrate/i.test(paras[paras.length - 2]);
+                const body = hasSignOff ? paras.slice(0, -2) : paras;
+                const signOff = hasSignOff ? paras.slice(-2) : [];
+                return (
+                  <div className="mt-5 max-w-[58ch] space-y-3.5 text-[0.98rem] leading-[1.7] text-ink/90 md:mt-6 md:text-[1.04rem]">
+                    {body.map((para, i) => (
+                      <p key={i} className={i === 0 ? 'font-display text-[1.2rem] font-semibold leading-snug text-green md:text-[1.35rem]' : ''}>
+                        {para}
+                      </p>
+                    ))}
+                    {signOff.length > 0 && (
+                      <div className="mt-5 border-t border-line pt-4">
+                        <p className="font-display text-[1.05rem] font-semibold tracking-wide text-berry md:text-[1.15rem]">
+                          {signOff[0]}
+                        </p>
+                        {signOff[1] && (
+                          <p className="mt-1 text-sm font-medium text-muted">
+                            {signOff[1]}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+            </Reveal>
           </div>
         </div>
         <div className="container-x relative pb-14 md:pb-28">
@@ -113,50 +266,24 @@ export default async function Landing() {
               </div>
               <Magnetic><a href={c.instagramUrl} target="_blank" rel="noreferrer" className="btn">Follow on Instagram</a></Magnetic>
             </div>
-            <div className={`mt-8 grid items-stretch gap-5 md:mt-10 ${s.instagram_reel ? 'lg:grid-cols-12 lg:gap-6' : ''}`}>
-              {s.instagram_reel && (
-                <Reveal className="lg:col-span-5">
-                  <ReelEmbed src={s.instagram_reel} handle={c.handle} profileUrl={c.instagramUrl} />
-                </Reveal>
-              )}
-              <Reveal delay={0.08} className={s.instagram_reel ? 'lg:col-span-7' : ''}>
-                <div className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-[#FAF4E6] shadow-[0_24px_60px_-30px_rgba(59,48,52,0.18)]">
-                  <div className="relative min-h-[360px] w-full flex-1 overflow-hidden sm:min-h-[480px] lg:min-h-full">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/assets/illustrations/boutique-interior.jpg"
-                      alt="Illustrated view of Aval Boutiques showroom in Coimbatore"
-                      loading="lazy"
-                      className="h-full w-full object-cover object-center"
-                    />
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#3B2A30]/68 via-[#3B2A30]/32 to-transparent sm:h-[44%] sm:from-[#3B2A30]/62 sm:via-[#3B2A30]/28"
-                    />
-                  </div>
-
-                  {/* Simple editorial description of the boutique space */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-5 text-ivory sm:px-7 sm:pb-7">
-                    <div className="pointer-events-auto flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1 text-ink shadow-sm">
-                        <span className="h-2 w-2 rounded-full bg-pink" />
-                        <span>Women-owned boutique</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-ivory/35 bg-ink/35 px-3 py-1 text-ivory backdrop-blur-sm">
-                        <span>Open daily · Closes 9 PM</span>
-                      </span>
-                    </div>
-
-                    <h3 className="mt-2.5 font-[family-name:var(--font-logo)] text-xl font-bold leading-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:mt-3 sm:text-[1.85rem]">
-                      Step inside Aval Boutiques
-                    </h3>
-                    <p className="mt-1 max-w-lg text-xs leading-relaxed text-ivory/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] sm:mt-1.5 sm:text-sm">
-                      A calm, welcoming space to feel every cotton, linen and silk weave in person, try silhouettes at ease, and get personal styling help.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
+            {(s.instagram_reel || s.instagram_reel_2) && (
+              <div
+                className={`mx-auto mt-8 grid items-stretch gap-5 md:mt-10 lg:gap-6 ${
+                  s.instagram_reel && s.instagram_reel_2 ? 'max-w-4xl md:grid-cols-2' : 'max-w-md'
+                }`}
+              >
+                {s.instagram_reel && (
+                  <Reveal className="h-full">
+                    <ReelEmbed src={s.instagram_reel} handle={c.handle} profileUrl={c.instagramUrl} label="The women behind Aval" subtitle="Featured reel" />
+                  </Reveal>
+                )}
+                {s.instagram_reel_2 && (
+                  <Reveal delay={0.05} className="h-full">
+                    <ReelEmbed src={s.instagram_reel_2} handle={c.handle} profileUrl={c.instagramUrl} label="Inside the boutique" subtitle="Boutique tour" />
+                  </Reveal>
+                )}
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -180,6 +307,19 @@ export default async function Landing() {
                 <div className="flex gap-4"><dt className="text-pink"><LineIcon kind="silk" className="h-6 w-6" /><span className="sr-only">Address</span></dt>
                   <dd><a href={c.mapsUrl} target="_blank" rel="noreferrer" className="link-u leading-relaxed">{c.address}</a></dd></div>
               )}
+              <div className="flex gap-4">
+                <dt className="text-pink">
+                  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <span className="sr-only">Opening hours</span>
+                </dt>
+                <dd className="leading-relaxed">
+                  <span className="block">Tuesday – Sunday: 11:00 AM – 9:00 PM</span>
+                  <span className="block">Monday: 5:30 PM – 9:00 PM</span>
+                </dd>
+              </div>
               {c.phones.length > 0 && (
                 <div className="flex gap-4"><dt className="text-pink"><LineIcon kind="chat" className="h-6 w-6" /><span className="sr-only">Phone</span></dt>
                   <dd className="space-x-3">{c.phones.map((p) => <a key={p} href={c.tel(p)} className="link-u">{p}</a>)}</dd></div>

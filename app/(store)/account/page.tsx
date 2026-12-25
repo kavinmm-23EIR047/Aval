@@ -4,9 +4,10 @@ import { prisma } from '@/lib/prisma';
 import { fmtDate, inr } from '@/lib/format';
 import { AuthForms, LogoutButton } from '@/components/store/AuthForms';
 import { WelcomePortrait } from '@/components/store/WelcomePortrait';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 
 
-export const metadata = { title: 'My account' };
+export const metadata = { title: 'My account', robots: NOINDEX_ROBOTS };
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const user = await getUser();

@@ -93,6 +93,8 @@ function CollectionPageCard({ item, index, total, progress, reduce }: CardProps)
                   src={item.image}
                   alt={`Illustration for ${item.name}`}
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -103,7 +105,7 @@ function CollectionPageCard({ item, index, total, progress, reduce }: CardProps)
             <h3 className="font-display text-[clamp(1.85rem,3.3vw,3rem)] leading-tight text-green">
               {item.name}
             </h3>
-            <p className="mt-3 max-w-[50ch] text-[0.98rem] leading-[1.7] text-ink/80 md:mt-4 md:text-[1.06rem]">
+            <p className="mt-3 max-w-[50ch] text-[0.98rem] leading-[1.7] text-ink/90 md:mt-4 md:text-[1.06rem]">
               {item.description}
             </p>
             {item.whatsappHref && (

@@ -14,8 +14,8 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
 
   return (
     <>
-      {/* ── full-bleed illustrated boutique banner (warm dusk tint on mobile & desktop) ── */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#FAF4E6] from-58% via-[#C8B2A6] to-[#6A5056] md:bg-none md:bg-[#FAF4E6]">
+      {/* ── full-bleed illustrated boutique banner (clean ivory below on mobile, translucent overlay on desktop) ── */}
+      <section className="relative w-full overflow-hidden bg-[#FAF4E6]">
         <Thoranam className="pointer-events-none absolute inset-x-0 top-0 z-40 h-[5.2vw] min-h-[3.25rem] max-h-[5.75rem] w-full opacity-95" />
 
         {/* Surrounding boutique interior wings (desktop/tablet) */}
@@ -27,6 +27,9 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
           <img
             src="/assets/illustrations/hero-wing-left.jpg"
             alt=""
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
             className="h-full w-full object-contain object-left-bottom select-none"
           />
         </div>
@@ -38,56 +41,55 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
           <img
             src="/assets/illustrations/hero-wing-right.jpg"
             alt=""
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
             className="h-full w-full object-contain object-right-bottom select-none"
           />
         </div>
 
         {/* Center uncropped sofa conversation illustration */}
-        <div className="relative z-10 px-0 pb-[8.5rem] pt-12 sm:pb-[9rem] sm:pt-14 md:px-6 md:pb-0 md:pt-14 lg:pt-16">
+        <div className="relative z-10 px-0 pt-12 sm:pt-14 md:px-6 md:pb-0 md:pt-14 lg:pt-16">
           <div className="mx-auto w-full md:max-w-[min(920px,calc((100svh-10rem)*1.7917))] lg:translate-x-[7%] xl:translate-x-[6%]">
             <ChatScene lines={lines} showControls={false} seamlessBanner />
           </div>
         </div>
 
-        {/* Slightly deeper warm dusk scrim (keeps contrast crisp without harsh black) */}
+        {/* Desktop-only light translucent scrim (keeps the laptop look untouched) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[13.5rem] bg-gradient-to-t from-[#422D33]/82 via-[#422D33]/46 via-58% to-transparent md:hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-16 z-20 hidden md:block bg-[radial-gradient(ellipse_50%_78%_at_12%_88%,rgba(46,30,36,0.34)_0%,rgba(46,30,36,0.14)_45%,transparent_76%)]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-16 z-20 hidden md:block bg-[radial-gradient(ellipse_50%_78%_at_12%_88%,rgba(46,30,36,0.62)_0%,rgba(46,30,36,0.28)_45%,transparent_76%)]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[26%] md:block bg-gradient-to-t from-[#36242A]/44 via-[#36242A]/14 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[26%] md:block bg-gradient-to-t from-[#36242A]/24 via-[#36242A]/8 to-transparent"
         />
 
-        {/* Text & CTAs overlaid cleanly in the bottom-left corner */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5 pb-6 text-ivory md:px-8 md:pb-5 lg:px-10 lg:pb-7">
+        {/* Mobile: clean ivory block below illustration · Desktop: floating borderless overlay */}
+        <div className="relative z-30 bg-[#FAF4E6] px-5 pb-7 pt-5 text-ink md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:px-8 md:pb-5 md:pt-0 md:text-ivory lg:px-10 lg:pb-7">
           <div className="pointer-events-auto w-full">
             <div className="max-w-sm lg:max-w-md">
-              <div className="inline-flex items-center gap-2 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-ink shadow-sm backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-ink shadow-xs md:border-transparent md:bg-paper/95 md:shadow-sm md:backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-pink" />
-                <span>Coimbatore Boutique · Handpicked Weaves</span>
+                <span>Coimbatore Boutique</span>
               </div>
 
-              <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.65rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ivory drop-shadow-[0_2px_12px_rgba(32,20,24,0.42)] md:mt-3">
-                Online shopping is
-                <span className="block text-gold">coming soon</span>
+              <h1 className="mt-2.5 font-[family-name:var(--font-logo)] text-[clamp(1.85rem,2.85vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.015em] text-ink md:mt-3 md:text-ivory md:drop-shadow-[0_2px_10px_rgba(32,20,24,0.38)]">
+                Online shopping
+                <span className="block text-gold-deep md:text-gold">coming soon</span>
               </h1>
 
-              <div className="mt-3.5 flex flex-wrap items-center gap-2.5 md:mt-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#collections"
-                  className="inline-flex items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-xs font-semibold tracking-wide text-ivory shadow-md transition hover:bg-pink-deep sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-xs font-semibold tracking-wide text-ivory shadow-sm transition hover:bg-pink-deep sm:text-sm md:shadow-md"
                 >
                   <span>Explore collections</span>
                   <span aria-hidden>→</span>
                 </a>
                 <a
                   href="#visit"
-                  className="inline-flex items-center justify-center rounded-full border border-ivory/50 bg-ink/30 px-5 py-2.5 text-xs font-semibold text-ivory backdrop-blur-md transition hover:border-ivory/80 hover:bg-ink/45 sm:text-sm"
+                  className="inline-flex items-center justify-center rounded-full border border-ink/25 bg-paper px-5 py-2.5 text-xs font-semibold text-ink transition hover:border-pink md:border-ivory/60 md:bg-ink/25 md:text-ivory md:backdrop-blur-sm md:hover:border-ivory/90 md:hover:bg-ink/40 sm:text-sm"
                 >
                   Visit us
                 </a>
@@ -123,7 +125,7 @@ export function Hero({ title, subtitle, looks, lines, collectionsCount = 6 }: { 
                     <div className="relative px-2.5 pt-2.5 sm:px-4 sm:pt-4">
                       <div className="arch relative aspect-[3/4] overflow-hidden bg-sandal">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={l.src} alt={l.alt} loading="lazy"
+                        <img src={l.src} alt={l.alt} loading="lazy" decoding="async"
                           className="h-full w-full object-cover transition duration-[1.1s] ease-out group-hover:scale-[1.06]" />
                       </div>
                       <span className="absolute right-4 top-4 hidden h-11 w-11 place-items-center rounded-full bg-paper/95 font-tamil text-[0.62rem] leading-tight text-gold-deep shadow-sm sm:grid sm:right-6 sm:top-6">{l.tamil}</span>

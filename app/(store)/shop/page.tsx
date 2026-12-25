@@ -1,18 +1,45 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { toView } from '@/lib/store';
 import { like } from '@/lib/search';
+import { NOINDEX_ROBOTS, SITE_NAME } from '@/lib/seo';
 import { ProductCard } from '@/components/store/ProductCard';
 import { ShopFilters } from '@/components/store/ShopFilters';
 import { EmptyMark } from '@/components/illustrations/Icons';
 import { PageHeader } from '@/components/store/PageHeader';
 
-export const metadata = { title: 'Shop' };
 const PER_PAGE = 12;
 
 type SP = Promise<Record<string, string | undefined>>;
+
+export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
+  const sp = await searchParams;
+  if (sp.q) {
+    return {
+      title: `Search: ${sp.q}`,
+      description: `Search results for “${sp.q}” at ${SITE_NAME}, Coimbatore.`,
+      robots: NOINDEX_ROBOTS,
+    };
+  }
+  if (sp.category) {
+    const cat = await prisma.category.findUnique({ where: { slug: sp.category }, select: { name: true, description: true } });
+    if (cat) {
+      return {
+        title: `${cat.name} Collection`,
+        description: cat.description || `Explore handpicked ${cat.name.toLowerCase()} at ${SITE_NAME}, Coimbatore.`,
+        alternates: { canonical: `/shop?category=${encodeURIComponent(sp.category)}` },
+      };
+    }
+  }
+  return {
+    title: 'Shop All Collections',
+    description: `Browse every handpicked piece at ${SITE_NAME}, Coimbatore — kurtis, sarees, co-ords, salwar sets, salwar fabrics and soft night wear.`,
+    alternates: { canonical: '/shop' },
+  };
+}
 
 export default async function Shop({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;

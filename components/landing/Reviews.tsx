@@ -31,7 +31,7 @@ function Stars({ value }: { value: number }) {
   );
 }
 
-const SLIDE = 7000;
+const SLIDE = 3800;
 
 export function Reviews({ reviews, google }: { reviews: Review[]; google: GoogleSummary | null }) {
   const [i, setI] = useState(0);

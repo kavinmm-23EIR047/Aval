@@ -31,14 +31,22 @@ const SETTINGS = {
   contact_phone_2: "96001 37205",
   store_name: "Aval Boutiques",
   tagline: 'the essence of her',
-  hero_line_1: "Have you seen the new Kanchi silks?",
+  hero_line_1: "Have you seen the new sarees collection?",
   hero_line_2: "Yes! The cotton kurtis are so soft.",
   hero_line_3: "I found my favourite salwar set here.",
   hero_line_4: "And the linen co-ords! Let’s visit Vilankuruchi Road.",
   announcement: "Visit us on Vilankuruchi Road, Coimbatore      WhatsApp 95666 61191      Follow @avalboutiques",
   hero_title: 'Silk, jasmine and the quiet confidence of her',
   hero_subtitle: "Kurtis, co-ords, salwar sets, sarees, salwar fabrics and night wear, picked by hand in Coimbatore.",
-  story: "Aval means “her” in Tamil. We started this boutique for her. She loves tradition, but wears it her own way. So we choose every piece by hand. Soft fabrics. Honest colours. Clothes made to be worn and loved.",
+  story: [
+    'Fashion for Every Body. Every Mood. Every Moment.',
+    'At Aval, we believe fashion is for every woman, every body type and every version of her.',
+    'Whether you love effortless everyday styles, elegant ethnic wear, bold statement looks or graceful occasion wear, Aval brings you thoughtfully curated collections that celebrate your individuality.',
+    'From petite to plus size, from minimal to vibrant, from casual days to grand celebrations – we believe every woman deserves to find something that makes her feel comfortable, confident and beautiful. At Aval, beauty isn’t defined by a size, style isn’t limited to a trend, and we know that confidence looks different on every woman.',
+    'So there’s something for every body, every mood and every moment.',
+    'Shop. Celebrate. Save.',
+    'Aval Boutique – The Essence of Her.',
+  ].join('\n\n'),
   shipping_fee: '99',
   free_shipping_min: '1999',
   cod_enabled: '1',
@@ -48,6 +56,7 @@ const SETTINGS = {
   contact_phone: "95666 61191",
   address: "No 2, Ramathal Layout, Vilankuruchi Road, Coimbatore 641035",
   instagram: "https://instagram.com/avalboutiques",
+  instagram_reel_2: "https://www.instagram.com/reel/Df9cSIjSGuo/",
   whatsapp: "919566661191",
 };
 
@@ -71,10 +80,10 @@ async function main() {
   if (await prisma.category.count()) { console.log('Catalogue already seeded — skipping.'); return; }
 
   const cats = [
-    { name: 'Kurtis', slug: 'kurtis', image: '/assets/illustrations/collection-kurtis.jpg', d: 'Breathable cottons, chanderi blends and block-printed kurtis. Easy silhouettes made for warm Coimbatore days, office hours and everyday wear.' },
+    { name: 'Kurtis', slug: 'kurtis', image: '/assets/illustrations/collection-kurtis.jpg', d: 'Breathable cottons, chanderi blends and block-printed kurtis. Easy silhouettes made for all day comfort.' },
     { name: 'Co-ords', slug: 'co-ords', image: '/assets/illustrations/collection-co-ords.jpg', d: 'Effortless matching tops and trousers in soft linen and pure cotton. Clean cuts and earthy prints made for work, travel and relaxed outings.' },
     { name: 'Salwar Sets', slug: 'salwar-sets', image: '/assets/illustrations/collection-salwar-sets.jpg', d: 'Ready-to-wear stitched kurta sets paired with matching bottoms and flowing dupattas. Graceful everyday comfort to festive family gatherings.' },
-    { name: 'Sarees', slug: 'sarees', image: '/assets/illustrations/collection-sarees.jpg', d: 'Kanchi silks for the big day. Chettinad checks and soft cottons for every day. Light organzas and festive weaves picked by hand.' },
+    { name: 'Sarees', slug: 'sarees', image: '/assets/illustrations/collection-sarees.jpg', d: 'Statement sarees for every occasion, rich textures for every celebration and effortless cottons for every day.' },
     { name: 'Salwar Fabrics', slug: 'salwar-fabrics', image: '/assets/illustrations/collection-salwar-fabrics.jpg', d: 'Unstitched three-piece dress materials in handloom cotton, silk blends and subtle embroidery — ready to be tailored to your exact fit.' },
     { name: 'Night Wear', slug: 'night-wear', image: '/assets/illustrations/collection-night-wear.jpg', d: 'Feather-soft pure cotton night suits, lounge sets and breathable sleepwear. Gentle on skin for quiet nights and slow mornings.' },
   ];
@@ -95,7 +104,7 @@ async function main() {
     P('Sevvanthi Festive Salwar Set', 'salwar-sets', 'salwar', 3290, 3990, '#6B2D5C', '#E6B656', 'butta', '#FFF6DC', '#EFE7F2', { featured: true, alt: '#F5DDD6' }),
     P('Kaveri Cotton Salwar Set', 'salwar-sets', 'salwar', 2390, 0, '#4A7A8C', '#E6B656', 'stripes', '#FFFFFF', '#E1EEF2', { isNew: true, alt: '#FAF0DC' }),
     P('Marigold Chanderi Salwar Set', 'salwar-sets', 'salwar', 3690, 4290, '#E6B656', '#C2407F', 'dots', '#FFF8E8', '#FBF0D8', { alt: '#F7E1EA' }),
-    P('Kanchi Silk Saree Rani Pink', 'sarees', 'saree', 8990, 10990, '#C2407F', '#E6B656', 'butta', '#F5C76A', '#F9E3EC', { featured: true, alt: '#A92F69' }),
+    P('Silk Saree Rani Pink', 'sarees', 'saree', 8990, 10990, '#C2407F', '#E6B656', 'butta', '#F5C76A', '#F9E3EC', { featured: true, alt: '#A92F69' }),
     P('Chettinad Checks Cotton Saree', 'sarees', 'saree', 2490, 2990, '#E8A33D', '#3F5B3A', 'checks', '#7B3E2A', '#FBF0D8', { alt: '#C7801E' }),
     P('Vaanam Organza Saree', 'sarees', 'saree', 4290, 0, '#9FB8D9', '#E6B656', 'dots', '#FFFFFF', '#E7EEF7', { isNew: true, featured: true, alt: '#7E9CC4' }),
     P('Coimbatore Handloom Salwar Fabric', 'salwar-fabrics', 'fabric', 1890, 2290, '#B3263A', '#E6B656', 'checks', '#F5C76A', '#F6ECD8', { featured: true }),

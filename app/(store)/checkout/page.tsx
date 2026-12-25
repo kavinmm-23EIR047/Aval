@@ -1,8 +1,9 @@
 import { getUser } from '@/lib/auth';
 import { getSettings } from '@/lib/store';
 import { CheckoutForm } from '@/components/store/CheckoutForm';
+import { NOINDEX_ROBOTS } from '@/lib/seo';
 
-export const metadata = { title: 'Checkout' };
+export const metadata = { title: 'Checkout', robots: NOINDEX_ROBOTS };
 
 export default async function CheckoutPage() {
   const [s, user] = await Promise.all([getSettings(), getUser()]);

@@ -115,7 +115,7 @@ export function Header({ categories, announcement }: { categories: Cat[]; announ
                   ))}
                 </ul>
                 <div className="grid grid-cols-2 gap-5">
-                  {[{ href: '/shop?category=sarees', img: '/assets/illustrations/collection-sarees.jpg', t: 'The Kanchi silk edit' }, { href: '/shop?category=kurtis', img: '/assets/illustrations/collection-kurtis.jpg', t: 'Everyday kurtis' }].map((f) => (
+                  {[{ href: '/shop?category=sarees', img: '/assets/illustrations/collection-sarees.jpg', t: 'The sarees collection' }, { href: '/shop?category=kurtis', img: '/assets/illustrations/collection-kurtis.jpg', t: 'Everyday kurtis' }].map((f) => (
                     <Link key={f.href} href={f.href} className="group block">
                       <div className="aspect-[4/5] overflow-hidden bg-sandal">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -213,7 +213,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
               {q.trim().length < 2 && (
                 <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
                   <span className="mr-2 text-muted">Popular:</span>
-                  {['Kanchi silk', 'Cotton kurti', 'Salwar set', 'Night wear'].map((s) => <button key={s} type="button" className="chip" onClick={() => setQ(s)}>{s}</button>)}
+                  {['Sarees collection', 'Cotton kurti', 'Salwar set', 'Night wear'].map((s) => <button key={s} type="button" className="chip" onClick={() => setQ(s)}>{s}</button>)}
                 </div>
               )}
             </div>

@@ -1,16 +1,45 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { getSettings, toView } from '@/lib/store';
+import { absoluteUrl, SITE_NAME, SITE_OG_IMAGE } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ProductDetail } from '@/components/store/ProductDetail';
 import { ProductCard } from '@/components/store/ProductCard';
 
 
 type P = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: P) {
-  const p = await prisma.product.findUnique({ where: { slug: (await params).slug } });
-  return { title: p?.name || 'Product', description: p?.description.slice(0, 150) };
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const { slug } = await params;
+  const raw = await prisma.product.findUnique({ where: { slug }, include: { category: true } });
+  if (!raw || !raw.active) {
+    return { title: 'Product not found', robots: { index: false, follow: false } };
+  }
+  const p = toView(raw);
+  const description = p.description.replace(/\s+/g, ' ').trim().slice(0, 160);
+  const primaryImage = p.images[0] || SITE_OG_IMAGE;
+  const url = `/product/${encodeURIComponent(p.slug)}`;
+
+  return {
+    title: p.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      url,
+      title: `${p.name} · ${SITE_NAME}`,
+      description,
+      images: [{ url: primaryImage, alt: p.name }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${p.name} · ${SITE_NAME}`,
+      description,
+      images: [primaryImage],
+    },
+  };
 }
 
 export default async function ProductPage({ params }: P) {
@@ -25,9 +54,48 @@ export default async function ProductPage({ params }: P) {
     }),
   ]);
   const p = toView(raw);
+  const productUrl = absoluteUrl(`/product/${encodeURIComponent(p.slug)}`);
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: p.name,
+        description: p.description,
+        image: p.images.length > 0 ? p.images.map((img) => absoluteUrl(img)) : [absoluteUrl(SITE_OG_IMAGE)],
+        url: productUrl,
+        sku: String(p.id),
+        brand: {
+          '@type': 'Brand',
+          name: SITE_NAME,
+        },
+        ...(p.category ? { category: p.category.name } : {}),
+        offers: {
+          '@type': 'Offer',
+          url: productUrl,
+          priceCurrency: 'INR',
+          price: p.price,
+          availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          itemCondition: 'https://schema.org/NewCondition',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: 'Shop', item: absoluteUrl('/shop') },
+          ...(p.category
+            ? [{ '@type': 'ListItem', position: 3, name: p.category.name, item: absoluteUrl(`/shop?category=${encodeURIComponent(p.category.slug)}`) }]
+            : []),
+          { '@type': 'ListItem', position: p.category ? 4 : 3, name: p.name, item: productUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <>
+      <JsonLd data={productJsonLd} />
       <nav className="container-x pt-8 text-[13px] text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link> <span className="mx-1.5">/</span>
         <Link href="/shop" className="hover:text-ink">Shop</Link>

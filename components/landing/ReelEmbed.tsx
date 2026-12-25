@@ -12,26 +12,38 @@ function embedUrl(url: string) {
  * cropped to the video so their header and buttons stay out of the way.
  * A video file path such as /assets/reel.mp4 plays muted on loop instead.
  */
-export function ReelEmbed({ src, handle, profileUrl }: { src: string; handle: string; profileUrl: string }) {
+export function ReelEmbed({
+  src,
+  handle,
+  profileUrl,
+  label = 'The women behind Aval',
+  subtitle = 'Featured reel',
+}: {
+  src: string;
+  handle: string;
+  profileUrl: string;
+  label?: string;
+  subtitle?: string;
+}) {
   const url = src.trim();
   const isFile = /\.(mp4|webm)(\?|$)/i.test(url);
   const ig = isFile ? null : embedUrl(url);
   if (!url || (!isFile && !ig)) return null;
 
   return (
-    <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-[0_24px_60px_-30px_rgba(211,108,169,.55)] lg:max-w-none">
-      <figcaption className="flex items-center gap-3 border-b border-line px-4 py-3">
+    <figure className="mx-auto flex h-full w-full max-w-sm flex-col overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-[0_24px_60px_-30px_rgba(59,48,52,0.18)] lg:max-w-none">
+      <figcaption className="flex h-[68px] shrink-0 items-center gap-3 border-b border-line px-4">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-tr from-gold to-pink p-[2px]">
           <span className="grid h-full w-full place-items-center rounded-full bg-ivory pt-1"><Wordmark size={11} immediate /></span>
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold text-ink">@{handle}</span>
-          <span className="block text-xs text-muted">Featured reel</span>
+          <span className="block text-xs text-muted">{subtitle}</span>
         </span>
         {profileUrl && <a href={profileUrl} target="_blank" rel="noreferrer" className="btn btn-sm !h-8 !px-3 !text-xs">Follow</a>}
       </figcaption>
 
-      <div className="relative aspect-[4/5] overflow-hidden bg-ink/5">
+      <div className="relative h-[460px] w-full overflow-hidden bg-ink/5 sm:h-[500px] lg:h-[520px]">
         {isFile ? (
           <video className="h-full w-full object-cover" src={url} autoPlay muted loop playsInline preload="metadata" aria-label={`Video from @${handle}`} />
         ) : (
@@ -47,9 +59,9 @@ export function ReelEmbed({ src, handle, profileUrl }: { src: string; handle: st
         )}
       </div>
 
-      <div className="flex items-center justify-between px-4 py-3 text-sm">
-        <span className="kicker text-berry">The women behind Aval</span>
-        <a href={ig?.page || profileUrl} target="_blank" rel="noreferrer" className="link-line text-green">Watch on Instagram</a>
+      <div className="flex h-[52px] shrink-0 items-center justify-between border-t border-line px-4 text-sm">
+        <span className="kicker truncate text-berry">{label}</span>
+        <a href={ig?.page || profileUrl} target="_blank" rel="noreferrer" className="link-line shrink-0 text-green">Watch on Instagram</a>
       </div>
     </figure>
   );
